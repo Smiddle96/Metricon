@@ -42,3 +42,6 @@ next-env.d.ts
 
 # voorbeeldbestand wel meenemen
 !.env.example
+
+# werkmap van de Claude-app
+/Claude outputs/

@@ -1,29 +1,41 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
+import { ChatWidget } from "@/components/chat-widget";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const schibsted = Schibsted_Grotesk({
+  variable: "--font-schibsted",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "Metricon",
-  description: "Metricon – binnenkort online",
+  title: {
+    default: "Metricon – meetdiensten voor grootverbruik",
+    template: "%s – Metricon",
+  },
+  description:
+    "Metricon regelt de meting van je grootverbruikaansluiting en geeft je je meetdata zoals je die wilt: overzichtelijk, te analyseren en in één klik te downloaden.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="nl"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="nl" className={`${schibsted.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col">
+        <a
+          href="#inhoud"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-papier focus:px-3 focus:py-2"
+        >
+          Naar de inhoud
+        </a>
+        <SiteHeader />
+        <main id="inhoud" className="flex-1">
+          {children}
+        </main>
+        <SiteFooter />
+        <ChatWidget />
+      </body>
     </html>
   );
 }

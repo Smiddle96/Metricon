@@ -1,26 +1,84 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-inkt: #0e3b43;
+  --color-inkt-zacht: #2b5a62;
+  --color-krijt: #eef2f0;
+  --color-papier: #f9fbfa;
+  --color-leisteen: #56676c;
+  --color-lijn: #c9d5d2;
+  --color-curve: #1f7f80;
+  --color-signaal: #e8a200;
+  --color-signaal-zacht: #fbefd0;
+  --color-fout: #b3261e;
+  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-krijt);
+  color: var(--color-inkt);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-signaal-zacht);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-signaal);
+  outline-offset: 2px;
+}
+
+@keyframes teken-curve {
+  from {
+    stroke-dashoffset: var(--lengte);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.curve-teken {
+  stroke-dasharray: var(--lengte);
+  stroke-dashoffset: var(--lengte);
+  animation: teken-curve 2.4s cubic-bezier(0.4, 0, 0.2, 1) 0.2s forwards;
+}
+
+@keyframes verschijn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.na-curve {
+  opacity: 0;
+  animation: verschijn 0.5s ease-out 2.4s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .curve-teken {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .na-curve {
+    animation: none;
+    opacity: 1;
+  }
 }
