@@ -13,7 +13,7 @@ export default function WachtwoordVergeten() {
         <p role="status" className="leading-relaxed">{status.melding}</p>
       ) : (
         <form action={actie} className="space-y-5">
-          <p className="text-sm leading-relaxed text-inkt-zacht">
+          <p className="text-sm leading-relaxed text-mauve">
             Vul je e-mailadres in. Je krijgt een link om een nieuw wachtwoord in te stellen.
           </p>
           <div>

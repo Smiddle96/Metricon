@@ -16,83 +16,113 @@ export const kennisbank: Kennisitem[] = [
     id: "wat-doet-metricon",
     vraag: "Wat doet Metricon?",
     antwoord:
-      "Metricon regelt de meting van grootverbruikaansluitingen. Je sluit je meetcontract bij ons af, wij zijn je vaste aanspreekpunt en factureren. De meter en de officiële meetdata worden verzorgd door een erkend meetverantwoordelijke waarmee we samenwerken. Daarbovenop krijg je ons platform, waarin je je meetdata bekijkt, analyseert en downloadt.",
+      "Metricon is een meetbedrijf voor grootverbruik. We verzorgen hoofdmeters, tussenmeters en brutoproductiemeters: plaatsen, beheren en uitlezen. Je meetdata zie je in ons dataportal, waar je haar ook in één klik downloadt. Je hebt één aanspreekpunt voor alles.",
     trefwoorden: ["wat doet", "wie zijn", "metricon", "meetbedrijf", "dienst", "aanbieden"],
     faq: true,
   },
   {
-    id: "voor-wie",
-    vraag: "Voor welke aansluitingen is Metricon bedoeld?",
+    id: "meters",
+    vraag: "Welke meters verzorgen jullie?",
     antwoord:
-      "Voor grootverbruikaansluitingen, dus aansluitingen groter dan 3x80A. Denk aan productiebedrijven, logistiek, retail, vastgoed en bedrijventerreinen. Heb je meerdere aansluitingen, dan zie je ze in het platform naast elkaar.",
-    trefwoorden: ["grootverbruik", "3x80", "aansluiting", "voor wie", "kleinverbruik", "geschikt", "doelgroep"],
+      "Hoofdmeters voor je grootverbruikaansluiting, tussenmeters voor submetingen achter de hoofdmeter, en brutoproductiemeters (BPM) voor de productie van bijvoorbeeld je zonne-installatie. Je kunt ze combineren; in het dataportal zie je alle meters naast elkaar.",
+    trefwoorden: ["welke meters", "meters", "soorten meters", "type meter", "wat meten"],
+    faq: true,
+  },
+  {
+    id: "hoofdmeter",
+    vraag: "Wat is een hoofdmeter?",
+    antwoord:
+      "De hoofdmeter meet wat je grootverbruikaansluiting van het net afneemt en eraan teruglevert. Op die meetdata baseren netbeheerder en energieleverancier hun facturen. Voor aansluitingen groter dan 3x80A is een meetbedrijf verplicht.",
+    trefwoorden: ["hoofdmeter", "hoofdmeting", "grootverbruik", "3x80", "aansluiting", "verplicht"],
+  },
+  {
+    id: "tussenmeter",
+    vraag: "Waarvoor gebruik je een tussenmeter?",
+    antwoord:
+      "Een tussenmeter meet een deel van je verbruik achter de hoofdmeter, bijvoorbeeld per gebouw, per huurder of per installatie zoals een laadplein of koelinstallatie. Handig voor inzicht en om kosten door te belasten.",
+    trefwoorden: ["tussenmeter", "tussenmeting", "submeting", "submeter", "huurder", "doorbelasten", "laadplein"],
+    faq: true,
+  },
+  {
+    id: "bpm",
+    vraag: "Wat is een brutoproductiemeter?",
+    antwoord:
+      "Een brutoproductiemeter (BPM) meet hoeveel stroom je installatie opwekt, bijvoorbeeld zonnepanelen. Die meting is onder meer nodig voor SDE++ en voor garanties van oorsprong. Check bij je subsidievoorwaarden wat er voor jouw installatie geldt.",
+    trefwoorden: ["brutoproductiemeter", "bpm", "productiemeter", "productie", "zonnepanelen", "opwek", "sde", "garantie van oorsprong", "gvo"],
     faq: true,
   },
   {
     id: "kosten",
     vraag: "Wat kost het?",
     antwoord:
-      "Je betaalt een vaste prijs per aansluiting per jaar. Die hangt af van het type aansluiting en of je realtime data wilt. Een offerte op maat krijg je na een korte aanvraag met je aansluitgegevens.",
-    trefwoorden: ["kost", "prijs", "tarief", "betalen", "euro", "duur", "goedkoop", "offerte"],
+      "Je betaalt een vaste, scherpe prijs per meter, afhankelijk van het type meter en of je realtime data wilt. Het dataportal zit bij de prijs inbegrepen. Vraag een offerte aan, dan krijg je een prijs voor jouw situatie.",
+    trefwoorden: ["wat kost", "kost", "prijs", "tarief", "betalen", "euro", "duur", "goedkoop", "offerte", "scherp"],
+    faq: true,
+  },
+  {
+    id: "klantenservice",
+    vraag: "Hoe snel helpen jullie bij een vraag?",
+    antwoord:
+      "Snel. Veel vragen beantwoorden we direct, ook via deze chat. Voor alles wat maatwerk vraagt, pakt een medewerker je vraag meteen op. Je hoeft niet in een wachtrij te hangen.",
+    trefwoorden: ["klantenservice", "snel", "service", "wachttijd", "reactie", "helpen", "support"],
     faq: true,
   },
   {
     id: "overstappen",
     vraag: "Hoe werkt overstappen?",
     antwoord:
-      "Je vraagt een offerte aan met je aansluitgegevens (EAN-code en aansluitwaarde). Na akkoord teken je digitaal. De overstap wordt daarna voor je geregeld en we houden je op de hoogte tot de meting loopt. We kijken vooraf samen naar de einddatum van je huidige meetcontract, zodat je niet dubbel betaalt.",
+      "Je vraagt een offerte aan, eventueel met je EAN-code. Na akkoord teken je digitaal. De overstap van je huidige meetbedrijf regelen wij en we houden je op de hoogte tot je data binnenkomt. Vooraf kijken we samen naar de einddatum van je huidige contract, zodat je niet dubbel betaalt.",
     trefwoorden: ["overstap", "overstappen", "wisselen", "opzeggen", "huidig meetbedrijf", "contract", "einddatum"],
     faq: true,
   },
   {
-    id: "platform",
-    vraag: "Wat kan ik in het platform?",
+    id: "dataportal",
+    vraag: "Wat kan ik in het dataportal?",
     antwoord:
-      "Je ziet je verbruik en teruglevering per kwartier, dag, maand en jaar, en realtime als je meting dat ondersteunt. Je downloadt data in één klik als CSV of Excel, ook voor meerdere aansluitingen tegelijk. Je ziet je pieken tegenover je gecontracteerd transportvermogen, je basislast en je eigen verbruik van zonnestroom. Je kunt een melding instellen als je een drempel nadert, en je krijgt periodiek een rapport per mail. Het platform is in ontwikkeling; deelnemers aan de pilot bepalen mee wat er als eerste komt.",
-    trefwoorden: ["platform", "portaal", "dashboard", "grafiek", "download", "export", "csv", "excel", "analyse", "inzicht", "data"],
+      "Je ziet je meetdata per kwartier, dag, maand en jaar, en realtime als je meting dat ondersteunt. Je downloadt in één klik als CSV of Excel, over elke periode en voor meerdere meters tegelijk. Je ziet je pieken tegenover je gecontracteerd transportvermogen, je basislast en je eigen verbruik van zonnestroom. Je stelt meldingen in en krijgt periodiek een rapport per mail.",
+    trefwoorden: ["portal", "dataportal", "portaal", "dashboard", "grafiek", "analyse", "inzicht", "inloggen"],
     faq: true,
+  },
+  {
+    id: "downloaden",
+    vraag: "Hoe download ik mijn meetdata?",
+    antwoord:
+      "In het dataportal kies je de meters en de periode en klik je op downloaden. Je krijgt de kwartierwaarden als CSV of Excel. Je kunt ook een automatische export per mail instellen.",
+    trefwoorden: ["download", "downloaden", "export", "exporteren", "csv", "excel", "kwartierwaarden", "data ophalen"],
   },
   {
     id: "realtime",
     vraag: "Krijg ik realtime data?",
     antwoord:
-      "Realtime data is mogelijk als optie, afhankelijk van je meetinrichting. Standaard krijg je kwartierwaarden. In de offerte staat wat er voor jouw aansluiting kan.",
+      "Realtime data is mogelijk als optie, afhankelijk van je meetinrichting. Standaard krijg je kwartierwaarden. In de offerte staat wat er voor jouw meters kan.",
     trefwoorden: ["realtime", "live", "seconde", "direct", "actueel"],
   },
   {
     id: "transportvermogen",
     vraag: "Wat heb ik aan inzicht in mijn transportvermogen?",
     antwoord:
-      "Ga je boven je gecontracteerd transportvermogen, dan kan dat extra kosten geven en bij netcongestie problemen opleveren. In het platform zie je hoe dicht je pieken bij je grens komen en kun je een melding instellen, bijvoorbeeld bij 90%. Zo zie je ook of je contract past bij je werkelijke gebruik.",
+      "Ga je boven je gecontracteerd transportvermogen, dan kan dat extra kosten geven en bij netcongestie problemen opleveren. In het dataportal zie je hoe dicht je pieken bij je grens komen en kun je een melding instellen, bijvoorbeeld bij 90%. Zo zie je ook of je contract past bij je werkelijke gebruik.",
     trefwoorden: ["transportvermogen", "piek", "pieken", "overschrijding", "netcongestie", "gecontracteerd", "kw"],
   },
   {
     id: "storing",
     vraag: "Wat als mijn meter storing heeft?",
     antwoord:
-      "Meld het bij ons. Wij zetten de storing door naar de meetverantwoordelijke die de meter beheert en houden je op de hoogte.",
+      "Meld het bij ons via de chat of het contactformulier. We pakken de storing direct op en houden je op de hoogte tot het is opgelost.",
     trefwoorden: ["storing", "kapot", "defect", "werkt niet", "meter doet", "geen data"],
-  },
-  {
-    id: "pilot",
-    vraag: "Wat houdt de pilot in?",
-    antwoord:
-      "We starten met een kleine groep bedrijven. Als deelnemer krijg je als eerste toegang tot het platform en praat je mee over welke functies we als eerste bouwen. Aanmelden kan onderaan de startpagina.",
-    trefwoorden: ["pilot", "aanmelden", "deelnemen", "starten", "wanneer", "beschikbaar"],
-    faq: true,
   },
   {
     id: "privacy",
     vraag: "Wat gebeurt er met mijn data?",
     antwoord:
-      "Je meetdata is van jou. We gebruiken haar om je de meetdienst en het platform te leveren en delen haar niet met anderen voor hun eigen doeleinden. Meer staat in onze privacyverklaring.",
+      "Je meetdata is van jou. We gebruiken haar om je de meetdienst en het dataportal te leveren en delen haar niet met anderen voor hun eigen doeleinden. Meer staat in onze privacyverklaring.",
     trefwoorden: ["privacy", "avg", "gdpr", "gegevens", "veilig", "beveiliging", "data van mij"],
   },
   {
     id: "contact",
     vraag: "Hoe neem ik contact op met een medewerker?",
     antwoord:
-      "Laat je vraag achter via het aanmeldformulier onderaan de startpagina. Een medewerker neemt dan contact met je op.",
+      "Laat je vraag achter via het offerteformulier onderaan de startpagina. Een medewerker neemt dan contact met je op.",
     trefwoorden: ["contact", "medewerker", "mens", "bellen", "telefoon", "mail", "spreken"],
   },
 ];

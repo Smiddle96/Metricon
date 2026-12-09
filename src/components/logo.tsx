@@ -14,7 +14,7 @@ export function Logo({ className = "" }: { className?: string }) {
           strokeWidth="2.2"
           strokeLinejoin="round"
         />
-        <line x1="1" y1="3" x2="27" y2="3" stroke="#e8a200" strokeWidth="1.6" />
+        <line x1="1" y1="3" x2="27" y2="3" stroke="#a6877c" strokeWidth="1.6" />
       </svg>
       <span className="text-xl font-semibold tracking-tight">Metricon</span>
     </span>

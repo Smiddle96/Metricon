@@ -3,14 +3,50 @@ import { LoadChart } from "@/components/load-chart";
 import { AanvraagForm } from "@/components/aanvraag-form";
 import { faqItems } from "@/lib/kennisbank";
 
-const functies = [
+const pijlers = [
   {
-    titel: "Elk kwartier in beeld",
-    tekst: "Verbruik en teruglevering per kwartier, dag, maand en jaar. Realtime als je meting dat ondersteunt.",
+    titel: "Razendsnelle klantenservice",
+    tekst:
+      "Veel vragen beantwoorden we direct, ook 's avonds via de chat. Wat maatwerk vraagt, pakt een medewerker meteen op. Geen wachtrij, geen doorverbinden.",
   },
   {
+    titel: "Scherpe prijzen",
+    tekst:
+      "Een vaste prijs per meter, zonder verrassingen achteraf. Het dataportal zit erbij inbegrepen.",
+  },
+  {
+    titel: "Een dataportal dat werkt",
+    tekst:
+      "Al je meters op één plek, per kwartier, met analyses die je iets vertellen. En je data download je in één klik.",
+  },
+];
+
+const meters = [
+  {
+    naam: "Hoofdmeter",
+    wat: "Meet wat je grootverbruikaansluiting afneemt en teruglevert.",
+    waarvoor: "De basis voor de facturen van je netbeheerder en energieleverancier. Verplicht bij een aansluiting groter dan 3x80A.",
+  },
+  {
+    naam: "Tussenmeter",
+    wat: "Meet een deel van je verbruik achter de hoofdmeter.",
+    waarvoor: "Inzicht per gebouw, huurder of installatie, zoals een laadplein of koelinstallatie. Handig om kosten door te belasten.",
+  },
+  {
+    naam: "Brutoproductiemeter",
+    wat: "Meet hoeveel stroom je installatie opwekt, bijvoorbeeld zonnepanelen.",
+    waarvoor: "Onder meer nodig voor SDE++ en voor garanties van oorsprong.",
+  },
+];
+
+const functies = [
+  {
     titel: "Downloaden in één klik",
-    tekst: "CSV of Excel over elke periode die je kiest, ook voor meerdere aansluitingen tegelijk.",
+    tekst: "CSV of Excel, over elke periode die je kiest, voor één meter of al je meters tegelijk. Of automatisch per mail.",
+  },
+  {
+    titel: "Elk kwartier in beeld",
+    tekst: "Verbruik, teruglevering en productie per kwartier, dag, maand en jaar. Realtime als je meting dat ondersteunt.",
   },
   {
     titel: "Pieken tegenover je grens",
@@ -21,50 +57,50 @@ const functies = [
     tekst: "Wat er 's nachts en in het weekend doorloopt, en hoeveel van je eigen zonnestroom je zelf gebruikt.",
   },
   {
-    titel: "Melding voordat het misgaat",
+    titel: "Meldingen",
     tekst: "Stel een drempel in, bijvoorbeeld 90% van je transportvermogen, en krijg bericht als je die nadert.",
   },
   {
     titel: "Rapport in je mailbox",
-    tekst: "Elke maand of elk kwartaal een overzicht per aansluiting, zonder dat je hoeft in te loggen.",
+    tekst: "Elke maand of elk kwartaal een overzicht per meter, zonder dat je hoeft in te loggen.",
   },
 ];
 
 const verschillen = [
   {
-    nu: "Een portaal waar je je data maar moeizaam uit krijgt.",
-    metricon: "Exporteren in één klik, in het formaat dat je nodig hebt.",
+    nu: "Dagen wachten op antwoord van een klantenservice.",
+    metricon: "Direct antwoord, en een medewerker die je vraag meteen oppakt.",
   },
   {
-    nu: "Rijen kwartierwaarden zonder uitleg.",
-    metricon: "Analyses die laten zien wat je verbruik betekent voor je contract en je kosten.",
+    nu: "Een tarief dat jaren meeloopt zonder dat iemand er nog naar kijkt.",
+    metricon: "Een scherpe, vaste prijs per meter.",
+  },
+  {
+    nu: "Een portaal waar je je data maar moeizaam uit krijgt.",
+    metricon: "Downloaden in één klik, in het formaat dat je nodig hebt.",
   },
   {
     nu: "Achteraf ontdekken dat je boven je transportvermogen zat.",
     metricon: "Een melding zodra je de drempel nadert die je zelf instelt.",
   },
-  {
-    nu: "Wachten tot een medewerker tijd heeft voor je vraag.",
-    metricon: "Direct antwoord via de chat, en een mens als het ingewikkeld wordt.",
-  },
 ];
 
 const stappen = [
   {
-    titel: "Aanvragen",
-    tekst: "Je geeft je aansluitgegevens door: de EAN-code en de aansluitwaarde. Weet je die niet, dan zoeken we ze samen op.",
+    titel: "Offerte aanvragen",
+    tekst: "Geef door welke meters je nodig hebt. Heb je je EAN-code bij de hand, dan rekenen we direct je prijs uit.",
   },
   {
-    titel: "Offerte en tekenen",
-    tekst: "Je krijgt een vaste prijs per aansluiting per jaar en tekent digitaal. We kijken samen naar de einddatum van je huidige contract.",
+    titel: "Akkoord en tekenen",
+    tekst: "Je krijgt een vaste prijs per meter en tekent digitaal. We kijken samen naar de einddatum van je huidige contract.",
   },
   {
-    titel: "Overstap",
-    tekst: "De overstap wordt voor je geregeld. De meter wordt geplaatst of overgenomen door de meetverantwoordelijke; wij houden je op de hoogte.",
+    titel: "Wij regelen de overstap",
+    tekst: "We regelen de overstap van je huidige meetbedrijf en plaatsen nieuwe meters waar nodig. Je hoort van ons waar we staan.",
   },
   {
     titel: "Inloggen",
-    tekst: "Zodra de meting loopt, log je in en zie je je data. Je kunt collega's toegang geven.",
+    tekst: "Zodra je data binnenkomt, log je in op het dataportal. Collega's geef je zelf toegang.",
   },
 ];
 
@@ -74,21 +110,21 @@ export default function Home() {
       {/* Hero */}
       <section className="mx-auto max-w-6xl px-5 pt-14 sm:pt-20">
         <div className="grid gap-8 md:grid-cols-[1.25fr_1fr] md:items-end">
-          <h1 className="text-[2.6rem] font-semibold leading-[1.05] tracking-[-0.02em] sm:text-6xl">
-            Je meetdata, per kwartier, eindelijk bruikbaar.
+          <h1 className="text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.02em] sm:text-[3.6rem]">
+            Het meetbedrijf dat snel antwoordt en je data gewoon laat downloaden.
           </h1>
           <div className="max-w-md">
-            <p className="text-lg leading-relaxed text-inkt-zacht">
-              Metricon regelt de meting van je grootverbruikaansluiting en geeft
-              je een platform waarin je je verbruik ziet, begrijpt en in één
-              klik downloadt.
+            <p className="text-lg leading-relaxed text-mauve">
+              Metricon verzorgt hoofdmeters, tussenmeters en brutoproductiemeters
+              voor grootverbruik. Tegen een scherpe prijs, met een dataportal
+              waarin je je meetdata ziet en in één klik downloadt.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="#aanmelden" className="rounded-md bg-inkt px-5 py-3 font-medium text-papier hover:bg-inkt-zacht">
-                Aanmelden voor de pilot
+              <Link href="#offerte" className="rounded-md bg-inkt px-5 py-3 font-medium text-papier hover:bg-inkt-zacht">
+                Offerte aanvragen
               </Link>
-              <Link href="#platform" className="rounded-md border border-inkt/30 px-5 py-3 font-medium hover:border-inkt">
-                Bekijk het platform
+              <Link href="#dataportal" className="rounded-md border border-inkt/30 px-5 py-3 font-medium hover:border-inkt">
+                Bekijk het dataportal
               </Link>
             </div>
           </div>
@@ -98,27 +134,57 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Platform */}
-      <section id="platform" className="mx-auto max-w-6xl scroll-mt-24 px-5 pt-24">
+      {/* Pijlers */}
+      <section className="mx-auto max-w-6xl px-5 pt-24">
+        <h2 className="sr-only">Waar Metricon voor staat</h2>
+        <div className="grid gap-10 md:grid-cols-3">
+          {pijlers.map((p) => (
+            <div key={p.titel} className="border-t-2 border-inkt pt-5">
+              <h3 className="text-2xl font-semibold tracking-tight">{p.titel}</h3>
+              <p className="mt-3 leading-relaxed text-mauve">{p.tekst}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Meters */}
+      <section id="meters" className="mx-auto max-w-6xl scroll-mt-24 px-5 pt-24">
+        <h2 className="max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">Welke meters we verzorgen</h2>
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-mauve">
+          Eén meetbedrijf voor al je meters. Plaatsen, beheren, uitlezen en de
+          data in je dataportal.
+        </p>
+        <div className="mt-10 overflow-hidden rounded-xl border border-lijn bg-papier">
+          {meters.map((m, i) => (
+            <div
+              key={m.naam}
+              className={`grid gap-3 p-6 sm:p-8 md:grid-cols-[14rem_1fr_1fr] md:gap-10 ${i > 0 ? "border-t border-lijn" : ""}`}
+            >
+              <h3 className="text-xl font-semibold">{m.naam}</h3>
+              <p className="leading-relaxed">{m.wat}</p>
+              <p className="leading-relaxed text-mauve">{m.waarvoor}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Dataportal */}
+      <section id="dataportal" className="mx-auto max-w-6xl scroll-mt-24 px-5 pt-24">
         <div className="max-w-2xl">
-          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Wat je in het platform doet</h2>
-          <p className="mt-4 text-lg leading-relaxed text-inkt-zacht">
-            De meting is wettelijk geregeld en bij elk meetbedrijf gelijk. Het
-            verschil zit in wat je met de data kunt.
+          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Het dataportal</h2>
+          <p className="mt-4 text-lg leading-relaxed text-mauve">
+            Meten is bij elk meetbedrijf wettelijk geregeld. Het verschil zit in
+            wat je met de data kunt.
           </p>
         </div>
         <dl className="mt-12 grid gap-x-12 gap-y-10 border-t border-lijn pt-10 sm:grid-cols-2 lg:grid-cols-3">
           {functies.map((f) => (
             <div key={f.titel}>
               <dt className="text-lg font-semibold">{f.titel}</dt>
-              <dd className="mt-2 leading-relaxed text-inkt-zacht">{f.tekst}</dd>
+              <dd className="mt-2 leading-relaxed text-mauve">{f.tekst}</dd>
             </div>
           ))}
         </dl>
-        <p className="mt-10 max-w-2xl text-sm text-leisteen">
-          Het platform is in ontwikkeling. Deelnemers aan de pilot bepalen mee
-          welke functies er als eerste komen.
-        </p>
       </section>
 
       {/* Verschil */}
@@ -132,7 +198,7 @@ export default function Home() {
               <thead>
                 <tr className="border-b border-krijt/25 text-sm text-krijt/70">
                   <th scope="col" className="w-1/2 py-3 pr-6 font-medium">Wat je vaak gewend bent</th>
-                  <th scope="col" className="w-1/2 py-3 font-medium text-signaal">Bij Metricon</th>
+                  <th scope="col" className="w-1/2 py-3 font-medium text-cocoa">Bij Metricon</th>
                 </tr>
               </thead>
               <tbody>
@@ -148,66 +214,18 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Rolverdeling */}
-      <section className="mx-auto max-w-6xl px-5 pt-24">
-        <div className="grid gap-12 md:grid-cols-[1fr_1.4fr]">
-          <div>
-            <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Wie doet wat</h2>
-            <p className="mt-4 leading-relaxed text-inkt-zacht">
-              Wij zijn je aanspreekpunt en je contractpartij. De meter en de
-              officiële meetdata komen van een erkend meetverantwoordelijke
-              waarmee we samenwerken. Zo is de meting wettelijk goed geregeld en
-              krijg jij een platform dat bij je past.
-            </p>
-          </div>
-          <div className="grid gap-8 sm:grid-cols-2">
-            <div className="border-t-2 border-inkt pt-4">
-              <h3 className="font-semibold">Metricon</h3>
-              <ul className="mt-3 space-y-2 text-inkt-zacht">
-                <li>Contract en advies</li>
-                <li>Facturatie</li>
-                <li>Platform, analyses en meldingen</li>
-                <li>Vragen en storingsmeldingen</li>
-              </ul>
-            </div>
-            <div className="border-t-2 border-lijn pt-4">
-              <h3 className="font-semibold">Erkend meetverantwoordelijke</h3>
-              <ul className="mt-3 space-y-2 text-inkt-zacht">
-                <li>Plaatsen en certificeren van de meter</li>
-                <li>Onderhoud en storingen aan de meter</li>
-                <li>Verzamelen en valideren van meetdata</li>
-                <li>Doorsturen naar netbeheerder en leverancier</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Overstappen */}
       <section id="overstappen" className="mx-auto max-w-6xl scroll-mt-24 px-5 pt-24">
         <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Zo stap je over</h2>
         <ol className="mt-10 grid gap-8 md:grid-cols-4">
           {stappen.map((s, i) => (
-            <li key={s.titel} className="relative border-t border-lijn pt-5">
-              <span className="text-sm font-semibold text-curve">Stap {i + 1}</span>
+            <li key={s.titel} className="border-t border-lijn pt-5">
+              <span className="text-sm font-semibold text-mauve">Stap {i + 1}</span>
               <h3 className="mt-1 text-lg font-semibold">{s.titel}</h3>
-              <p className="mt-2 leading-relaxed text-inkt-zacht">{s.tekst}</p>
+              <p className="mt-2 leading-relaxed text-mauve">{s.tekst}</p>
             </li>
           ))}
         </ol>
-      </section>
-
-      {/* Voor wie */}
-      <section className="mx-auto max-w-6xl px-5 pt-24">
-        <div className="rounded-xl border border-lijn bg-papier p-8 sm:p-10">
-          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Voor bedrijven met een grootverbruikaansluiting</h2>
-          <p className="mt-3 max-w-2xl leading-relaxed text-inkt-zacht">
-            Metricon is er voor aansluitingen groter dan 3x80A: productie,
-            logistiek, retail, vastgoed en bedrijventerreinen. Met meerdere
-            aansluitingen zie je alles op één plek. Een groepsweergave voor
-            energyhubs en bedrijventerreinen staat op de planning.
-          </p>
-        </div>
       </section>
 
       {/* FAQ */}
@@ -218,27 +236,26 @@ export default function Home() {
             <details key={item.id} className="group py-5">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium">
                 {item.vraag}
-                <span aria-hidden="true" className="text-2xl leading-none text-curve transition-transform group-open:rotate-45">+</span>
+                <span aria-hidden="true" className="text-2xl leading-none text-cocoa transition-transform group-open:rotate-45">+</span>
               </summary>
-              <p className="mt-3 leading-relaxed text-inkt-zacht">{item.antwoord}</p>
+              <p className="mt-3 leading-relaxed text-mauve">{item.antwoord}</p>
             </details>
           ))}
         </div>
-        <p className="mt-6 text-inkt-zacht">
+        <p className="mt-6 text-mauve">
           Staat je vraag er niet bij? Stel hem aan de assistent rechtsonder, of
-          laat hem achter in het formulier hieronder.
+          zet hem in het formulier hieronder.
         </p>
       </section>
 
-      {/* Aanmelden */}
-      <section id="aanmelden" className="mx-auto max-w-6xl scroll-mt-24 px-5 pt-24">
+      {/* Offerte */}
+      <section id="offerte" className="mx-auto max-w-6xl scroll-mt-24 px-5 pt-24">
         <div className="grid gap-12 md:grid-cols-[1fr_1.5fr]">
           <div>
-            <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Aanmelden voor de pilot</h2>
-            <p className="mt-4 leading-relaxed text-inkt-zacht">
-              We starten met een kleine groep bedrijven. Je krijgt als eerste
-              toegang tot het platform en praat mee over wat we bouwen. Aanmelden
-              verplicht je tot niets.
+            <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Offerte aanvragen</h2>
+            <p className="mt-4 leading-relaxed text-mauve">
+              Vertel welke meters je nodig hebt. Je krijgt een vaste prijs per
+              meter, zonder verplichtingen.
             </p>
           </div>
           <AanvraagForm />

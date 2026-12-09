@@ -6,7 +6,7 @@ import { zoekAntwoord } from "@/lib/kennisbank";
 // Chatberichten worden niet opgeslagen.
 
 const TERUGVAL =
-  "Daar heb ik geen betrouwbaar antwoord op. Laat je vraag achter via het aanmeldformulier onderaan de startpagina, dan reageert een medewerker.";
+  "Daar heb ik geen betrouwbaar antwoord op. Laat je vraag achter via het offerteformulier onderaan de startpagina, dan reageert een medewerker.";
 
 export async function POST(request: Request) {
   let vraag = "";

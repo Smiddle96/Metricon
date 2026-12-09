@@ -11,8 +11,8 @@ export default function Inloggen() {
       <InlogForm />
       <p className="mt-6 text-sm text-leisteen">
         Nog geen klant?{" "}
-        <Link href="/#aanmelden" className="text-curve underline underline-offset-2">
-          Meld je aan voor de pilot
+        <Link href="/#offerte" className="text-curve underline underline-offset-2">
+          Vraag een offerte aan
         </Link>
         .
       </p>

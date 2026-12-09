@@ -72,24 +72,24 @@ export function LoadChart() {
 
         {kwLijnen.map((kw) => (
           <g key={kw}>
-            <line x1={pad.l} x2={pad.l + iw} y1={y(kw)} y2={y(kw)} stroke="#c9d5d2" strokeWidth="1" />
-            <text x={pad.l - 10} y={y(kw) + 4} textAnchor="end" fontSize="13" fill="#56676c">
+            <line x1={pad.l} x2={pad.l + iw} y1={y(kw)} y2={y(kw)} stroke="#e2d5d0" strokeWidth="1" />
+            <text x={pad.l - 10} y={y(kw) + 4} textAnchor="end" fontSize="13" fill="#735451">
               {kw}
             </text>
           </g>
         ))}
-        <text x={pad.l - 10} y={pad.t - 6} textAnchor="end" fontSize="12" fill="#56676c">kW</text>
+        <text x={pad.l - 10} y={pad.t - 6} textAnchor="end" fontSize="12" fill="#735451">kW</text>
         {uren.map((u) => (
-          <text key={u} x={pad.l + (u / 24) * iw} y={H - 14} textAnchor="middle" fontSize="13" fill="#56676c">
+          <text key={u} x={pad.l + (u / 24) * iw} y={H - 14} textAnchor="middle" fontSize="13" fill="#735451">
             {`${String(u).padStart(2, "0")}:00`}
           </text>
         ))}
 
-        <path d={vlak} fill="#1f7f80" fillOpacity="0.1" className="na-curve" />
+        <path d={vlak} fill="#a6877c" fillOpacity="0.18" className="na-curve" />
         <path
           d={d}
           fill="none"
-          stroke="#1f7f80"
+          stroke="#735451"
           strokeWidth="2.25"
           strokeLinejoin="round"
           className="curve-teken"
@@ -97,25 +97,25 @@ export function LoadChart() {
         />
 
         {/* gecontracteerd transportvermogen */}
-        <line x1={pad.l} x2={pad.l + iw} y1={y(GECONTRACTEERD)} y2={y(GECONTRACTEERD)} stroke="#0e3b43" strokeWidth="1.5" />
-        <text x={pad.l + iw} y={y(GECONTRACTEERD) - 8} textAnchor="end" fontSize="13" fill="#0e3b43" fontWeight="600">
+        <line x1={pad.l} x2={pad.l + iw} y1={y(GECONTRACTEERD)} y2={y(GECONTRACTEERD)} stroke="#400101" strokeWidth="1.5" />
+        <text x={pad.l + iw} y={y(GECONTRACTEERD) - 8} textAnchor="end" fontSize="13" fill="#400101" fontWeight="600">
           {`Gecontracteerd ${GECONTRACTEERD} kW`}
         </text>
         {/* meldingsdrempel */}
-        <line x1={pad.l} x2={pad.l + iw} y1={y(DREMPEL)} y2={y(DREMPEL)} stroke="#e8a200" strokeWidth="1.5" strokeDasharray="6 5" />
-        <text x={pad.l + iw} y={y(DREMPEL) + 18} textAnchor="end" fontSize="13" fill="#8a6100">
+        <line x1={pad.l} x2={pad.l + iw} y1={y(DREMPEL)} y2={y(DREMPEL)} stroke="#a6877c" strokeWidth="1.5" strokeDasharray="6 5" />
+        <text x={pad.l + iw} y={y(DREMPEL) + 18} textAnchor="end" fontSize="13" fill="#735451">
           {`Melding bij 90% (${DREMPEL} kW)`}
         </text>
 
         {/* piek */}
         <g className="na-curve">
-          <circle cx={piekX} cy={y(piek)} r="7" fill="#e8a200" />
-          <circle cx={piekX} cy={y(piek)} r="13" fill="none" stroke="#e8a200" strokeWidth="1.5" />
-          <line x1={piekX} x2={piekX + 40} y1={y(piek)} y2={y(piek) - 2} stroke="#0e3b43" strokeWidth="1" />
-          <text x={piekX + 46} y={y(piek) + 2} fontSize="14" fill="#0e3b43" fontWeight="600">
+          <circle cx={piekX} cy={y(piek)} r="7" fill="#400101" />
+          <circle cx={piekX} cy={y(piek)} r="13" fill="none" stroke="#a6877c" strokeWidth="1.5" />
+          <line x1={piekX} x2={piekX + 40} y1={y(piek)} y2={y(piek) - 2} stroke="#400101" strokeWidth="1" />
+          <text x={piekX + 46} y={y(piek) + 2} fontSize="14" fill="#400101" fontWeight="600">
             {`${piek} kW om ${piekTijd}`}
           </text>
-          <text x={piekX + 46} y={y(piek) + 20} fontSize="13" fill="#56676c">
+          <text x={piekX + 46} y={y(piek) + 20} fontSize="13" fill="#735451">
             Melding verstuurd
           </text>
         </g>

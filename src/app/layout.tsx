@@ -12,11 +12,11 @@ const schibsted = Schibsted_Grotesk({
 
 export const metadata: Metadata = {
   title: {
-    default: "Metricon – meetdiensten voor grootverbruik",
+    default: "Metricon – meetbedrijf voor hoofdmeters, tussenmeters en BPM",
     template: "%s – Metricon",
   },
   description:
-    "Metricon regelt de meting van je grootverbruikaansluiting en geeft je je meetdata zoals je die wilt: overzichtelijk, te analyseren en in één klik te downloaden.",
+    "Metricon is een meetbedrijf voor hoofdmeters, tussenmeters en brutoproductiemeters. Snelle klantenservice, scherpe prijzen en een dataportal waarin je je meetdata in één klik downloadt.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

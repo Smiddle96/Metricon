@@ -8,16 +8,17 @@ export function SiteFooter() {
         <div className="max-w-sm">
           <Logo />
           <p className="mt-4 text-sm leading-relaxed text-krijt/75">
-            Meetdiensten voor grootverbruikaansluitingen, met een eigen platform
-            voor je meetdata.
+            Meetbedrijf voor hoofdmeters, tussenmeters en brutoproductiemeters,
+            met een dataportal waarin je je meetdata in één klik downloadt.
           </p>
         </div>
         <div>
           <h2 className="text-sm font-semibold">Metricon</h2>
           <ul className="mt-3 space-y-2 text-sm text-krijt/75">
-            <li><Link href="/#platform" className="hover:text-krijt">Platform</Link></li>
+            <li><Link href="/#meters" className="hover:text-krijt">Meters</Link></li>
+            <li><Link href="/#dataportal" className="hover:text-krijt">Dataportal</Link></li>
             <li><Link href="/over-ons" className="hover:text-krijt">Over ons</Link></li>
-            <li><Link href="/#aanmelden" className="hover:text-krijt">Aanmelden voor de pilot</Link></li>
+            <li><Link href="/#offerte" className="hover:text-krijt">Offerte aanvragen</Link></li>
           </ul>
         </div>
         <div>

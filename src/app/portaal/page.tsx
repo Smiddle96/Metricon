@@ -15,7 +15,7 @@ async function Welkom() {
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-4">
-      <p className="text-inkt-zacht">
+      <p className="text-mauve">
         Ingelogd als <span className="font-medium text-inkt">{user.email}</span>
       </p>
       <form action={uitloggen}>
@@ -30,17 +30,17 @@ async function Welkom() {
 export default function Portaal() {
   return (
     <section className="mx-auto max-w-6xl px-5 pt-14">
-      <h1 className="text-4xl font-semibold tracking-tight">Je portaal</h1>
+      <h1 className="text-4xl font-semibold tracking-tight">Je dataportal</h1>
       <div className="mt-6 border-b border-lijn pb-6">
         <Suspense fallback={<p className="text-leisteen">Je gegevens worden geladen…</p>}>
           <Welkom />
         </Suspense>
       </div>
       <div className="mt-10 rounded-xl border border-dashed border-lijn bg-papier p-10">
-        <h2 className="text-xl font-semibold">Hier komen je aansluitingen</h2>
-        <p className="mt-2 max-w-xl leading-relaxed text-inkt-zacht">
-          Zodra je meting loopt, zie je hier per aansluiting je verbruik per
-          kwartier, je pieken en je downloads.
+        <h2 className="text-xl font-semibold">Hier komen je meters</h2>
+        <p className="mt-2 max-w-xl leading-relaxed text-mauve">
+          Zodra je data binnenkomt, zie je hier per meter je kwartierwaarden,
+          je pieken en je downloads.
         </p>
       </div>
     </section>

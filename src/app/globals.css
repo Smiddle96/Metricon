@@ -1,15 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --color-inkt: #0e3b43;
-  --color-inkt-zacht: #2b5a62;
-  --color-krijt: #eef2f0;
-  --color-papier: #f9fbfa;
-  --color-leisteen: #56676c;
-  --color-lijn: #c9d5d2;
-  --color-curve: #1f7f80;
-  --color-signaal: #e8a200;
-  --color-signaal-zacht: #fbefd0;
+  /* Palet Metricon: Red Wine #400101, Vintage Mauve #735451, Cocoa Blush #A6877C */
+  --color-inkt: #400101; /* Red Wine: tekst, knoppen, donkere vlakken */
+  --color-inkt-zacht: #5a1c1a; /* hover op Red Wine */
+  --color-mauve: #735451; /* Vintage Mauve: secundaire tekst */
+  --color-cocoa: #a6877c; /* Cocoa Blush: lijnen, accenten, tekst op donker */
+  --color-krijt: #f6f1ef; /* lichte achtergrond, afgeleid van Cocoa Blush */
+  --color-papier: #fcfaf9; /* vlakken en invoervelden */
+  --color-leisteen: #735451; /* kleine tekst (= Vintage Mauve) */
+  --color-lijn: #e2d5d0; /* dunne lijnen (Cocoa Blush, licht) */
+  --color-curve: #735451; /* accenttekst op licht (= Vintage Mauve) */
+  --color-signaal: #a6877c; /* accent op donker (= Cocoa Blush) */
+  --color-signaal-zacht: #eee2dd; /* zachte markering */
   --color-fout: #b3261e;
   --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
 }

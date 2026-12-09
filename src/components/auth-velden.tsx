@@ -8,11 +8,11 @@ export function AuthKader({ titel, children }: { titel: string; children: React.
   return (
     <div className="mx-auto grid max-w-5xl gap-12 px-5 pt-14 sm:pt-20 md:grid-cols-2 md:items-start">
       <div className="hidden md:block">
-        <p className="text-sm font-medium text-curve">Klantportaal</p>
+        <p className="text-sm font-medium text-curve">Dataportal</p>
         <p className="mt-3 text-3xl font-semibold leading-tight tracking-tight">
-          Je meetdata per kwartier, je analyses en je downloads op één plek.
+          Al je meters, je analyses en je downloads op één plek.
         </p>
-        <p className="mt-4 leading-relaxed text-inkt-zacht">
+        <p className="mt-4 leading-relaxed text-mauve">
           Accounts maken we aan bij de start van je meetcontract. Collega&apos;s
           toegang geven kan daarna vanuit het portaal.
         </p>

@@ -5,9 +5,9 @@ import { useEffect, useRef, useState } from "react";
 type Bericht = { van: "bezoeker" | "assistent"; tekst: string };
 
 const suggesties = [
+  "Welke meters verzorgen jullie?",
   "Wat kost het?",
-  "Hoe werkt overstappen?",
-  "Wat kan ik in het platform?",
+  "Hoe download ik mijn meetdata?",
 ];
 
 const welkom: Bericht = {
@@ -68,7 +68,7 @@ export function ChatWidget() {
           role="dialog"
           aria-label="Chat met de Metricon-assistent"
           onKeyDown={(e) => e.key === "Escape" && sluit()}
-          className="flex h-[min(560px,calc(100vh-7rem))] w-[min(380px,calc(100vw-2rem))] flex-col overflow-hidden rounded-xl border border-lijn bg-papier shadow-[0_12px_40px_-12px_rgba(14,59,67,0.35)]"
+          className="flex h-[min(560px,calc(100vh-7rem))] w-[min(380px,calc(100vw-2rem))] flex-col overflow-hidden rounded-xl border border-lijn bg-papier shadow-[0_12px_40px_-12px_rgba(64,1,1,0.3)]"
         >
           <header className="flex items-start justify-between gap-3 border-b border-lijn px-4 py-3">
             <div>
@@ -156,7 +156,7 @@ export function ChatWidget() {
         type="button"
         onClick={() => (open ? sluit() : setOpen(true))}
         aria-expanded={open}
-        className="flex items-center gap-2 rounded-full bg-inkt px-4 py-3 text-sm font-medium text-papier ring-1 ring-krijt/40 shadow-[0_8px_24px_-8px_rgba(14,59,67,0.5)] hover:bg-inkt-zacht"
+        className="flex items-center gap-2 rounded-full bg-inkt px-4 py-3 text-sm font-medium text-papier ring-1 ring-krijt/40 shadow-[0_8px_24px_-8px_rgba(64,1,1,0.45)] hover:bg-inkt-zacht"
       >
         <svg viewBox="0 0 20 20" className="h-4 w-4" aria-hidden="true" fill="none">
           <path d="M3 4h14v9H8l-4 3v-3H3z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />

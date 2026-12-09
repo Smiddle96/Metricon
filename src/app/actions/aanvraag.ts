@@ -5,10 +5,11 @@ import { createClient } from "@/lib/supabase/server";
 export type AanvraagStatus = {
   ok: boolean;
   melding: string;
-  velden?: Partial<Record<"naam" | "bedrijf" | "email" | "toestemming", string>>;
+  velden?: Partial<Record<"naam" | "bedrijf" | "email" | "metertypes" | "toestemming", string>>;
 };
 
 const emailPatroon = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const METERTYPES = ["hoofdmeter", "tussenmeter", "brutoproductiemeter"];
 
 export async function verstuurAanvraag(
   _vorige: AanvraagStatus | null,
@@ -16,7 +17,7 @@ export async function verstuurAanvraag(
 ): Promise<AanvraagStatus> {
   // Honeypot: echte bezoekers vullen dit verborgen veld niet in.
   if (String(form.get("website") ?? "").trim() !== "") {
-    return { ok: true, melding: "Bedankt, je aanmelding is ontvangen." };
+    return { ok: true, melding: "Bedankt, je offerteaanvraag is ontvangen." };
   }
 
   const naam = String(form.get("naam") ?? "").trim();
@@ -24,6 +25,11 @@ export async function verstuurAanvraag(
   const email = String(form.get("email") ?? "").trim();
   const telefoon = String(form.get("telefoon") ?? "").trim();
   const aansluitingen = String(form.get("aansluitingen") ?? "").trim();
+  const metertypes = form
+    .getAll("metertypes")
+    .map(String)
+    .filter((m) => METERTYPES.includes(m));
+  const ean = String(form.get("ean") ?? "").trim();
   const bericht = String(form.get("bericht") ?? "").trim();
   const toestemming = form.get("toestemming") === "ja";
 
@@ -31,6 +37,7 @@ export async function verstuurAanvraag(
   if (!naam) velden.naam = "Vul je naam in.";
   if (!bedrijf) velden.bedrijf = "Vul de naam van je bedrijf in.";
   if (!emailPatroon.test(email)) velden.email = "Vul een geldig e-mailadres in.";
+  if (metertypes.length === 0) velden.metertypes = "Kies minstens één type meter.";
   if (!toestemming)
     velden.toestemming = "Geef toestemming om contact met je op te nemen.";
   if (Object.keys(velden).length > 0) {
@@ -44,6 +51,8 @@ export async function verstuurAanvraag(
     email: email.slice(0, 320),
     telefoon: telefoon.slice(0, 50) || null,
     aansluitingen: aansluitingen || null,
+    metertypes: metertypes.join(","),
+    ean: ean.slice(0, 200) || null,
     bericht: bericht.slice(0, 4000) || null,
     bron: "website",
   });
@@ -53,12 +62,12 @@ export async function verstuurAanvraag(
     return {
       ok: false,
       melding:
-        "Je aanmelding is niet verstuurd door een storing aan onze kant. Probeer het later opnieuw.",
+        "Je aanvraag is niet verstuurd door een storing aan onze kant. Probeer het later opnieuw.",
     };
   }
 
   return {
     ok: true,
-    melding: "Bedankt, je aanmelding is ontvangen. We nemen binnen twee werkdagen contact met je op.",
+    melding: "Bedankt, je offerteaanvraag is ontvangen. We nemen zo snel mogelijk contact met je op.",
   };
 }

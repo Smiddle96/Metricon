@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 // Vul bedrijfsgegevens (rechtsvorm, KvK, adres, contactadres) aan.
 export default function Privacy() {
   return (
-    <article className="mx-auto max-w-2xl px-5 pt-14 leading-relaxed text-inkt-zacht sm:pt-20">
+    <article className="mx-auto max-w-2xl px-5 pt-14 leading-relaxed text-mauve sm:pt-20">
       <h1 className="text-4xl font-semibold tracking-tight text-inkt">Privacyverklaring</h1>
       <p className="mt-4 rounded-md bg-signaal-zacht px-4 py-3 text-sm text-inkt">
         Dit is een conceptversie. De definitieve verklaring volgt voor de start
@@ -18,15 +18,15 @@ export default function Privacy() {
 
       <h2 className="mt-10 text-xl font-semibold text-inkt">Welke gegevens we verwerken</h2>
       <p className="mt-3">
-        Als je je aanmeldt via onze website, verwerken we je naam, bedrijfsnaam,
-        e-mailadres, telefoonnummer (als je dat invult), het aantal aansluitingen
-        en je toelichting.
+        Als je via onze website een offerte aanvraagt, verwerken we je naam,
+        bedrijfsnaam, e-mailadres, telefoonnummer (als je dat invult), de meters
+        die je nodig hebt, je EAN-code (als je die invult) en je toelichting.
       </p>
 
       <h2 className="mt-8 text-xl font-semibold text-inkt">Waarvoor</h2>
       <p className="mt-3">
         We gebruiken deze gegevens alleen om contact met je op te nemen over je
-        aanmelding en om je een offerte te kunnen sturen.
+        aanvraag en om je een offerte te kunnen sturen.
       </p>
 
       <h2 className="mt-8 text-xl font-semibold text-inkt">Chatassistent</h2>

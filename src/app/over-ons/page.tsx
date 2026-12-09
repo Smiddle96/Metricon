@@ -21,7 +21,7 @@ const principes = [
   {
     titel: "Snel waar het kan, persoonlijk waar het moet",
     tekst:
-      "Veel van ons werk is geautomatiseerd, zodat vragen direct antwoord krijgen en we onze kosten laag houden. Voor advies, uitzonderingen en klachten spreek je een mens.",
+      "Veel van ons werk is geautomatiseerd. Daardoor krijg je snel antwoord en houden we onze prijzen scherp. Voor advies, uitzonderingen en klachten spreek je een mens.",
   },
 ];
 
@@ -34,19 +34,20 @@ export default function OverOns() {
           factuur moet onderbouwen.
         </h1>
         <div className="mt-10 grid gap-10 md:grid-cols-2">
-          <p className="text-lg leading-relaxed text-inkt-zacht">
+          <p className="text-lg leading-relaxed text-mauve">
             Elk bedrijf met een grootverbruikaansluiting heeft een meetbedrijf.
             Toch weten weinig bedrijven wat hun eigen meetdata ze vertelt. De
             data zit in portalen die lastig werken, en wie haar wil analyseren,
             begint met exporteren en puzzelen.
           </p>
-          <p className="text-lg leading-relaxed text-inkt-zacht">
+          <p className="text-lg leading-relaxed text-mauve">
             Ondertussen wordt die data belangrijker. Met netcongestie, zonnepanelen
             op het dak en batterijen op het terrein wil je weten hoe dicht je
             bij je grens zit en waar ruimte ligt. Metricon is opgericht door
             mensen die al jaren met bedrijven werken aan inkoop, netcongestie,
             flexibiliteit en energyhubs. We bouwen het meetbedrijf dat we zelf
-            hadden willen hebben.
+            hadden willen hebben: snel, scherp geprijsd en met data die je
+            gewoon kunt gebruiken.
           </p>
         </div>
       </section>
@@ -57,7 +58,7 @@ export default function OverOns() {
           {principes.map((p) => (
             <div key={p.titel}>
               <dt className="text-lg font-semibold">{p.titel}</dt>
-              <dd className="mt-2 leading-relaxed text-inkt-zacht">{p.tekst}</dd>
+              <dd className="mt-2 leading-relaxed text-mauve">{p.tekst}</dd>
             </div>
           ))}
         </dl>
@@ -66,14 +67,14 @@ export default function OverOns() {
       <section className="mx-auto max-w-6xl px-5 pt-24">
         <div className="rounded-xl bg-inkt p-8 text-krijt sm:p-12">
           <h2 className="max-w-2xl text-2xl font-semibold tracking-tight sm:text-3xl">
-            Samen met een erkend meetverantwoordelijke
+            Eén aanspreekpunt voor al je meters
           </h2>
           <p className="mt-4 max-w-2xl leading-relaxed text-krijt/80">
-            Meten is vakwerk met wettelijke eisen. Daarom werken we samen met een
-            erkend meetverantwoordelijke. Die plaatst en certificeert de meter,
-            verzorgt onderhoud en storingen en levert de gevalideerde meetdata
-            aan netbeheerder en leverancier. Wij sluiten het contract met je af,
-            factureren, zijn je aanspreekpunt en leveren het platform.
+            Meten is vakwerk met wettelijke eisen. Meters worden geplaatst,
+            gecertificeerd en onderhouden volgens die eisen, en de gevalideerde
+            meetdata gaat naar netbeheerder en leverancier. Voor jou blijft het
+            simpel: één contract, één factuur, één aanspreekpunt en één
+            dataportal voor je hoofdmeters, tussenmeters en brutoproductiemeters.
           </p>
         </div>
       </section>
@@ -83,10 +84,10 @@ export default function OverOns() {
       <section className="mx-auto max-w-6xl px-5 pt-24">
         <div className="flex flex-col items-start justify-between gap-6 border-t border-lijn pt-10 md:flex-row md:items-center">
           <p className="max-w-xl text-xl font-medium">
-            Wil je meedoen aan de pilot of eerst kennismaken?
+            Benieuwd wat Metricon voor jouw meters kost?
           </p>
-          <Link href="/#aanmelden" className="rounded-md bg-inkt px-5 py-3 font-medium text-papier hover:bg-inkt-zacht">
-            Aanmelden voor de pilot
+          <Link href="/#offerte" className="rounded-md bg-inkt px-5 py-3 font-medium text-papier hover:bg-inkt-zacht">
+            Offerte aanvragen
           </Link>
         </div>
       </section>
