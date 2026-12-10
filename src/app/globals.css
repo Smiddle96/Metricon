@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  /* Palet Metricon: Red Wine #400101, Vintage Mauve #735451, Cocoa Blush #A6877C */
-  --color-inkt: #400101; /* Red Wine: tekst, knoppen, donkere vlakken */
-  --color-inkt-zacht: #5a1c1a; /* hover op Red Wine */
-  --color-mauve: #735451; /* Vintage Mauve: secundaire tekst */
-  --color-cocoa: #a6877c; /* Cocoa Blush: lijnen, accenten, tekst op donker */
-  --color-krijt: #f6f1ef; /* lichte achtergrond, afgeleid van Cocoa Blush */
-  --color-papier: #fcfaf9; /* vlakken en invoervelden */
-  --color-leisteen: #735451; /* kleine tekst (= Vintage Mauve) */
-  --color-lijn: #e2d5d0; /* dunne lijnen (Cocoa Blush, licht) */
-  --color-curve: #735451; /* accenttekst op licht (= Vintage Mauve) */
-  --color-signaal: #a6877c; /* accent op donker (= Cocoa Blush) */
-  --color-signaal-zacht: #eee2dd; /* zachte markering */
-  --color-fout: #b3261e;
+  /* Metricon donker: nachtblauw als basis, amber = meters en meldingen, cyaan = data */
+  --color-nacht: #0a1322; /* pagina-achtergrond */
+  --color-diep: #060c17; /* diepere vlakken, footer */
+  --color-vlak: #111c2e; /* kaarten en invoervelden */
+  --color-vlak-licht: #18263c;
+  --color-tekst: #e9eef5;
+  --color-zacht: #9aa9bf; /* secundaire tekst */
+  --color-lijn: #1f2d45;
+  --color-accent: #f2b544; /* amber: meters, knoppen, meldingen */
+  --color-accent-licht: #f7c96b;
+  --color-accent-zacht: #3a2e12;
+  --color-data: #4fc3e0; /* cyaan: meetdata en curves */
+  --color-fout: #f27a6e;
   --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -21,18 +21,22 @@ html {
   scroll-behavior: smooth;
 }
 
+html {
+  color-scheme: dark;
+}
+
 body {
-  background: var(--color-krijt);
-  color: var(--color-inkt);
+  background: var(--color-nacht);
+  color: var(--color-tekst);
   font-family: var(--font-sans);
 }
 
 ::selection {
-  background: var(--color-signaal-zacht);
+  background: var(--color-accent-zacht);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-signaal);
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 

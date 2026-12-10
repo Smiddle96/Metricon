@@ -9,9 +9,9 @@ export default function Inloggen() {
   return (
     <AuthKader titel="Inloggen">
       <InlogForm />
-      <p className="mt-6 text-sm text-leisteen">
+      <p className="mt-6 text-sm text-zacht">
         Nog geen klant?{" "}
-        <Link href="/#offerte" className="text-curve underline underline-offset-2">
+        <Link href="/#offerte" className="text-zacht underline underline-offset-2">
           Vraag een offerte aan
         </Link>
         .

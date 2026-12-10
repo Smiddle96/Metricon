@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { LoadChart } from "@/components/load-chart";
+import { Terrein } from "@/components/terrein/terrein";
+import { PortaalScroll } from "@/components/portaal-scroll";
 import { AanvraagForm } from "@/components/aanvraag-form";
 import { faqItems } from "@/lib/kennisbank";
 
@@ -41,24 +42,12 @@ const meters = [
 
 const functies = [
   {
-    titel: "Downloaden in één klik",
-    tekst: "CSV of Excel, over elke periode die je kiest, voor één meter of al je meters tegelijk. Of automatisch per mail.",
-  },
-  {
-    titel: "Elk kwartier in beeld",
+    titel: "Realtime waar het kan",
     tekst: "Verbruik, teruglevering en productie per kwartier, dag, maand en jaar. Realtime als je meting dat ondersteunt.",
-  },
-  {
-    titel: "Pieken tegenover je grens",
-    tekst: "Zie hoe dicht je bij je gecontracteerd transportvermogen komt, en of je contract nog past.",
   },
   {
     titel: "Basislast en zonnestroom",
     tekst: "Wat er 's nachts en in het weekend doorloopt, en hoeveel van je eigen zonnestroom je zelf gebruikt.",
-  },
-  {
-    titel: "Meldingen",
-    tekst: "Stel een drempel in, bijvoorbeeld 90% van je transportvermogen, en krijg bericht als je die nadert.",
   },
   {
     titel: "Rapport in je mailbox",
@@ -114,23 +103,23 @@ export default function Home() {
             Het meetbedrijf dat snel antwoordt en je data gewoon laat downloaden.
           </h1>
           <div className="max-w-md">
-            <p className="text-lg leading-relaxed text-mauve">
+            <p className="text-lg leading-relaxed text-zacht">
               Metricon verzorgt hoofdmeters, tussenmeters en brutoproductiemeters
               voor grootverbruik. Tegen een scherpe prijs, met een dataportal
               waarin je je meetdata ziet en in één klik downloadt.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="#offerte" className="rounded-md bg-inkt px-5 py-3 font-medium text-papier hover:bg-inkt-zacht">
+              <Link href="#offerte" className="rounded-md bg-accent px-5 py-3 font-medium text-nacht hover:bg-accent-licht">
                 Offerte aanvragen
               </Link>
-              <Link href="#dataportal" className="rounded-md border border-inkt/30 px-5 py-3 font-medium hover:border-inkt">
+              <Link href="#dataportal" className="rounded-md border border-tekst/30 px-5 py-3 font-medium hover:border-tekst">
                 Bekijk het dataportal
               </Link>
             </div>
           </div>
         </div>
-        <div className="mt-12 rounded-xl border border-lijn bg-papier px-3 pb-4 pt-5 sm:px-6">
-          <LoadChart />
+        <div className="mt-12">
+          <Terrein />
         </div>
       </section>
 
@@ -139,9 +128,9 @@ export default function Home() {
         <h2 className="sr-only">Waar Metricon voor staat</h2>
         <div className="grid gap-10 md:grid-cols-3">
           {pijlers.map((p) => (
-            <div key={p.titel} className="border-t-2 border-inkt pt-5">
+            <div key={p.titel} className="border-t-2 border-accent pt-5">
               <h3 className="text-2xl font-semibold tracking-tight">{p.titel}</h3>
-              <p className="mt-3 leading-relaxed text-mauve">{p.tekst}</p>
+              <p className="mt-3 leading-relaxed text-zacht">{p.tekst}</p>
             </div>
           ))}
         </div>
@@ -150,11 +139,11 @@ export default function Home() {
       {/* Meters */}
       <section id="meters" className="mx-auto max-w-6xl scroll-mt-24 px-5 pt-24">
         <h2 className="max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">Welke meters we verzorgen</h2>
-        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-mauve">
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-zacht">
           Eén meetbedrijf voor al je meters. Plaatsen, beheren, uitlezen en de
           data in je dataportal.
         </p>
-        <div className="mt-10 overflow-hidden rounded-xl border border-lijn bg-papier">
+        <div className="mt-10 overflow-hidden rounded-xl border border-lijn bg-vlak">
           {meters.map((m, i) => (
             <div
               key={m.naam}
@@ -162,33 +151,30 @@ export default function Home() {
             >
               <h3 className="text-xl font-semibold">{m.naam}</h3>
               <p className="leading-relaxed">{m.wat}</p>
-              <p className="leading-relaxed text-mauve">{m.waarvoor}</p>
+              <p className="leading-relaxed text-zacht">{m.waarvoor}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* Dataportal */}
-      <section id="dataportal" className="mx-auto max-w-6xl scroll-mt-24 px-5 pt-24">
-        <div className="max-w-2xl">
-          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Het dataportal</h2>
-          <p className="mt-4 text-lg leading-relaxed text-mauve">
-            Meten is bij elk meetbedrijf wettelijk geregeld. Het verschil zit in
-            wat je met de data kunt.
-          </p>
-        </div>
-        <dl className="mt-12 grid gap-x-12 gap-y-10 border-t border-lijn pt-10 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="pt-16">
+        <PortaalScroll />
+      </div>
+      <section className="mx-auto max-w-6xl px-5">
+        <h2 className="text-xl font-semibold tracking-tight">Verder in het dataportal</h2>
+        <dl className="mt-6 grid gap-x-12 gap-y-8 border-t border-lijn pt-8 sm:grid-cols-3">
           {functies.map((f) => (
             <div key={f.titel}>
-              <dt className="text-lg font-semibold">{f.titel}</dt>
-              <dd className="mt-2 leading-relaxed text-mauve">{f.tekst}</dd>
+              <dt className="font-semibold">{f.titel}</dt>
+              <dd className="mt-2 leading-relaxed text-zacht">{f.tekst}</dd>
             </div>
           ))}
         </dl>
       </section>
 
       {/* Verschil */}
-      <section className="mt-24 bg-inkt py-20 text-krijt">
+      <section className="mt-24 border-y border-lijn bg-diep py-20 text-tekst">
         <div className="mx-auto max-w-6xl px-5">
           <h2 className="max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">
             Wat er anders is bij Metricon
@@ -196,15 +182,15 @@ export default function Home() {
           <div className="mt-10 overflow-x-auto">
             <table className="w-full min-w-[560px] border-collapse text-left">
               <thead>
-                <tr className="border-b border-krijt/25 text-sm text-krijt/70">
+                <tr className="border-b border-tekst/25 text-sm text-tekst/70">
                   <th scope="col" className="w-1/2 py-3 pr-6 font-medium">Wat je vaak gewend bent</th>
-                  <th scope="col" className="w-1/2 py-3 font-medium text-cocoa">Bij Metricon</th>
+                  <th scope="col" className="w-1/2 py-3 font-medium text-accent">Bij Metricon</th>
                 </tr>
               </thead>
               <tbody>
                 {verschillen.map((r) => (
-                  <tr key={r.nu} className="border-b border-krijt/15 align-top">
-                    <td className="py-5 pr-6 text-krijt/70">{r.nu}</td>
+                  <tr key={r.nu} className="border-b border-tekst/15 align-top">
+                    <td className="py-5 pr-6 text-tekst/70">{r.nu}</td>
                     <td className="py-5 text-lg">{r.metricon}</td>
                   </tr>
                 ))}
@@ -220,9 +206,9 @@ export default function Home() {
         <ol className="mt-10 grid gap-8 md:grid-cols-4">
           {stappen.map((s, i) => (
             <li key={s.titel} className="border-t border-lijn pt-5">
-              <span className="text-sm font-semibold text-mauve">Stap {i + 1}</span>
+              <span className="text-sm font-semibold text-zacht">Stap {i + 1}</span>
               <h3 className="mt-1 text-lg font-semibold">{s.titel}</h3>
-              <p className="mt-2 leading-relaxed text-mauve">{s.tekst}</p>
+              <p className="mt-2 leading-relaxed text-zacht">{s.tekst}</p>
             </li>
           ))}
         </ol>
@@ -236,13 +222,13 @@ export default function Home() {
             <details key={item.id} className="group py-5">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium">
                 {item.vraag}
-                <span aria-hidden="true" className="text-2xl leading-none text-cocoa transition-transform group-open:rotate-45">+</span>
+                <span aria-hidden="true" className="text-2xl leading-none text-accent transition-transform group-open:rotate-45">+</span>
               </summary>
-              <p className="mt-3 leading-relaxed text-mauve">{item.antwoord}</p>
+              <p className="mt-3 leading-relaxed text-zacht">{item.antwoord}</p>
             </details>
           ))}
         </div>
-        <p className="mt-6 text-mauve">
+        <p className="mt-6 text-zacht">
           Staat je vraag er niet bij? Stel hem aan de assistent rechtsonder, of
           zet hem in het formulier hieronder.
         </p>
@@ -253,7 +239,7 @@ export default function Home() {
         <div className="grid gap-12 md:grid-cols-[1fr_1.5fr]">
           <div>
             <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Offerte aanvragen</h2>
-            <p className="mt-4 leading-relaxed text-mauve">
+            <p className="mt-4 leading-relaxed text-zacht">
               Vertel welke meters je nodig hebt. Je krijgt een vaste prijs per
               meter, zonder verplichtingen.
             </p>

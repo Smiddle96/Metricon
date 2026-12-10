@@ -7,5 +7,5 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   // Alleen waar de sessie ertoe doet; statische bestanden en de rest blijven snel.
-  matcher: ["/portaal/:path*", "/account/:path*", "/inloggen", "/auth/:path*"],
+  matcher: ["/portaal/:path*", "/account/:path*", "/beheer/:path*", "/inloggen", "/auth/:path*"],
 };

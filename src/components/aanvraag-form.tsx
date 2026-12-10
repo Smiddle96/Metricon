@@ -5,7 +5,7 @@ import { useActionState } from "react";
 import { verstuurAanvraag, type AanvraagStatus } from "@/app/actions/aanvraag";
 
 const veldClass =
-  "mt-1.5 w-full rounded-md border border-lijn bg-papier px-3 py-2.5 text-inkt placeholder:text-leisteen/70 focus:border-inkt focus:outline-none aria-[invalid=true]:border-fout";
+  "mt-1.5 w-full rounded-md border border-lijn bg-vlak px-3 py-2.5 text-tekst placeholder:text-zacht/70 focus:border-tekst focus:outline-none aria-[invalid=true]:border-fout";
 
 function Fout({ id, tekst }: { id: string; tekst?: string }) {
   if (!tekst) return null;
@@ -24,7 +24,7 @@ export function AanvraagForm() {
 
   if (status?.ok) {
     return (
-      <div role="status" className="rounded-lg border border-curve/40 bg-papier p-6">
+      <div role="status" className="rounded-lg border border-data/40 bg-vlak p-6">
         <p className="text-lg font-medium">{status.melding}</p>
       </div>
     );
@@ -61,9 +61,27 @@ export function AanvraagForm() {
       </div>
       <div>
         <label htmlFor="telefoon" className="text-sm font-medium">
-          Telefoon <span className="font-normal text-leisteen">(optioneel)</span>
+          Telefoon <span className="font-normal text-zacht">(optioneel)</span>
         </label>
         <input id="telefoon" name="telefoon" type="tel" autoComplete="tel" className={veldClass} />
+      </div>
+      <div>
+        <label htmlFor="kvk" className="text-sm font-medium">
+          KvK-nummer <span className="font-normal text-zacht">(optioneel)</span>
+        </label>
+        <input id="kvk" name="kvk" inputMode="numeric" maxLength={8} className={veldClass}
+          aria-invalid={!!v.kvk} aria-describedby={v.kvk ? "kvk-fout" : undefined} />
+        <Fout id="kvk-fout" tekst={v.kvk} />
+      </div>
+      <div>
+        <label htmlFor="vermogensklasse" className="text-sm font-medium">Aansluiting</label>
+        <select id="vermogensklasse" name="vermogensklasse" defaultValue="" className={veldClass}>
+          <option value="">Kies het gecontracteerd vermogen</option>
+          <option value="tot_1mw">Tot 1 MW</option>
+          <option value="1_2mw">1 tot 2 MW</option>
+          <option value="boven_2mw">Meer dan 2 MW</option>
+          <option value="onbekend">Weet ik niet</option>
+        </select>
       </div>
       <fieldset className="sm:col-span-2" aria-describedby={v.metertypes ? "metertypes-fout" : undefined}>
         <legend className="text-sm font-medium">Welke meters heb je nodig?</legend>
@@ -74,13 +92,19 @@ export function AanvraagForm() {
             ["brutoproductiemeter", "Brutoproductiemeter"],
           ].map(([waarde, label]) => (
             <label key={waarde} className="flex items-center gap-2">
-              <input type="checkbox" name="metertypes" value={waarde} className="h-4 w-4 accent-inkt" />
+              <input type="checkbox" name="metertypes" value={waarde} className="h-4 w-4 accent-accent" />
               {label}
             </label>
           ))}
         </div>
         <Fout id="metertypes-fout" tekst={v.metertypes} />
       </fieldset>
+      <div className="sm:col-span-2">
+        <label className="flex items-center gap-2 text-sm">
+          <input type="checkbox" name="realtime" value="ja" className="h-4 w-4 accent-accent" />
+          Ik wil ook realtime data (bijna live inzicht, naast kwartierwaarden)
+        </label>
+      </div>
       <div>
         <label htmlFor="aansluitingen" className="text-sm font-medium">Aantal meters</label>
         <select id="aansluitingen" name="aansluitingen" defaultValue="" className={veldClass}>
@@ -94,21 +118,48 @@ export function AanvraagForm() {
       </div>
       <div>
         <label htmlFor="ean" className="text-sm font-medium">
-          EAN-code(s) <span className="font-normal text-leisteen">(optioneel)</span>
+          EAN-code(s) <span className="font-normal text-zacht">(optioneel)</span>
         </label>
         <input id="ean" name="ean" inputMode="numeric" className={veldClass} placeholder="18 cijfers, begint met 87" />
       </div>
+      <div>
+        <label htmlFor="huidig_meetbedrijf" className="text-sm font-medium">
+          Huidig meetbedrijf <span className="font-normal text-zacht">(optioneel)</span>
+        </label>
+        <input id="huidig_meetbedrijf" name="huidig_meetbedrijf" list="meetbedrijven" className={veldClass} />
+        <datalist id="meetbedrijven">
+          <option value="Kenter Groendus" />
+          <option value="Fudura" />
+          <option value="Joulz" />
+          <option value="Weet ik niet" />
+        </datalist>
+      </div>
+      <div>
+        <label htmlFor="einddatum_contract" className="text-sm font-medium">
+          Einddatum huidig contract <span className="font-normal text-zacht">(optioneel)</span>
+        </label>
+        <input id="einddatum_contract" name="einddatum_contract" type="date" className={veldClass} />
+      </div>
+      <div>
+        <label htmlFor="huidig_tarief" className="text-sm font-medium">
+          Huidig tarief per meter per maand, excl. btw{" "}
+          <span className="font-normal text-zacht">(optioneel)</span>
+        </label>
+        <input id="huidig_tarief" name="huidig_tarief" inputMode="decimal" placeholder="bijv. 85,00" className={veldClass}
+          aria-invalid={!!v.huidig_tarief} aria-describedby={v.huidig_tarief ? "tarief-fout" : undefined} />
+        <Fout id="tarief-fout" tekst={v.huidig_tarief} />
+      </div>
       <div className="sm:col-span-2">
         <label htmlFor="bericht" className="text-sm font-medium">
-          Vraag of toelichting <span className="font-normal text-leisteen">(optioneel)</span>
+          Vraag of toelichting <span className="font-normal text-zacht">(optioneel)</span>
         </label>
         <textarea id="bericht" name="bericht" rows={4} className={veldClass}
-          placeholder="Bijvoorbeeld: bij wie zit je nu en wanneer loopt je contract af?" />
+          placeholder="Bijvoorbeeld: meerdere locaties, of een zonnepark naast je hoofdaansluiting." />
       </div>
       <div className="sm:col-span-2">
         <label className="flex items-start gap-3 text-sm leading-relaxed">
           <input type="checkbox" name="toestemming" value="ja"
-            className="mt-1 h-4 w-4 accent-inkt"
+            className="mt-1 h-4 w-4 accent-accent"
             aria-invalid={!!v.toestemming} aria-describedby={v.toestemming ? "toestemming-fout" : undefined} />
           <span>
             Metricon mag contact met me opnemen over mijn aanvraag. Lees hoe we
@@ -121,7 +172,7 @@ export function AanvraagForm() {
 
       <div className="sm:col-span-2 flex flex-wrap items-center gap-4">
         <button type="submit" disabled={bezig}
-          className="rounded-md bg-inkt px-5 py-3 font-medium text-papier hover:bg-inkt-zacht disabled:opacity-60">
+          className="rounded-md bg-accent px-5 py-3 font-medium text-nacht hover:bg-accent-licht disabled:opacity-60">
           {bezig ? "Bezig met versturen…" : "Offerte aanvragen"}
         </button>
         {status && !status.ok && (

@@ -13,7 +13,7 @@ export default function WachtwoordVergeten() {
         <p role="status" className="leading-relaxed">{status.melding}</p>
       ) : (
         <form action={actie} className="space-y-5">
-          <p className="text-sm leading-relaxed text-mauve">
+          <p className="text-sm leading-relaxed text-zacht">
             Vul je e-mailadres in. Je krijgt een link om een nieuw wachtwoord in te stellen.
           </p>
           <div>
@@ -27,7 +27,7 @@ export default function WachtwoordVergeten() {
         </form>
       )}
       <p className="mt-6 text-sm">
-        <Link href="/inloggen" className="text-curve underline underline-offset-2">Terug naar inloggen</Link>
+        <Link href="/inloggen" className="text-zacht underline underline-offset-2">Terug naar inloggen</Link>
       </p>
     </AuthKader>
   );

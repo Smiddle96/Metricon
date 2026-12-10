@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 // Paden waarvoor je ingelogd moet zijn.
-const BEVEILIGD = ["/portaal", "/account"];
+const BEVEILIGD = ["/portaal", "/account", "/beheer"];
 
 // Houdt de Supabase-sessie actueel en stuurt niet-ingelogde bezoekers
 // van beveiligde pagina's naar /inloggen.

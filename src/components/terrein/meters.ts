@@ -1,0 +1,36 @@
+// De meters op het 3D-bedrijventerrein. Tekst hier aanpassen, niet in de scène.
+export type MeterId = "hoofdmeter" | "bpm" | "tussen-1" | "tussen-2" | "tussen-3";
+
+export type MeterInfo = {
+  id: MeterId;
+  soort: "Hoofdmeter" | "Brutoproductiemeter" | "Tussenmeter";
+  plek: string;
+  tekst: string;
+  /** Positie van het meetpunt in de scène [x, y, z] */
+  positie: [number, number, number];
+};
+
+const tussenTekst =
+  "Meet het verbruik van één productielijn, achter de hoofdmeter. Zo zie je per lijn wat die verbruikt en waar je kunt besparen, en kun je kosten eerlijk doorbelasten.";
+
+export const meters: MeterInfo[] = [
+  {
+    id: "hoofdmeter",
+    soort: "Hoofdmeter",
+    plek: "Kantoren",
+    tekst:
+      "Meet alles wat de aansluiting van het net afneemt en eraan teruglevert. De basis voor de facturen van netbeheerder en leverancier, en verplicht bij een aansluiting groter dan 3x80A.",
+    positie: [-4.1, 0, -0.6],
+  },
+  {
+    id: "bpm",
+    soort: "Brutoproductiemeter",
+    plek: "Zon- en windpark",
+    tekst:
+      "Meet hoeveel stroom het zon- en windpark opwekt, voordat er iets wordt verbruikt. Onder meer nodig voor SDE++ en voor garanties van oorsprong.",
+    positie: [4.4, 0, 0.9],
+  },
+  { id: "tussen-1", soort: "Tussenmeter", plek: "Productielijn 1", tekst: tussenTekst, positie: [-2.6, 0, 2.6] },
+  { id: "tussen-2", soort: "Tussenmeter", plek: "Productielijn 2", tekst: tussenTekst, positie: [-2.6, 0, 3.8] },
+  { id: "tussen-3", soort: "Tussenmeter", plek: "Productielijn 3", tekst: tussenTekst, positie: [-2.6, 0, 5.0] },
+];

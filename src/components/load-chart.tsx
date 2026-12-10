@@ -1,130 +1,79 @@
 // Dagprofiel van 96 kwartierwaarden met de grens van het gecontracteerd
 // transportvermogen. Fictieve voorbeelddata, deterministisch berekend.
 
-const GECONTRACTEERD = 400; // kW
-const DREMPEL = 0.9 * GECONTRACTEERD; // meldingsdrempel 90%
+export const GECONTRACTEERD = 400; // kW
+export const DREMPEL = 0.9 * GECONTRACTEERD; // meldingsdrempel 90%
 const MAX_Y = 440;
 
-function profiel(): number[] {
+export function profiel(): number[] {
   const waarden: number[] = [];
   for (let k = 0; k < 96; k++) {
     const uur = k / 4;
-    // basislast 's nachts
-    let kw = 118 + 6 * Math.sin(k * 1.7);
-    // opstart productie 06:30–08:00
-    if (uur >= 6.5) kw += Math.min(1, (uur - 6.5) / 1.5) * 170;
-    // afbouw 17:00–19:00
-    if (uur >= 17) kw -= Math.min(1, (uur - 17) / 2) * 170;
-    // zon drukt het net-verbruik midden op de dag
-    if (uur > 9 && uur < 16) kw -= 55 * Math.sin(((uur - 9) / 7) * Math.PI);
-    // variatie per kwartier
+    let kw = 118 + 6 * Math.sin(k * 1.7); // basislast
+    if (uur >= 6.5) kw += Math.min(1, (uur - 6.5) / 1.5) * 170; // opstart
+    if (uur >= 17) kw -= Math.min(1, (uur - 17) / 2) * 170; // afbouw
+    if (uur > 9 && uur < 16) kw -= 55 * Math.sin(((uur - 9) / 7) * Math.PI); // zon
     kw += 14 * Math.sin(k * 2.3) + 9 * Math.cos(k * 0.9);
     waarden.push(Math.round(kw));
   }
-  // twee machines tegelijk aan: piek rond 08:15–08:45
   waarden[33] += 40;
   waarden[34] += 69;
   waarden[35] += 45;
   return waarden;
 }
 
-export function LoadChart() {
+export function tijd(k: number) {
+  return `${String(Math.floor(k / 4)).padStart(2, "0")}:${String((k % 4) * 15).padStart(2, "0")}`;
+}
+
+/** Grafiek zoals in het dataportal: cyaan = meetdata, amber = melding. */
+export function PortaalGrafiek({ melding = false }: { melding?: boolean }) {
   const data = profiel();
-  const W = 960;
-  const H = 360;
-  const pad = { l: 56, r: 34, t: 20, b: 40 };
+  const W = 720;
+  const H = 260;
+  const pad = { l: 40, r: 12, t: 14, b: 28 };
   const iw = W - pad.l - pad.r;
   const ih = H - pad.t - pad.b;
-  const x = (k: number) => pad.l + (k / 95) * iw;
   const y = (kw: number) => pad.t + ih - (kw / MAX_Y) * ih;
+  const xk = (k: number) => pad.l + (k / 96) * iw;
 
-  // trapvorm: elk kwartier is een vlakke waarde
-  let d = `M ${x(0)} ${y(data[0])}`;
+  let d = `M ${xk(0)} ${y(data[0])}`;
   data.forEach((kw, k) => {
-    const x1 = pad.l + (k / 96) * iw;
-    const x2 = pad.l + ((k + 1) / 96) * iw;
-    d += ` L ${x1.toFixed(1)} ${y(kw).toFixed(1)} L ${x2.toFixed(1)} ${y(kw).toFixed(1)}`;
+    d += ` L ${xk(k).toFixed(1)} ${y(kw).toFixed(1)} L ${xk(k + 1).toFixed(1)} ${y(kw).toFixed(1)}`;
   });
   const vlak = `${d} L ${pad.l + iw} ${pad.t + ih} L ${pad.l} ${pad.t + ih} Z`;
-
-  const piekIndex = data.indexOf(Math.max(...data));
-  const piek = data[piekIndex];
-  const piekX = pad.l + ((piekIndex + 0.5) / 96) * iw;
-  const piekTijd = `${String(Math.floor(piekIndex / 4)).padStart(2, "0")}:${String((piekIndex % 4) * 15).padStart(2, "0")}`;
-  const basislast = Math.min(...data);
-
-  const uren = [0, 3, 6, 9, 12, 15, 18, 21, 24];
-  const kwLijnen = [0, 100, 200, 300, 400];
+  const piekK = data.indexOf(Math.max(...data));
+  const piek = data[piekK];
+  const px = xk(piekK + 0.5);
 
   return (
-    <figure className="w-full">
-      <div className="-mx-1 overflow-x-auto px-1">
-      <svg
-        viewBox={`0 0 ${W} ${H}`}
-        className="h-auto w-full min-w-[640px]"
-        role="img"
-        aria-labelledby="grafiek-titel grafiek-uitleg"
-      >
-        <title id="grafiek-titel">Voorbeeld van een dagprofiel in kwartierwaarden</title>
-        <desc id="grafiek-uitleg">
-          {`Verbruik per kwartier over 24 uur. Basislast ongeveer ${basislast} kW. Piek van ${piek} kW om ${piekTijd}, boven de meldingsdrempel van ${DREMPEL} kW (90% van ${GECONTRACTEERD} kW gecontracteerd transportvermogen).`}
-        </desc>
-
-        {kwLijnen.map((kw) => (
-          <g key={kw}>
-            <line x1={pad.l} x2={pad.l + iw} y1={y(kw)} y2={y(kw)} stroke="#e2d5d0" strokeWidth="1" />
-            <text x={pad.l - 10} y={y(kw) + 4} textAnchor="end" fontSize="13" fill="#735451">
-              {kw}
-            </text>
-          </g>
-        ))}
-        <text x={pad.l - 10} y={pad.t - 6} textAnchor="end" fontSize="12" fill="#735451">kW</text>
-        {uren.map((u) => (
-          <text key={u} x={pad.l + (u / 24) * iw} y={H - 14} textAnchor="middle" fontSize="13" fill="#735451">
-            {`${String(u).padStart(2, "0")}:00`}
-          </text>
-        ))}
-
-        <path d={vlak} fill="#a6877c" fillOpacity="0.18" className="na-curve" />
-        <path
-          d={d}
-          fill="none"
-          stroke="#735451"
-          strokeWidth="2.25"
-          strokeLinejoin="round"
-          className="curve-teken"
-          style={{ ["--lengte" as string]: 5200 }}
-        />
-
-        {/* gecontracteerd transportvermogen */}
-        <line x1={pad.l} x2={pad.l + iw} y1={y(GECONTRACTEERD)} y2={y(GECONTRACTEERD)} stroke="#400101" strokeWidth="1.5" />
-        <text x={pad.l + iw} y={y(GECONTRACTEERD) - 8} textAnchor="end" fontSize="13" fill="#400101" fontWeight="600">
-          {`Gecontracteerd ${GECONTRACTEERD} kW`}
-        </text>
-        {/* meldingsdrempel */}
-        <line x1={pad.l} x2={pad.l + iw} y1={y(DREMPEL)} y2={y(DREMPEL)} stroke="#a6877c" strokeWidth="1.5" strokeDasharray="6 5" />
-        <text x={pad.l + iw} y={y(DREMPEL) + 18} textAnchor="end" fontSize="13" fill="#735451">
-          {`Melding bij 90% (${DREMPEL} kW)`}
-        </text>
-
-        {/* piek */}
-        <g className="na-curve">
-          <circle cx={piekX} cy={y(piek)} r="7" fill="#400101" />
-          <circle cx={piekX} cy={y(piek)} r="13" fill="none" stroke="#a6877c" strokeWidth="1.5" />
-          <line x1={piekX} x2={piekX + 40} y1={y(piek)} y2={y(piek) - 2} stroke="#400101" strokeWidth="1" />
-          <text x={piekX + 46} y={y(piek) + 2} fontSize="14" fill="#400101" fontWeight="600">
-            {`${piek} kW om ${piekTijd}`}
-          </text>
-          <text x={piekX + 46} y={y(piek) + 20} fontSize="13" fill="#735451">
-            Melding verstuurd
-          </text>
+    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label={`Verbruik per kwartier over een dag. Piek ${piek} kW om ${tijd(piekK)}, boven de meldingsdrempel van ${DREMPEL} kW.`}>
+      <defs>
+        <linearGradient id="vlak-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#4fc3e0" stopOpacity="0.35" />
+          <stop offset="100%" stopColor="#4fc3e0" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      {[0, 100, 200, 300, 400].map((kw) => (
+        <g key={kw}>
+          <line x1={pad.l} x2={pad.l + iw} y1={y(kw)} y2={y(kw)} stroke="#1f2d45" />
+          <text x={pad.l - 8} y={y(kw) + 4} textAnchor="end" fontSize="11" fill="#7f8ea6">{kw}</text>
         </g>
-      </svg>
-      </div>
-      <figcaption className="mt-2 text-sm text-leisteen">
-        Voorbeelddag met fictieve data: verbruik per kwartier, afgezet tegen het
-        gecontracteerd transportvermogen.
-      </figcaption>
-    </figure>
+      ))}
+      {[0, 6, 12, 18, 24].map((u) => (
+        <text key={u} x={pad.l + (u / 24) * iw} y={H - 8} textAnchor="middle" fontSize="11" fill="#7f8ea6">
+          {`${String(u).padStart(2, "0")}:00`}
+        </text>
+      ))}
+      <path d={vlak} fill="url(#vlak-grad)" />
+      <path d={d} fill="none" stroke="#4fc3e0" strokeWidth="1.8" strokeLinejoin="round" />
+      <line x1={pad.l} x2={pad.l + iw} y1={y(GECONTRACTEERD)} y2={y(GECONTRACTEERD)} stroke="#e9eef5" strokeOpacity="0.6" />
+      <text x={pad.l + iw} y={y(GECONTRACTEERD) - 6} textAnchor="end" fontSize="11" fill="#c9d3e1">{`Gecontracteerd ${GECONTRACTEERD} kW`}</text>
+      <line x1={pad.l} x2={pad.l + iw} y1={y(DREMPEL)} y2={y(DREMPEL)} stroke="#f2b544" strokeDasharray="5 4" strokeOpacity={melding ? 1 : 0.45} />
+      <g style={{ opacity: melding ? 1 : 0, transition: "opacity 400ms" }}>
+        <circle cx={px} cy={y(piek)} r="11" fill="none" stroke="#f2b544" strokeWidth="1.5" />
+        <circle cx={px} cy={y(piek)} r="5" fill="#f2b544" />
+      </g>
+    </svg>
   );
 }

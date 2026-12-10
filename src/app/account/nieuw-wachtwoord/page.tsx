@@ -12,7 +12,7 @@ export default function NieuwWachtwoord() {
         <div>
           <label htmlFor="wachtwoord" className="text-sm font-medium">Nieuw wachtwoord</label>
           <input id="wachtwoord" name="wachtwoord" type="password" autoComplete="new-password" minLength={10} required className={invoerClass} aria-describedby="ww-eis" />
-          <p id="ww-eis" className="mt-1 text-sm text-leisteen">Minstens 10 tekens.</p>
+          <p id="ww-eis" className="mt-1 text-sm text-zacht">Minstens 10 tekens.</p>
         </div>
         <div>
           <label htmlFor="herhaal" className="text-sm font-medium">Herhaal wachtwoord</label>

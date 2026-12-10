@@ -16,7 +16,7 @@ export function InlogForm() {
       <div>
         <div className="flex items-baseline justify-between">
           <label htmlFor="wachtwoord" className="text-sm font-medium">Wachtwoord</label>
-          <Link href="/wachtwoord-vergeten" className="text-sm text-curve underline-offset-2 hover:underline">
+          <Link href="/wachtwoord-vergeten" className="text-sm text-zacht underline-offset-2 hover:underline">
             Wachtwoord vergeten?
           </Link>
         </div>

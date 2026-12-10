@@ -34,13 +34,13 @@ export default function OverOns() {
           factuur moet onderbouwen.
         </h1>
         <div className="mt-10 grid gap-10 md:grid-cols-2">
-          <p className="text-lg leading-relaxed text-mauve">
+          <p className="text-lg leading-relaxed text-zacht">
             Elk bedrijf met een grootverbruikaansluiting heeft een meetbedrijf.
             Toch weten weinig bedrijven wat hun eigen meetdata ze vertelt. De
             data zit in portalen die lastig werken, en wie haar wil analyseren,
             begint met exporteren en puzzelen.
           </p>
-          <p className="text-lg leading-relaxed text-mauve">
+          <p className="text-lg leading-relaxed text-zacht">
             Ondertussen wordt die data belangrijker. Met netcongestie, zonnepanelen
             op het dak en batterijen op het terrein wil je weten hoe dicht je
             bij je grens zit en waar ruimte ligt. Metricon is opgericht door
@@ -58,18 +58,18 @@ export default function OverOns() {
           {principes.map((p) => (
             <div key={p.titel}>
               <dt className="text-lg font-semibold">{p.titel}</dt>
-              <dd className="mt-2 leading-relaxed text-mauve">{p.tekst}</dd>
+              <dd className="mt-2 leading-relaxed text-zacht">{p.tekst}</dd>
             </div>
           ))}
         </dl>
       </section>
 
       <section className="mx-auto max-w-6xl px-5 pt-24">
-        <div className="rounded-xl bg-inkt p-8 text-krijt sm:p-12">
+        <div className="rounded-xl border border-lijn bg-vlak p-8 text-tekst sm:p-12">
           <h2 className="max-w-2xl text-2xl font-semibold tracking-tight sm:text-3xl">
             Eén aanspreekpunt voor al je meters
           </h2>
-          <p className="mt-4 max-w-2xl leading-relaxed text-krijt/80">
+          <p className="mt-4 max-w-2xl leading-relaxed text-tekst/80">
             Meten is vakwerk met wettelijke eisen. Meters worden geplaatst,
             gecertificeerd en onderhouden volgens die eisen, en de gevalideerde
             meetdata gaat naar netbeheerder en leverancier. Voor jou blijft het
@@ -86,7 +86,7 @@ export default function OverOns() {
           <p className="max-w-xl text-xl font-medium">
             Benieuwd wat Metricon voor jouw meters kost?
           </p>
-          <Link href="/#offerte" className="rounded-md bg-inkt px-5 py-3 font-medium text-papier hover:bg-inkt-zacht">
+          <Link href="/#offerte" className="rounded-md bg-accent px-5 py-3 font-medium text-nacht hover:bg-accent-licht">
             Offerte aanvragen
           </Link>
         </div>

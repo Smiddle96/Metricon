@@ -68,12 +68,12 @@ export function ChatWidget() {
           role="dialog"
           aria-label="Chat met de Metricon-assistent"
           onKeyDown={(e) => e.key === "Escape" && sluit()}
-          className="flex h-[min(560px,calc(100vh-7rem))] w-[min(380px,calc(100vw-2rem))] flex-col overflow-hidden rounded-xl border border-lijn bg-papier shadow-[0_12px_40px_-12px_rgba(64,1,1,0.3)]"
+          className="flex h-[min(560px,calc(100vh-7rem))] w-[min(380px,calc(100vw-2rem))] flex-col overflow-hidden rounded-xl border border-lijn bg-vlak shadow-[0_12px_40px_-12px_rgba(0,0,0,0.6)]"
         >
           <header className="flex items-start justify-between gap-3 border-b border-lijn px-4 py-3">
             <div>
               <h2 className="font-semibold">Metricon-assistent</h2>
-              <p className="text-xs leading-snug text-leisteen">
+              <p className="text-xs leading-snug text-zacht">
                 Geautomatiseerde assistent, geen medewerker. Antwoorden komen uit
                 onze vaste informatie.
               </p>
@@ -82,7 +82,7 @@ export function ChatWidget() {
               type="button"
               onClick={sluit}
               aria-label="Chat sluiten"
-              className="rounded p-1 text-xl leading-none text-leisteen hover:text-inkt"
+              className="rounded p-1 text-xl leading-none text-zacht hover:text-tekst"
             >
               ×
             </button>
@@ -94,8 +94,8 @@ export function ChatWidget() {
                 <p
                   className={
                     b.van === "bezoeker"
-                      ? "max-w-[85%] rounded-lg rounded-br-sm bg-inkt px-3 py-2 text-sm text-papier"
-                      : "max-w-[85%] rounded-lg rounded-bl-sm bg-krijt px-3 py-2 text-sm leading-relaxed"
+                      ? "max-w-[85%] rounded-lg rounded-br-sm bg-accent px-3 py-2 text-sm text-nacht"
+                      : "max-w-[85%] rounded-lg rounded-bl-sm bg-nacht px-3 py-2 text-sm leading-relaxed"
                   }
                 >
                   <span className="sr-only">{b.van === "bezoeker" ? "Jij: " : "Assistent: "}</span>
@@ -104,7 +104,7 @@ export function ChatWidget() {
               </li>
             ))}
             {bezig && (
-              <li className="text-sm text-leisteen">Assistent zoekt een antwoord…</li>
+              <li className="text-sm text-zacht">Assistent zoekt een antwoord…</li>
             )}
           </ol>
 
@@ -115,7 +115,7 @@ export function ChatWidget() {
                   key={s}
                   type="button"
                   onClick={() => stel(s)}
-                  className="rounded-full border border-lijn px-3 py-1 text-sm hover:border-inkt"
+                  className="rounded-full border border-lijn px-3 py-1 text-sm hover:border-tekst"
                 >
                   {s}
                 </button>
@@ -138,12 +138,12 @@ export function ChatWidget() {
               onChange={(e) => setInvoer(e.target.value)}
               maxLength={500}
               placeholder="Stel je vraag"
-              className="flex-1 rounded-md border border-lijn bg-papier px-3 py-2 text-sm focus:border-inkt focus:outline-none"
+              className="flex-1 rounded-md border border-lijn bg-vlak px-3 py-2 text-sm focus:border-tekst focus:outline-none"
             />
             <button
               type="submit"
               disabled={bezig || !invoer.trim()}
-              className="rounded-md bg-inkt px-3 py-2 text-sm font-medium text-papier disabled:opacity-50"
+              className="rounded-md bg-accent px-3 py-2 text-sm font-medium text-nacht disabled:opacity-50"
             >
               Versturen
             </button>
@@ -156,7 +156,7 @@ export function ChatWidget() {
         type="button"
         onClick={() => (open ? sluit() : setOpen(true))}
         aria-expanded={open}
-        className="flex items-center gap-2 rounded-full bg-inkt px-4 py-3 text-sm font-medium text-papier ring-1 ring-krijt/40 shadow-[0_8px_24px_-8px_rgba(64,1,1,0.45)] hover:bg-inkt-zacht"
+        className="flex items-center gap-2 rounded-full bg-accent px-4 py-3 text-sm font-medium text-nacht ring-1 ring-tekst/20 shadow-[0_8px_24px_-8px_rgba(242,181,68,0.35)] hover:bg-accent-licht"
       >
         <svg viewBox="0 0 20 20" className="h-4 w-4" aria-hidden="true" fill="none">
           <path d="M3 4h14v9H8l-4 3v-3H3z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
