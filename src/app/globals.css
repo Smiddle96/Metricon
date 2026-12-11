@@ -90,3 +90,27 @@ body {
     opacity: 1;
   }
 }
+
+/* Persoonlijke omgeving (/portaal, /beheer) heeft een eigen layout met zijbalk */
+body:has([data-omgeving]) .site-chrome {
+  display: none;
+}
+
+/* Afdrukken (o.a. contract opslaan als PDF): licht en leesbaar */
+@media print {
+  :root {
+    --color-nacht: #ffffff;
+    --color-diep: #ffffff;
+    --color-vlak: #ffffff;
+    --color-vlak-licht: #f3f4f6;
+    --color-tekst: #111827;
+    --color-zacht: #4b5563;
+    --color-lijn: #d1d5db;
+    --color-accent: #8a5a00;
+    --color-accent-zacht: #fdf3dc;
+    --color-terug: #166534;
+  }
+  html {
+    color-scheme: light;
+  }
+}

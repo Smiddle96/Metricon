@@ -235,7 +235,7 @@ async function Offerte({ params }: { params: Promise<{ id: string }> }) {
 
 export default function OffertePagina({ params }: { params: Promise<{ id: string }> }) {
   return (
-    <section className="mx-auto max-w-6xl px-5 pb-20 pt-14">
+    <section className="mx-auto max-w-6xl pb-12">
       <Link href="/beheer" className="text-sm text-zacht hover:text-tekst">← Alle aanvragen</Link>
       <div className="mt-4">
         <Suspense fallback={<p className="text-zacht">Offerte wordt geladen…</p>}>

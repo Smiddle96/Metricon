@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "./logo";
+import { AccountLink } from "./account-link";
 
 const links = [
   { href: "/#meters", label: "Meters" },
@@ -27,12 +28,7 @@ export function SiteHeader() {
           </ul>
         </nav>
         <div className="flex items-center gap-3 text-[15px]">
-          <Link
-            href="/inloggen"
-            className="rounded-md px-3 py-2 text-zacht hover:text-tekst"
-          >
-            Inloggen
-          </Link>
+          <AccountLink />
           <Link
             href="/#offerte"
             className="rounded-md bg-accent px-4 py-2 font-medium text-nacht hover:bg-accent-licht"

@@ -61,7 +61,7 @@ async function Prijzen() {
 
 export default function PrijzenPagina() {
   return (
-    <section className="mx-auto max-w-6xl px-5 pb-20 pt-14">
+    <section className="mx-auto max-w-6xl pb-12">
       <h1 className="text-4xl font-semibold tracking-tight">Beheer</h1>
       <BeheerNav actief="prijzen" />
       <Suspense fallback={<p className="mt-6 text-zacht">Prijzen worden geladen…</p>}>

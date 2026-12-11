@@ -41,5 +41,13 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
+  // Al ingelogd? Dan niet nog eens inloggen, maar naar de eigen omgeving.
+  if (user && pad === "/inloggen") {
+    const url = request.nextUrl.clone();
+    url.pathname = "/portaal";
+    url.search = "";
+    return NextResponse.redirect(url);
+  }
+
   return response;
 }

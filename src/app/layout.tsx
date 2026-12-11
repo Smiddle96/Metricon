@@ -29,12 +29,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Naar de inhoud
         </a>
-        <SiteHeader />
-        <main id="inhoud" className="flex-1">
+        {/* Header, footer en chat worden in de persoonlijke omgeving via CSS verborgen (zie globals.css) */}
+        <div className="site-chrome contents">
+          <SiteHeader />
+        </div>
+        <main id="inhoud" className="flex flex-1 flex-col">
           {children}
         </main>
-        <SiteFooter />
-        <ChatWidget />
+        <div className="site-chrome contents">
+          <SiteFooter />
+          <ChatWidget />
+        </div>
       </body>
     </html>
   );

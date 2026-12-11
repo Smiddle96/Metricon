@@ -20,22 +20,23 @@ export type PortaalAansluiting = {
   metertype: string;
   adres: string | null;
   laatsteDatum: string | null;
+  eersteDatum?: string | null;
 };
 
 type Antwoord = { punten: Punt[]; resolutie: Resolutie; van: string; tot: string };
 
-const naam: Record<string, string> = {
-  hoofdmeter: "Hoofdmeter",
-  tussenmeter: "Tussenmeter",
-  brutoproductiemeter: "Brutoproductiemeter",
-};
 const getal0 = new Intl.NumberFormat("nl-NL", { maximumFractionDigits: 0 });
 const getal1 = new Intl.NumberFormat("nl-NL", { maximumFractionDigits: 1, minimumFractionDigits: 1 });
 const energie = (kwh: number) => (kwh >= 10000 ? `${getal1.format(kwh / 1000)} MWh` : `${getal0.format(kwh)} kWh`);
 
-export function Dashboard({ aansluitingen, bron = "/api/meetdata" }: { aansluitingen: PortaalAansluiting[]; bron?: string }) {
-  const [id, setId] = useState(aansluitingen[0]?.id ?? "");
-  const gekozen = aansluitingen.find((a) => a.id === id);
+export function Dashboard({
+  aansluiting: gekozen,
+  bron = "/api/meetdata",
+}: {
+  aansluiting: PortaalAansluiting;
+  bron?: string;
+}) {
+  const id = gekozen.id;
   const [periode, setPeriode] = useState<Periode>("week");
   // Start op de laatste volledige week met data.
   const [datum, setDatum] = useState(
@@ -80,40 +81,11 @@ export function Dashboard({ aansluitingen, bron = "/api/meetdata" }: { aansluiti
   const laatste = gekozen?.laatsteDatum;
   const volgendeUit = !!laatste && tot > laatste;
 
-  if (!aansluitingen.length) {
-    return (
-      <div className="rounded-xl border border-dashed border-lijn bg-vlak p-10">
-        <h2 className="text-xl font-semibold">Nog geen meters gekoppeld</h2>
-        <p className="mt-2 max-w-xl leading-relaxed text-zacht">
-          Zodra je data binnenkomt, zie je hier per meter je kwartierwaarden, je pieken en je downloads.
-        </p>
-      </div>
-    );
-  }
-
   return (
     <div className="space-y-6">
       {/* bediening */}
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="w-full min-w-0 sm:w-auto">
-          <label htmlFor="meter" className="text-sm text-zacht">Meter</label>
-          <select
-            id="meter"
-            value={id}
-            onChange={(e) => {
-              setId(e.target.value);
-              const a = aansluitingen.find((x) => x.id === e.target.value);
-              if (a?.laatsteDatum) setDatum(plusDagen(a.laatsteDatum, -7));
-            }}
-            className="mt-1 block w-full max-w-full truncate rounded-md border border-lijn bg-vlak px-3 py-2 text-tekst focus:border-accent focus:outline-none sm:w-auto"
-          >
-            {aansluitingen.map((a) => (
-              <option key={a.id} value={a.id}>
-                {naam[a.metertype] ?? a.metertype} · {a.adres ?? a.ean} · EAN {a.ean}
-              </option>
-            ))}
-          </select>
-        </div>
+        <h2 className="text-xl font-semibold">Verbruik per periode</h2>
         <div className="flex flex-wrap items-center gap-3">
           <div role="group" aria-label="Periode" className="flex rounded-lg border border-lijn bg-vlak p-1">
             {PERIODES.map((p) => (

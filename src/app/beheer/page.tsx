@@ -74,7 +74,7 @@ async function Aanvragen() {
 
 export default function Beheer() {
   return (
-    <section className="mx-auto max-w-6xl px-5 pb-20 pt-14">
+    <section className="mx-auto max-w-6xl pb-12">
       <h1 className="text-4xl font-semibold tracking-tight">Beheer</h1>
       <BeheerNav actief="aanvragen" />
       <Suspense fallback={<p className="mt-6 text-zacht">Aanvragen worden geladen…</p>}>

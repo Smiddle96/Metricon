@@ -19,7 +19,7 @@ function mooieStap(max: number) {
 
 export function MeetGrafiek({ punten, periode, resolutie }: Props) {
   const vak = useRef<HTMLDivElement>(null);
-  const [W, setW] = useState(800);
+  const [W, setW] = useState(320);
   const [hover, setHover] = useState<number | null>(null);
 
   useEffect(() => {
