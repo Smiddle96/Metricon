@@ -13,6 +13,24 @@ export const RESOLUTIE: Record<Periode, Resolutie> = {
   jaar: "maand",
 };
 
+/** Intervallen die per periode te kiezen zijn (niet te veel punten voor een grafiek). */
+export const INTERVALLEN: Record<Periode, Resolutie[]> = {
+  dag: ["kwartier", "uur"],
+  week: ["kwartier", "uur", "dag"],
+  maand: ["kwartier", "uur", "dag"],
+  jaar: ["uur", "dag", "maand"],
+};
+
+export const RESOLUTIES: Resolutie[] = ["kwartier", "uur", "dag", "maand"];
+export const RESOLUTIE_LABEL: Record<Resolutie, string> = {
+  kwartier: "15 min",
+  uur: "Uur",
+  dag: "Dag",
+  maand: "Maand",
+};
+export const isResolutie = (s: unknown): s is Resolutie =>
+  typeof s === "string" && (RESOLUTIES as string[]).includes(s);
+
 const DATUM = /^\d{4}-\d{2}-\d{2}$/;
 export const isDatum = (s: unknown): s is string =>
   typeof s === "string" && DATUM.test(s) && !Number.isNaN(Date.parse(`${s}T00:00:00Z`));

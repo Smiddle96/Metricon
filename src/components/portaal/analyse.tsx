@@ -88,28 +88,36 @@ export function Analyse({ aansluiting, bron = "/api/meetdata" }: { aansluiting: 
   }, [eerste, laatste]);
 
   const [jaar, setJaar] = useState(beschikbaar[0]);
-  const [modus, setModus] = useState<"maand" | "week">("maand");
   const [maand, setMaand] = useState(Number(laatste.slice(5, 7)) - 1);
+  const [week, setWeek] = useState<string | null>(null);
+  const [verborgen, setVerborgen] = useState<string[]>([]);
   const wekenLijst = useMemo(() => weken(jaar), [jaar]);
-  const [week, setWeek] = useState(() => {
-    const ws = weken(Number(laatste.slice(0, 4)));
-    const vol = ws.filter((w) => plusDagen(w.start, 6) <= laatste);
-    return (vol[vol.length - 1] ?? ws[0]).start;
-  });
+  // Weken waarvan de maandag in de gekozen maand valt (4 of 5)
+  const wekenInMaand = wekenLijst.filter((w) => Number(w.start.slice(5, 7)) - 1 === maand);
   const [vergelijk, setVergelijk] = useState<number[]>(() => beschikbaar.slice(0, 3));
 
-  // Weekprofiel: gemiddelde over het jaar en de gekozen maand of week
+  // Weekprofiel: jaargemiddelde, gemiddelde van de gekozen maand en eventueel één week
+  const mm = (m: number) => String(m + 1).padStart(2, "0");
+  const maandVan = `${jaar}-${mm(maand)}-01`;
+  const maandTot = maand === 11 ? `${jaar + 1}-01-01` : `${jaar}-${mm(maand + 1)}-01`;
+  const gekozenWeek = wekenInMaand.find((w) => w.start === week) ?? null;
   const basis = useJson<Profiel>(`${bron}/weekprofiel?aansluiting=${id}&van=${jaar}-01-01&tot=${jaar + 1}-01-01`);
-  const vgl = (() => {
-    if (modus === "maand") {
-      const van = `${jaar}-${String(maand + 1).padStart(2, "0")}-01`;
-      const tot = maand === 11 ? `${jaar + 1}-01-01` : `${jaar}-${String(maand + 2).padStart(2, "0")}-01`;
-      return { van, tot, naam: `Gemiddelde week ${MAANDEN_LANG[maand]}` };
-    }
-    const w = wekenLijst.find((x) => x.start === week) ?? wekenLijst[0];
-    return { van: w.start, tot: plusDagen(w.start, 7), naam: `Week ${w.nr}` };
-  })();
-  const vergelijking = useJson<Profiel>(`${bron}/weekprofiel?aansluiting=${id}&van=${vgl.van}&tot=${vgl.tot}`);
+  const maandProfiel = useJson<Profiel>(`${bron}/weekprofiel?aansluiting=${id}&van=${maandVan}&tot=${maandTot}`);
+  const weekProfiel = useJson<Profiel>(
+    gekozenWeek ? `${bron}/weekprofiel?aansluiting=${id}&van=${gekozenWeek.start}&tot=${plusDagen(gekozenWeek.start, 7)}` : null,
+  );
+  const maandMetData = (m: number) => `${jaar}-${mm(m)}-01` <= laatste && `${jaar}-${mm(m)}-31` >= eerste;
+  const profielReeksen = [
+    { sleutel: "jaar", naam: `Gemiddelde week ${jaar}`, kleur: "#a9b6ca", stippel: true, data: basis.data },
+    { sleutel: "maand", naam: `Gemiddelde week ${MAANDEN_LANG[maand]}`, kleur: "#4fc3e0", data: maandProfiel.data },
+    ...(gekozenWeek
+      ? [{ sleutel: "week", naam: `Week ${gekozenWeek.nr}`, kleur: "#f2b544", data: weekProfiel.data }]
+      : []),
+  ];
+  const profielLaden = basis.laden || maandProfiel.laden || weekProfiel.laden;
+  const profielFout = basis.fout ?? maandProfiel.fout ?? weekProfiel.fout;
+  const zichtbaar = profielReeksen.filter((r) => !verborgen.includes(r.sleutel) && r.data);
+  const wissel = (k: string) => setVerborgen((v) => (v.includes(k) ? v.filter((x) => x !== k) : [...v, k]));
 
   // Jaarcijfers per maand (voor kW-max en vergelijking)
   const jaarUrls = useMemo(
@@ -164,60 +172,94 @@ export function Analyse({ aansluiting, bron = "/api/meetdata" }: { aansluiting: 
       {/* 1. Weekprofiel */}
       <Paneel
         titel="Gemiddeld weekprofiel"
-        tekst={`Gemiddeld vermogen per kwartier van de week in ${jaar}, vergeleken met een maand of week naar keuze.`}
-        rechts={
-          <div className="flex flex-wrap items-center gap-2">
-            <div role="group" aria-label="Vergelijk met" className="flex rounded-lg border border-lijn bg-nacht p-0.5">
-              {(["maand", "week"] as const).map((m) => (
+        tekst={`Gemiddeld vermogen per kwartier van de week. Kies een maand en eventueel een week; klik in de legenda om lijnen aan of uit te zetten.`}
+      >
+        <div className="space-y-2">
+          <div role="group" aria-label="Maand" className="flex flex-wrap gap-1">
+            {MAANDEN.map((m, i) => {
+              const actief = maand === i;
+              const leeg = !maandMetData(i);
+              return (
                 <button
                   key={m}
                   type="button"
-                  aria-pressed={modus === m}
-                  onClick={() => setModus(m)}
-                  className={`rounded-md px-3 py-1 text-sm capitalize ${modus === m ? "bg-accent text-nacht" : "text-zacht hover:text-tekst"}`}
+                  aria-pressed={actief}
+                  aria-label={MAANDEN_LANG[i]}
+                  disabled={leeg}
+                  onClick={() => {
+                    setMaand(i);
+                    setWeek(null);
+                  }}
+                  className={`min-w-11 rounded-md px-2 py-1 text-xs font-medium capitalize transition-colors ${
+                    actief ? "bg-data text-nacht" : "border border-lijn text-zacht hover:border-tekst/40 hover:text-tekst"
+                  } disabled:cursor-not-allowed disabled:opacity-35`}
                 >
                   {m}
                 </button>
-              ))}
-            </div>
-            {modus === "maand" ? (
-              <select aria-label="Maand" value={maand} onChange={(e) => setMaand(Number(e.target.value))} className={keuze}>
-                {MAANDEN_LANG.map((m, i) => (
-                  <option key={m} value={i}>{m}</option>
-                ))}
-              </select>
-            ) : (
-              <select aria-label="Week" value={week} onChange={(e) => setWeek(e.target.value)} className={keuze}>
-                {wekenLijst.map((w) => (
-                  <option key={w.start} value={w.start}>
-                    Week {w.nr} · {formaat.dagMaand.format(new Date(`${w.start}T12:00:00Z`))}
-                  </option>
-                ))}
-              </select>
-            )}
+              );
+            })}
           </div>
-        }
-      >
-        <Legenda
-          items={[
-            { naam: `Gemiddelde week ${jaar}`, kleur: "#a9b6ca", stippel: true },
-            { naam: vgl.naam, kleur: "#4fc3e0" },
-          ]}
-        />
+          <div role="group" aria-label={`Weken in ${MAANDEN_LANG[maand]}`} className="flex flex-wrap items-center gap-1">
+            <span className="mr-1 text-xs text-zacht">Week:</span>
+            {wekenInMaand.map((w) => {
+              const actief = week === w.start;
+              const eind = plusDagen(w.start, 6);
+              const leeg = w.start > laatste || eind < eerste;
+              return (
+                <button
+                  key={w.start}
+                  type="button"
+                  aria-pressed={actief}
+                  disabled={leeg}
+                  onClick={() => {
+                    setWeek(actief ? null : w.start);
+                    if (!actief) setVerborgen((v) => v.filter((x) => x !== "week"));
+                  }}
+                  title={`${formaat.dagMaand.format(new Date(`${w.start}T12:00:00Z`))} – ${formaat.dagMaand.format(new Date(`${eind}T12:00:00Z`))}`}
+                  className={`rounded-md px-2 py-1 text-xs font-medium transition-colors ${
+                    actief ? "bg-accent text-nacht" : "border border-lijn text-zacht hover:border-tekst/40 hover:text-tekst"
+                  } disabled:cursor-not-allowed disabled:opacity-35`}
+                >
+                  Wk {w.nr}
+                  <span className={`ml-1 font-normal ${actief ? "text-nacht/70" : "text-zacht/70"}`}>
+                    {Number(w.start.slice(8, 10))}/{Number(w.start.slice(5, 7))}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="mt-4">
+          <Legenda
+            items={profielReeksen.map((r) => ({
+              naam: r.naam,
+              kleur: r.kleur,
+              stippel: r.stippel,
+              uit: verborgen.includes(r.sleutel),
+              onClick: () => wissel(r.sleutel),
+            }))}
+          />
+        </div>
         <div className="mt-2">
-          {basis.data && vergelijking.data ? (
-            <LijnGrafiek
-              eenheid="kW"
-              labels={labels}
-              scheidingen={scheidingen}
-              titelVoor={titelVoor}
-              reeksen={[
-                { naam: `Gemiddelde ${jaar}`, kleur: "#a9b6ca", waarden: basis.data.afname, stippel: true },
-                { naam: vgl.naam, kleur: "#4fc3e0", waarden: vergelijking.data.afname },
-              ]}
-            />
+          {profielFout ? (
+            <Status laden={false} fout={profielFout} />
+          ) : basis.data && maandProfiel.data ? (
+            zichtbaar.length ? (
+              <div className={profielLaden ? "opacity-60 transition-opacity" : ""}>
+                <LijnGrafiek
+                  eenheid="kW"
+                  labels={labels}
+                  scheidingen={scheidingen}
+                  titelVoor={titelVoor}
+                  reeksen={zichtbaar.map((r) => ({ naam: r.naam, kleur: r.kleur, stippel: r.stippel, waarden: r.data!.afname }))}
+                />
+              </div>
+            ) : (
+              <p className="py-16 text-center text-zacht">Alle lijnen staan uit. Klik in de legenda om er een aan te zetten.</p>
+            )
           ) : (
-            <Status laden={basis.laden || vergelijking.laden} fout={basis.fout ?? vergelijking.fout} />
+            <Status laden fout={null} />
           )}
         </div>
       </Paneel>

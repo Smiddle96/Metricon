@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { createClient } from "@/lib/supabase/server";
 import { Kaart, PaginaKop, datumNL } from "@/components/omgeving/kop";
+import { NaamCel } from "./naam-cel";
 import { AANSLUITING_STATUS, CONTRACT_STATUS, METERTYPE, Status, VERMOGENSKLASSE, einddatum } from "@/lib/omgeving-labels";
 
 export const metadata: Metadata = { title: "Aansluitingen en contracten", robots: { index: false } };
@@ -11,17 +12,18 @@ async function Register() {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("aansluitingen")
-    .select("id, ean, metertype, vermogensklasse, meetwijze, realtime, adres, status, startdatum")
+    .select("id, ean, naam, kenmerk, metertype, vermogensklasse, meetwijze, realtime, adres, status, startdatum")
     .order("aangemaakt_op");
   if (error) return <p className="text-fout">Aansluitingen ophalen mislukt.</p>;
   if (!data?.length) return <p className="text-zacht">Er zijn nog geen aansluitingen aan je account gekoppeld.</p>;
 
   return (
     <div className="-mx-5 overflow-x-auto sm:mx-0">
-      <table className="w-full min-w-[760px] text-left text-sm">
+      <table className="w-full min-w-[960px] text-left text-sm">
         <thead className="border-b border-lijn text-zacht">
           <tr>
-            <th scope="col" className="px-5 py-3 font-medium sm:px-3">EAN-code</th>
+            <th scope="col" className="px-5 py-3 font-medium sm:px-3">Naam en kenmerk</th>
+            <th scope="col" className="px-3 py-3 font-medium">EAN-code</th>
             <th scope="col" className="px-3 py-3 font-medium">Meter</th>
             <th scope="col" className="px-3 py-3 font-medium">Locatie</th>
             <th scope="col" className="px-3 py-3 font-medium">Vermogen</th>
@@ -34,8 +36,11 @@ async function Register() {
         </thead>
         <tbody className="divide-y divide-lijn">
           {data.map((a) => (
-            <tr key={a.id}>
-              <td className="px-5 py-3 font-mono text-[13px] sm:px-3">{a.ean}</td>
+            <tr key={a.id} className="align-top">
+              <td className="px-5 py-3 sm:px-3">
+                <NaamCel id={a.id} naam={a.naam} kenmerk={a.kenmerk} />
+              </td>
+              <td className="px-3 py-3 font-mono text-[13px]">{a.ean}</td>
               <td className="px-3 py-3">{METERTYPE[a.metertype] ?? a.metertype}</td>
               <td className="px-3 py-3 text-zacht">{a.adres ?? "–"}</td>
               <td className="px-3 py-3 text-zacht">{a.vermogensklasse ? VERMOGENSKLASSE[a.vermogensklasse] : "–"}</td>
@@ -98,7 +103,7 @@ async function Contracten() {
 export default function Aansluitingen() {
   return (
     <div className="mx-auto max-w-6xl space-y-8">
-      <PaginaKop titel="Aansluitingen & contracten" tekst="Je aansluitregister en je meetcontracten op één plek." />
+      <PaginaKop titel="Aansluitingen & contracten" tekst="Je aansluitregister en je meetcontracten op één plek. Geef je aansluitingen een eigen naam of kenmerk, zodat je ze overal herkent." />
       <Kaart titel="Aansluitregister">
         <Suspense fallback={<p className="text-zacht">Laden…</p>}>
           <Register />

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { isUuid } from "@/lib/beheer/toegang";
-import { grenzen, isDatum, isPeriode, RESOLUTIE } from "@/lib/meetdata/periode";
+import { grenzen, INTERVALLEN, isDatum, isPeriode, RESOLUTIE } from "@/lib/meetdata/periode";
 import { haalReeks } from "@/lib/meetdata/ophalen";
 
 // Meetreeks voor het dataportal. Alleen voor ingelogde gebruikers; de
@@ -14,6 +14,8 @@ export async function GET(request: Request) {
   if (!isUuid(aansluiting) || !isPeriode(periode) || !isDatum(datum)) {
     return NextResponse.json({ fout: "Ongeldige aanvraag." }, { status: 400 });
   }
+  const gevraagd = p.get("interval");
+  const resolutie = INTERVALLEN[periode].find((r) => r === gevraagd) ?? RESOLUTIE[periode];
 
   const supabase = await createClient();
   const {
@@ -22,8 +24,8 @@ export async function GET(request: Request) {
   if (!user) return NextResponse.json({ fout: "Niet ingelogd." }, { status: 401 });
 
   try {
-    const punten = await haalReeks(supabase, aansluiting, periode, datum);
-    return NextResponse.json({ periode, datum, ...grenzen(periode, datum), resolutie: RESOLUTIE[periode], punten });
+    const punten = await haalReeks(supabase, aansluiting, periode, datum, resolutie);
+    return NextResponse.json({ periode, datum, ...grenzen(periode, datum), resolutie, punten });
   } catch (e) {
     console.error("Meetreeks ophalen mislukt:", e);
     return NextResponse.json({ fout: "De meetdata kon niet worden opgehaald." }, { status: 500 });

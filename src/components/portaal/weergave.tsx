@@ -3,12 +3,7 @@
 import { useState } from "react";
 import { Dashboard, type PortaalAansluiting } from "./dashboard";
 import { Analyse } from "./analyse";
-
-const naam: Record<string, string> = {
-  hoofdmeter: "Hoofdmeter",
-  tussenmeter: "Tussenmeter",
-  brutoproductiemeter: "Brutoproductiemeter",
-};
+import { aansluitingNaam } from "@/lib/meetdata/naam";
 
 // Eén meterkeuze voor het hele dataportaal.
 export function PortaalWeergave({
@@ -46,7 +41,7 @@ export function PortaalWeergave({
         >
           {aansluitingen.map((a) => (
             <option key={a.id} value={a.id}>
-              {naam[a.metertype] ?? a.metertype} · {a.adres ?? a.ean} · EAN {a.ean}
+              {aansluitingNaam(a)}
             </option>
           ))}
         </select>

@@ -22,6 +22,17 @@ export async function haalReeks(
   resolutie: Resolutie = RESOLUTIE[periode],
 ): Promise<Punt[]> {
   const { van, tot } = grenzen(periode, datum);
+  return haalBereik(supabase, aansluiting, van, tot, resolutie);
+}
+
+/** Meetreeks tussen twee datums (van inclusief, tot exclusief, Nederlandse tijd). */
+export async function haalBereik(
+  supabase: SupabaseClient,
+  aansluiting: string,
+  van: string,
+  tot: string,
+  resolutie: Resolutie,
+): Promise<Punt[]> {
   const args = {
     p_aansluiting: aansluiting,
     p_van: middernachtNL(van),

@@ -13,6 +13,7 @@ const i = (d: string) => (
 
 const items: Item[] = [
   { href: "/portaal", label: "Dataportaal", icoon: i("M3 16h14M5 13l3-4 3 2 4-6"), exact: true },
+  { href: "/portaal/downloads", label: "Downloads", icoon: i("M10 3v10M6 9l4 4 4-4M4 16h12") },
   { href: "/portaal/aansluitingen", label: "Aansluitingen & contracten", icoon: i("M4 4h12v12H4zM4 8h12M8 8v8") },
   { href: "/portaal/gegevens", label: "Mijn gegevens", icoon: i("M10 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM4 17c1-3 3.5-4.5 6-4.5s5 1.5 6 4.5") },
 ];

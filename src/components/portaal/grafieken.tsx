@@ -264,18 +264,47 @@ export function LijnGrafiek({
   );
 }
 
-export function Legenda({ items }: { items: { naam: string; kleur: string; stippel?: boolean }[] }) {
+type LegendaItem = { naam: string; kleur: string; stippel?: boolean; uit?: boolean; onClick?: () => void };
+
+/** Legenda; met onClick per item worden het knoppen om een reeks aan of uit te zetten. */
+export function Legenda({ items }: { items: LegendaItem[] }) {
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-zacht">
-      {items.map((i) => (
-        <span key={i.naam} className="flex items-center gap-1.5">
+      {items.map((i) => {
+        const teken = (
           <span
-            className="inline-block h-0.5 w-4"
-            style={{ background: i.stippel ? `repeating-linear-gradient(90deg, ${i.kleur} 0 4px, transparent 4px 7px)` : i.kleur, height: i.stippel ? 2 : 8, borderRadius: 2 }}
+            className="inline-block w-4 shrink-0"
+            style={{
+              background: i.stippel ? `repeating-linear-gradient(90deg, ${i.kleur} 0 4px, transparent 4px 7px)` : i.kleur,
+              height: i.stippel ? 2 : 8,
+              borderRadius: 2,
+            }}
           />
-          {i.naam}
-        </span>
-      ))}
+        );
+        if (!i.onClick) {
+          return (
+            <span key={i.naam} className="flex items-center gap-1.5">
+              {teken}
+              {i.naam}
+            </span>
+          );
+        }
+        return (
+          <button
+            key={i.naam}
+            type="button"
+            aria-pressed={!i.uit}
+            onClick={i.onClick}
+            title={i.uit ? "Tonen in de grafiek" : "Verbergen in de grafiek"}
+            className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 transition-colors ${
+              i.uit ? "border-lijn text-zacht/60 line-through decoration-zacht/50 hover:text-zacht" : "border-tekst/25 text-tekst hover:border-tekst/50"
+            }`}
+          >
+            <span className={i.uit ? "opacity-35" : ""}>{teken}</span>
+            {i.naam}
+          </button>
+        );
+      })}
     </div>
   );
 }

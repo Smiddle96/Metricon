@@ -9,6 +9,7 @@ type Props = { punten: Punt[]; periode: Periode; resolutie: Resolutie };
 const H = 320;
 const pad = { l: 52, r: 14, t: 30, b: 34 };
 const getal = new Intl.NumberFormat("nl-NL", { maximumFractionDigits: 1 });
+const dagNr = new Intl.DateTimeFormat("nl-NL", { timeZone: "Europe/Amsterdam", day: "numeric" });
 
 function mooieStap(max: number) {
   const ruw = max / 4;
@@ -30,16 +31,12 @@ export function MeetGrafiek({ punten, periode, resolutie }: Props) {
   }, []);
 
   const kwartier = resolutie === "kwartier";
-  // Kwartier: vermogen in kW. Dag/maand: energie in kWh.
-  const op = useMemo(
-    () => punten.map((p) => (kwartier ? p.afname_kwh * 4 : p.afname_kwh)),
-    [punten, kwartier],
-  );
-  const neer = useMemo(
-    () => punten.map((p) => (kwartier ? p.teruglevering_kwh * 4 : p.teruglevering_kwh)),
-    [punten, kwartier],
-  );
-  const eenheid = kwartier ? "kW" : "kWh";
+  // Kwartier en uur als lijn in kW (gemiddeld vermogen); dag en maand als staven in kWh.
+  const lijn = resolutie === "kwartier" || resolutie === "uur";
+  const factor = resolutie === "kwartier" ? 4 : 1;
+  const op = useMemo(() => punten.map((p) => p.afname_kwh * (lijn ? factor : 1)), [punten, lijn, factor]);
+  const neer = useMemo(() => punten.map((p) => p.teruglevering_kwh * (lijn ? factor : 1)), [punten, lijn, factor]);
+  const eenheid = lijn ? "kW" : "kWh";
 
   const maxOp = Math.max(1, ...op);
   const maxNeer = Math.max(0, ...neer);
@@ -58,32 +55,36 @@ export function MeetGrafiek({ punten, periode, resolutie }: Props) {
   const ticks: number[] = [];
   for (let v = -Math.floor(bodem / stap) * stap; v <= top + 1e-9; v += stap) ticks.push(Math.round(v * 1000) / 1000);
 
-  // labels op de x-as
+  // labels op de x-as, op basis van het tijdstip (werkt voor elk interval)
   const labels: { i: number; tekst: string }[] = [];
   punten.forEach((p, i) => {
     const t = new Date(p.moment);
-    const uur = Number(formaat.tijd.format(t).slice(0, 2));
-    const min = t.getUTCMinutes();
+    const [uur, min] = formaat.tijd.format(t).split(":").map(Number);
+    const dag = Number(dagNr.format(t));
+    const middernacht = uur === 0 && min === 0;
     if (periode === "dag" && min === 0 && uur % 3 === 0) labels.push({ i, tekst: formaat.tijd.format(t) });
-    if (periode === "week" && min === 0 && uur === 0) labels.push({ i, tekst: formaat.dagKort.format(t) });
-    if (periode === "maand" && (i === 0 || (i + 1) % 5 === 0)) labels.push({ i, tekst: formaat.dagMaand.format(t) });
-    if (periode === "jaar") labels.push({ i, tekst: formaat.maand.format(t) });
+    if (periode === "week" && middernacht) labels.push({ i, tekst: formaat.dagKort.format(t) });
+    if (periode === "maand" && middernacht && (dag === 1 || dag % 5 === 0) && dag < 31)
+      labels.push({ i, tekst: formaat.dagMaand.format(t) });
+    if (periode === "jaar" && middernacht && dag === 1) labels.push({ i, tekst: formaat.maand.format(t) });
   });
 
   const piekI = op.indexOf(Math.max(...op));
 
   let lijnOp = "";
   let lijnNeer = "";
-  if (kwartier) {
+  if (lijn) {
     op.forEach((v, i) => (lijnOp += `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)} L${(x(i) + bw).toFixed(1)} ${y(v).toFixed(1)} `));
     neer.forEach((v, i) => (lijnNeer += `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(-v).toFixed(1)} L${(x(i) + bw).toFixed(1)} ${y(-v).toFixed(1)} `));
   }
 
   const h = hover !== null ? punten[hover] : null;
   const hoverLabel = h
-    ? kwartier
-      ? `${formaat.dagKort.format(new Date(h.moment))} ${formaat.tijd.format(new Date(h.moment))}`
-      : periode === "jaar"
+    ? lijn
+      ? `${(periode === "dag" ? "" : formaat.dagMaand.format(new Date(h.moment)) + " ")}${formaat.tijd.format(new Date(h.moment))}${
+          resolutie === "uur" ? "–" + formaat.tijd.format(new Date(Date.parse(h.moment) + 3.6e6)) : ""
+        }`
+      : resolutie === "maand"
         ? formaat.maandJaar.format(new Date(h.moment))
         : formaat.datum.format(new Date(h.moment))
     : "";
@@ -94,7 +95,7 @@ export function MeetGrafiek({ punten, periode, resolutie }: Props) {
         width={W}
         height={H}
         role="img"
-        aria-label={`Grafiek van ${kwartier ? "het vermogen per kwartier" : "de energie per " + resolutie}`}
+        aria-label={`Grafiek van ${lijn ? "het vermogen per " + resolutie : "de energie per " + resolutie}`}
         onMouseLeave={() => setHover(null)}
         onMouseMove={(e) => {
           const r = (e.currentTarget as SVGSVGElement).getBoundingClientRect();
@@ -118,7 +119,7 @@ export function MeetGrafiek({ punten, periode, resolutie }: Props) {
         ))}
         <text x={pad.l - 8} y={12} textAnchor="end" fontSize="11" fill="#9aa9bf">{eenheid}</text>
 
-        {kwartier ? (
+        {lijn ? (
           <>
             <path d={`${lijnOp} L${pad.l + iw} ${y(0)} L${pad.l} ${y(0)} Z`} fill="url(#afname-vlak)" />
             <path d={lijnOp} fill="none" stroke="#4fc3e0" strokeWidth="1.5" strokeLinejoin="round" />
@@ -163,7 +164,7 @@ export function MeetGrafiek({ punten, periode, resolutie }: Props) {
         )}
 
         {labels.map((l) => (
-          <text key={l.i} x={x(l.i) + (periode === "maand" || periode === "jaar" ? bw / 2 : 0)} y={H - 12} textAnchor="middle" fontSize="11" fill="#9aa9bf">
+          <text key={l.i} x={x(l.i) + (lijn ? 0 : bw / 2)} y={H - 12} textAnchor="middle" fontSize="11" fill="#9aa9bf">
             {l.tekst}
           </text>
         ))}
@@ -180,7 +181,7 @@ export function MeetGrafiek({ punten, periode, resolutie }: Props) {
         >
           <p className="font-semibold text-tekst">{hoverLabel}</p>
           <p className="mt-1 text-data">
-            Afname {getal.format(op[hover!])} {eenheid}
+            {resolutie === "uur" ? "Gem. afname" : "Afname"} {getal.format(op[hover!])} {eenheid}
           </p>
           {neer[hover!] > 0 && (
             <p className="text-terug">
