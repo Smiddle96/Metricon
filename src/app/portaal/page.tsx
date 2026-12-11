@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { uitloggen } from "@/app/inloggen/actions";
+import { Dashboard, type PortaalAansluiting } from "@/components/portaal/dashboard";
 
 export const metadata: Metadata = { title: "Portaal", robots: { index: false } };
 
@@ -36,6 +37,34 @@ async function Welkom() {
   );
 }
 
+const datumNL = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Amsterdam" }); // JJJJ-MM-DD
+
+async function Meters() {
+  const supabase = await createClient();
+  const { data: rijen } = await supabase
+    .from("aansluitingen")
+    .select("id, ean, metertype, adres")
+    .order("aangemaakt_op");
+
+  const aansluitingen: PortaalAansluiting[] = await Promise.all(
+    (rijen ?? []).map(async (a) => {
+      const { data: laatste } = await supabase
+        .from("meetwaarden")
+        .select("tijdstip")
+        .eq("aansluiting_id", a.id)
+        .order("tijdstip", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      return {
+        ...a,
+        laatsteDatum: laatste ? datumNL.format(new Date(laatste.tijdstip)) : null,
+      };
+    }),
+  );
+
+  return <Dashboard aansluitingen={aansluitingen} />;
+}
+
 export default function Portaal() {
   return (
     <section className="mx-auto max-w-6xl px-5 pt-14">
@@ -45,12 +74,10 @@ export default function Portaal() {
           <Welkom />
         </Suspense>
       </div>
-      <div className="mt-10 rounded-xl border border-dashed border-lijn bg-vlak p-10">
-        <h2 className="text-xl font-semibold">Hier komen je meters</h2>
-        <p className="mt-2 max-w-xl leading-relaxed text-zacht">
-          Zodra je data binnenkomt, zie je hier per meter je kwartierwaarden,
-          je pieken en je downloads.
-        </p>
+      <div className="mt-8">
+        <Suspense fallback={<p className="text-zacht">Je meters worden geladen…</p>}>
+          <Meters />
+        </Suspense>
       </div>
     </section>
   );

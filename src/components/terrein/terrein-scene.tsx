@@ -7,9 +7,9 @@ import * as THREE from "three";
 import { meters, type MeterId, type MeterInfo } from "./meters";
 
 const KLEUR = {
-  plaat: "#1b2b47",
-  plaatRand: "#111d33",
-  pad: "#24365a",
+  plaat: "#24385c",
+  plaatRand: "#1a2a47",
+  pad: "#2d4470",
   gebouw: "#2b3f63",
   gebouwDak: "#36507b",
   raam: "#7fd3ea",
@@ -449,8 +449,8 @@ export default function TerreinScene({ geselecteerd, kies, beweging, draaien, wo
       style={{ touchAction: draaien ? "none" : "pan-y" }}
     >
       <Camera />
-      <color attach="background" args={["#0a1322"]} />
-      <hemisphereLight args={["#cfe0ff", "#1a2740", 1.1]} />
+      <color attach="background" args={["#172338"]} />
+      <hemisphereLight args={["#d6e4ff", "#22314d", 1.2]} />
       <directionalLight
         position={[8, 14, 6]}
         intensity={2.4}

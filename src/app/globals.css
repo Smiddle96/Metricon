@@ -2,17 +2,18 @@
 
 @theme {
   /* Metricon donker: nachtblauw als basis, amber = meters en meldingen, cyaan = data */
-  --color-nacht: #0a1322; /* pagina-achtergrond */
-  --color-diep: #060c17; /* diepere vlakken, footer */
-  --color-vlak: #111c2e; /* kaarten en invoervelden */
-  --color-vlak-licht: #18263c;
+  --color-nacht: #172338; /* pagina-achtergrond (leisteenblauw) */
+  --color-diep: #111b2d; /* diepere vlakken, footer */
+  --color-vlak: #1f2d47; /* kaarten en invoervelden */
+  --color-vlak-licht: #283a58;
   --color-tekst: #e9eef5;
-  --color-zacht: #9aa9bf; /* secundaire tekst */
-  --color-lijn: #1f2d45;
+  --color-zacht: #a9b6ca; /* secundaire tekst */
+  --color-lijn: #2e4062;
   --color-accent: #f2b544; /* amber: meters, knoppen, meldingen */
   --color-accent-licht: #f7c96b;
   --color-accent-zacht: #3a2e12;
   --color-data: #4fc3e0; /* cyaan: meetdata en curves */
+  --color-terug: #7dd3a8; /* groen: teruglevering */
   --color-fout: #f27a6e;
   --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
 }
