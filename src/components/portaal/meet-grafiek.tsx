@@ -20,12 +20,12 @@ function mooieStap(max: number) {
 
 export function MeetGrafiek({ punten, periode, resolutie }: Props) {
   const vak = useRef<HTMLDivElement>(null);
-  const [W, setW] = useState(320);
+  const [W, setW] = useState(280);
   const [hover, setHover] = useState<number | null>(null);
 
   useEffect(() => {
     if (!vak.current) return;
-    const ro = new ResizeObserver(([e]) => setW(Math.max(320, Math.round(e.contentRect.width))));
+    const ro = new ResizeObserver(([e]) => setW(Math.max(280, Math.round(e.contentRect.width))));
     ro.observe(vak.current);
     return () => ro.disconnect();
   }, []);
@@ -90,7 +90,7 @@ export function MeetGrafiek({ punten, periode, resolutie }: Props) {
     : "";
 
   return (
-    <div ref={vak} className="relative w-full select-none">
+    <div ref={vak} className="relative w-full min-w-0 select-none overflow-hidden">
       <svg
         width={W}
         height={H}

@@ -6,7 +6,7 @@ import { GECONTRACTEERD, PortaalGrafiek, profiel, tijd } from "./load-chart";
 const stappen = [
   {
     titel: "Al je meters, per kwartier",
-    tekst: "Hoofdmeters, tussenmeters en brutoproductiemeters op één plek. Je ziet direct je piek, je basislast en wat je vandaag hebt verbruikt.",
+    tekst: "Hoofdmeters, tussenmeters, brutoproductiemeters en MLOEA's op één plek. Je ziet direct je piek, je basislast en wat je vandaag hebt verbruikt.",
   },
   {
     titel: "Een melding voordat het misgaat",

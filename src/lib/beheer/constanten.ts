@@ -1,13 +1,22 @@
 // Vaste keuzelijsten voor aanvragen, offertes en prijzen.
 // Houd deze gelijk aan de check-constraints in supabase/migrations.
 
-export const METERTYPES = ["hoofdmeter", "tussenmeter", "brutoproductiemeter"] as const;
+export const METERTYPES = ["hoofdmeter", "tussenmeter", "brutoproductiemeter", "mloea"] as const;
 export type Metertype = (typeof METERTYPES)[number];
 
 export const METERTYPE_LABEL: Record<Metertype, string> = {
-  hoofdmeter: "Hoofdmeter",
+  hoofdmeter: "Hoofdmeter elektriciteit",
   tussenmeter: "Tussenmeter",
   brutoproductiemeter: "Brutoproductiemeter",
+  mloea: "MLOEA",
+};
+
+/** Meervoud, voor koppen en opsommingen. */
+export const METERTYPE_MEERVOUD: Record<Metertype, string> = {
+  hoofdmeter: "Hoofdmeters elektriciteit",
+  tussenmeter: "Tussenmeters",
+  brutoproductiemeter: "Brutoproductiemeters",
+  mloea: "MLOEA's",
 };
 
 export const VERMOGENSKLASSEN = ["tot_1mw", "1_2mw", "boven_2mw", "onbekend"] as const;

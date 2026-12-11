@@ -1,8 +1,6 @@
-export const METERTYPE: Record<string, string> = {
-  hoofdmeter: "Hoofdmeter",
-  tussenmeter: "Tussenmeter",
-  brutoproductiemeter: "Brutoproductiemeter",
-};
+import { METERTYPE_LABEL } from "@/lib/beheer/constanten";
+
+export const METERTYPE: Record<string, string> = METERTYPE_LABEL;
 export const VERMOGENSKLASSE: Record<string, string> = {
   tot_1mw: "Tot 1 MW",
   "1_2mw": "1 tot 2 MW",

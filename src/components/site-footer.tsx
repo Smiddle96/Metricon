@@ -8,7 +8,7 @@ export function SiteFooter() {
         <div className="max-w-sm">
           <Logo />
           <p className="mt-4 text-sm leading-relaxed text-tekst/75">
-            Meetbedrijf voor hoofdmeters, tussenmeters en brutoproductiemeters,
+            Meetbedrijf voor hoofdmeters elektriciteit, tussenmeters, brutoproductiemeters en MLOEA&apos;s,
             met een dataportal waarin je je meetdata in één klik downloadt.
           </p>
         </div>
@@ -17,6 +17,7 @@ export function SiteFooter() {
           <ul className="mt-3 space-y-2 text-sm text-tekst/75">
             <li><Link href="/#meters" className="hover:text-tekst">Meters</Link></li>
             <li><Link href="/#dataportal" className="hover:text-tekst">Dataportal</Link></li>
+            <li><Link href="/kennisbank" className="hover:text-tekst">Kennisbank</Link></li>
             <li><Link href="/over-ons" className="hover:text-tekst">Over ons</Link></li>
             <li><Link href="/#offerte" className="hover:text-tekst">Offerte aanvragen</Link></li>
           </ul>

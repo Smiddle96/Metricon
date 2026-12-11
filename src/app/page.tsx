@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Terrein } from "@/components/terrein/terrein";
 import { PortaalScroll } from "@/components/portaal-scroll";
+import { PortaalDemo } from "@/components/portaal-demo";
 import { AanvraagForm } from "@/components/aanvraag-form";
 import { faqItems } from "@/lib/kennisbank";
 
@@ -24,19 +25,28 @@ const pijlers = [
 
 const meters = [
   {
-    naam: "Hoofdmeter",
+    naam: "Hoofdmeters elektriciteit",
+    slug: "hoofdmeter-elektriciteit",
     wat: "Meet wat je grootverbruikaansluiting afneemt en teruglevert.",
-    waarvoor: "De basis voor de facturen van je netbeheerder en energieleverancier. Verplicht bij een aansluiting groter dan 3x80A.",
+    waarvoor: "De basis voor de facturen van je netbeheerder en energieleverancier. Bij een aansluiting groter dan 3x80A kies je zelf je meetbedrijf.",
   },
   {
-    naam: "Tussenmeter",
-    wat: "Meet een deel van je verbruik achter de hoofdmeter.",
+    naam: "Tussenmeters",
+    slug: "tussenmeter",
+    wat: "Meten een deel van je verbruik achter de hoofdmeter.",
     waarvoor: "Inzicht per gebouw, huurder of installatie, zoals een laadplein of koelinstallatie. Handig om kosten door te belasten.",
   },
   {
-    naam: "Brutoproductiemeter",
-    wat: "Meet hoeveel stroom je installatie opwekt, bijvoorbeeld zonnepanelen.",
+    naam: "Brutoproductiemeters",
+    slug: "brutoproductiemeter",
+    wat: "Meten hoeveel stroom je installatie opwekt, bijvoorbeeld zonnepanelen.",
     waarvoor: "Onder meer nodig voor SDE++ en voor garanties van oorsprong.",
+  },
+  {
+    naam: "MLOEA's",
+    slug: "mloea",
+    wat: "Meerdere leveranciers op één aansluiting: een eigen meting per allocatiepunt.",
+    waarvoor: "Een eigen contract voor bijvoorbeeld je zonne-installatie of laadplein, zonder extra netaansluiting.",
   },
 ];
 
@@ -104,7 +114,7 @@ export default function Home() {
           </h1>
           <div className="max-w-md">
             <p className="text-lg leading-relaxed text-zacht">
-              Metricon verzorgt hoofdmeters, tussenmeters en brutoproductiemeters
+              Metricon verzorgt hoofdmeters elektriciteit, tussenmeters, brutoproductiemeters en MLOEA&apos;s
               voor grootverbruik. Tegen een scherpe prijs, met een dataportal
               waarin je je meetdata ziet en in één klik downloadt.
             </p>
@@ -151,7 +161,12 @@ export default function Home() {
             >
               <h3 className="text-xl font-semibold">{m.naam}</h3>
               <p className="leading-relaxed">{m.wat}</p>
-              <p className="leading-relaxed text-zacht">{m.waarvoor}</p>
+              <p className="leading-relaxed text-zacht">
+                {m.waarvoor}{" "}
+                <Link href={`/kennisbank/${m.slug}`} className="whitespace-nowrap text-accent hover:underline">
+                  Lees meer<span className="sr-only"> over {m.naam}</span>
+                </Link>
+              </p>
             </div>
           ))}
         </div>
@@ -161,7 +176,8 @@ export default function Home() {
       <div className="pt-16">
         <PortaalScroll />
       </div>
-      <section className="mx-auto max-w-6xl px-5">
+      <PortaalDemo />
+      <section className="mx-auto max-w-6xl px-5 pt-20">
         <h2 className="text-xl font-semibold tracking-tight">Verder in het dataportal</h2>
         <dl className="mt-6 grid gap-x-12 gap-y-8 border-t border-lijn pt-8 sm:grid-cols-3">
           {functies.map((f) => (

@@ -5,6 +5,7 @@ import { AccountLink } from "./account-link";
 const links = [
   { href: "/#meters", label: "Meters" },
   { href: "/#dataportal", label: "Dataportal" },
+  { href: "/kennisbank", label: "Kennisbank" },
   { href: "/over-ons", label: "Over ons" },
   { href: "/#vragen", label: "Vragen" },
 ];

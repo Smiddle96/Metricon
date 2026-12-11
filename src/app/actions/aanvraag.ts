@@ -3,6 +3,7 @@
 import { after } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { meldNieuweAanvraag } from "@/lib/melding";
+import { METERTYPES as METERTYPES_LIJST } from "@/lib/beheer/constanten";
 
 export type AanvraagStatus = {
   ok: boolean;
@@ -13,7 +14,7 @@ export type AanvraagStatus = {
 };
 
 const emailPatroon = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const METERTYPES = ["hoofdmeter", "tussenmeter", "brutoproductiemeter"];
+const METERTYPES: readonly string[] = METERTYPES_LIJST;
 const VERMOGENSKLASSEN = ["tot_1mw", "1_2mw", "boven_2mw", "onbekend"];
 
 export async function verstuurAanvraag(

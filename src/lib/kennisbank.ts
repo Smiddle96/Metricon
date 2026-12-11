@@ -16,7 +16,7 @@ export const kennisbank: Kennisitem[] = [
     id: "wat-doet-metricon",
     vraag: "Wat doet Metricon?",
     antwoord:
-      "Metricon is een meetbedrijf voor grootverbruik. We verzorgen hoofdmeters, tussenmeters en brutoproductiemeters: plaatsen, beheren en uitlezen. Je meetdata zie je in ons dataportal, waar je haar ook in één klik downloadt. Je hebt één aanspreekpunt voor alles.",
+      "Metricon is een meetbedrijf voor grootverbruik. We verzorgen hoofdmeters elektriciteit, tussenmeters, brutoproductiemeters en MLOEA's: plaatsen, beheren en uitlezen. Je meetdata zie je in ons dataportal, waar je haar ook in één klik downloadt. Je hebt één aanspreekpunt voor alles.",
     trefwoorden: ["wat doet", "wie zijn", "metricon", "meetbedrijf", "dienst", "aanbieden"],
     faq: true,
   },
@@ -24,15 +24,15 @@ export const kennisbank: Kennisitem[] = [
     id: "meters",
     vraag: "Welke meters verzorgen jullie?",
     antwoord:
-      "Hoofdmeters voor je grootverbruikaansluiting, tussenmeters voor submetingen achter de hoofdmeter, en brutoproductiemeters (BPM) voor de productie van bijvoorbeeld je zonne-installatie. Je kunt ze combineren; in het dataportal zie je alle meters naast elkaar.",
+      "Hoofdmeters elektriciteit voor je grootverbruikaansluiting, tussenmeters voor submetingen achter de hoofdmeter, brutoproductiemeters (BPM) voor de productie van bijvoorbeeld je zonne-installatie, en MLOEA's: een eigen meting per allocatiepunt als je meerdere leveranciers op één aansluiting hebt. Je kunt ze combineren; in het dataportal zie je alle meters naast elkaar. In de kennisbank lees je meer per type meter.",
     trefwoorden: ["welke meters", "meters", "soorten meters", "type meter", "wat meten"],
     faq: true,
   },
   {
     id: "hoofdmeter",
-    vraag: "Wat is een hoofdmeter?",
+    vraag: "Wat is een hoofdmeter elektriciteit?",
     antwoord:
-      "De hoofdmeter meet wat je grootverbruikaansluiting van het net afneemt en eraan teruglevert. Op die meetdata baseren netbeheerder en energieleverancier hun facturen. Voor aansluitingen groter dan 3x80A is een meetbedrijf verplicht.",
+      "De hoofdmeter meet wat je grootverbruikaansluiting van het net afneemt en eraan teruglevert. Op die meetdata baseren netbeheerder en energieleverancier hun facturen. Bij een aansluiting groter dan 3x80A kies je zelf een meetbedrijf.",
     trefwoorden: ["hoofdmeter", "hoofdmeting", "grootverbruik", "3x80", "aansluiting", "verplicht"],
   },
   {
@@ -49,6 +49,14 @@ export const kennisbank: Kennisitem[] = [
     antwoord:
       "Een brutoproductiemeter (BPM) meet hoeveel stroom je installatie opwekt, bijvoorbeeld zonnepanelen. Die meting is onder meer nodig voor SDE++ en voor garanties van oorsprong. Check bij je subsidievoorwaarden wat er voor jouw installatie geldt.",
     trefwoorden: ["brutoproductiemeter", "bpm", "productiemeter", "productie", "zonnepanelen", "opwek", "sde", "garantie van oorsprong", "gvo"],
+    faq: true,
+  },
+  {
+    id: "mloea",
+    vraag: "Wat is een MLOEA?",
+    antwoord:
+      "MLOEA staat voor meerdere leveranciers op één aansluiting. De netbeheerder kent naast het primaire allocatiepunt een of meer secundaire allocatiepunten toe, elk met een eigen meting en een eigen leveringscontract. Zo kun je bijvoorbeeld je zonne-installatie of laadplein een eigen leverancier geven, zonder extra netaansluiting. Elke meting moet voldoen aan de eisen van een afrekenmeter. Je vraagt het extra allocatiepunt aan bij je netbeheerder.",
+    trefwoorden: ["mloea", "meerdere leveranciers", "allocatiepunt", "secundair", "sap", "pap", "eigen leverancier"],
     faq: true,
   },
   {

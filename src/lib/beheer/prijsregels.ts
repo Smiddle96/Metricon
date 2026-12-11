@@ -2,7 +2,7 @@
 // uit de tabel `prijzen`. Ontbreekt een prijs, dan blijft die regel leeg en
 // kan de offerte niet worden goedgekeurd.
 
-import type { Meetwijze, Metertype, Vermogensklasse } from "./constanten";
+import { METERTYPES, type Meetwijze, type Metertype, type Vermogensklasse } from "./constanten";
 
 export type Prijs = {
   metertype: Metertype;
@@ -128,9 +128,7 @@ export function regelsUitAanvraag(aanvraag: {
   const types = (aanvraag.metertypes ?? "")
     .split(",")
     .map((t) => t.trim())
-    .filter((t): t is Metertype =>
-      t === "hoofdmeter" || t === "tussenmeter" || t === "brutoproductiemeter",
-    );
+    .filter((t): t is Metertype => (METERTYPES as readonly string[]).includes(t));
   const klasse = (
     ["tot_1mw", "1_2mw", "boven_2mw"].includes(aanvraag.vermogensklasse ?? "")
       ? aanvraag.vermogensklasse

@@ -87,9 +87,10 @@ export function AanvraagForm() {
         <legend className="text-sm font-medium">Welke meters heb je nodig?</legend>
         <div className="mt-2 flex flex-wrap gap-x-6 gap-y-2">
           {[
-            ["hoofdmeter", "Hoofdmeter"],
+            ["hoofdmeter", "Hoofdmeter elektriciteit"],
             ["tussenmeter", "Tussenmeter"],
             ["brutoproductiemeter", "Brutoproductiemeter"],
+            ["mloea", "MLOEA"],
           ].map(([waarde, label]) => (
             <label key={waarde} className="flex items-center gap-2">
               <input type="checkbox" name="metertypes" value={waarde} className="h-4 w-4 accent-accent" />
