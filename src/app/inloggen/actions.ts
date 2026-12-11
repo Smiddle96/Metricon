@@ -58,5 +58,5 @@ export async function nieuwWachtwoord(_v: FormStatus, form: FormData): Promise<F
 export async function uitloggen() {
   const supabase = await createClient();
   await supabase.auth.signOut();
-  redirect("/inloggen");
+  redirect("/");
 }

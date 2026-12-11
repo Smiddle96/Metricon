@@ -91,9 +91,12 @@ body {
   }
 }
 
-/* Persoonlijke omgeving (/portaal, /beheer) heeft een eigen layout met zijbalk */
+/* Persoonlijke omgeving (/portaal, /beheer): bovenbalk blijft, footer en chat niet; balk over de volle breedte */
 body:has([data-omgeving]) .site-chrome {
   display: none;
+}
+body:has([data-omgeving]) .site-header-binnen {
+  max-width: none;
 }
 
 /* Afdrukken (o.a. contract opslaan als PDF): licht en leesbaar */
@@ -113,4 +116,9 @@ body:has([data-omgeving]) .site-chrome {
   html {
     color-scheme: light;
   }
+}
+
+/* Hoogte van de bovenbalk op desktop, voor de vaste zijbalk in de persoonlijke omgeving */
+:root {
+  --kop-hoogte: 72px;
 }

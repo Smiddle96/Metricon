@@ -112,8 +112,8 @@ export default function Home() {
               <Link href="#offerte" className="rounded-md bg-accent px-5 py-3 font-medium text-nacht hover:bg-accent-licht">
                 Offerte aanvragen
               </Link>
-              <Link href="#dataportal" className="rounded-md border border-tekst/30 px-5 py-3 font-medium hover:border-tekst">
-                Bekijk het dataportal
+              <Link href="/inloggen" className="rounded-md border border-tekst/30 px-5 py-3 font-medium hover:border-tekst">
+                Inloggen
               </Link>
             </div>
           </div>
