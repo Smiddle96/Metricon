@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/kennisbank`, lastModified: vandaag, changeFrequency: "weekly", priority: 0.8 },
     ...artikelen.map((a) => ({
       url: `${SITE_URL}/kennisbank/${a.slug}`,
-      lastModified: vandaag,
+      lastModified: new Date(a.bijgewerkt),
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),

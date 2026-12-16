@@ -65,7 +65,7 @@ export function faqSchema(items: { vraag: string; antwoord: string }[]) {
   };
 }
 
-export function artikelSchema(a: { slug: string; titel: string; samenvatting: string; categorie: string }) {
+export function artikelSchema(a: { slug: string; titel: string; samenvatting: string; categorie: string; bijgewerkt: string }) {
   const url = `${SITE_URL}/kennisbank/${a.slug}`;
   return {
     "@context": "https://schema.org",
@@ -78,6 +78,7 @@ export function artikelSchema(a: { slug: string; titel: string; samenvatting: st
         url,
         mainEntityOfPage: url,
         articleSection: a.categorie,
+        dateModified: a.bijgewerkt,
         author: { "@id": ORGANISATIE_ID },
         publisher: { "@id": ORGANISATIE_ID },
       },

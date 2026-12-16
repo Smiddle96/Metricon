@@ -11,13 +11,21 @@ export type Artikel = {
   categorie: "Meters" | "Meetdata" | "Overstappen";
   intro: string;
   secties: Sectie[];
+  /** Vragen met antwoord, getoond onder het artikel en als FAQPage voor zoekmachines */
+  faq?: { vraag: string; antwoord: string }[];
+  bronnen?: { titel: string; url: string }[];
+  /** Datum van de laatste inhoudelijke wijziging (JJJJ-MM-DD) */
+  bijgewerkt: string;
   gerelateerd: string[];
 };
+
+/** Auteur die op artikelen en in de gestructureerde gegevens staat. */
+export const ARTIKEL_AUTEUR = "Redactie Metricon";
 
 export const artikelen: Artikel[] = [
   {
     slug: "hoofdmeter-elektriciteit",
-    titel: "Hoofdmeter elektriciteit",
+    titel: "Hoofdmeter elektriciteit bij een grootverbruikaansluiting",
     categorie: "Meters",
     samenvatting: "De meter op je grootverbruikaansluiting: wat hij meet, wanneer je zelf een meetbedrijf kiest en wat er met de data gebeurt.",
     intro:
@@ -54,11 +62,12 @@ export const artikelen: Artikel[] = [
         ],
       },
     ],
+    bijgewerkt: "2026-12-11",
     gerelateerd: ["kwartierwaarden-en-kw-max", "tussenmeter", "overstappen-van-meetbedrijf"],
   },
   {
     slug: "tussenmeter",
-    titel: "Tussenmeter",
+    titel: "Tussenmeter plaatsen: inzicht per gebouw of installatie",
     categorie: "Meters",
     samenvatting: "Een meter achter de hoofdmeter, voor inzicht per gebouw, huurder of installatie en om kosten door te belasten.",
     intro:
@@ -93,11 +102,12 @@ export const artikelen: Artikel[] = [
         ],
       },
     ],
+    bijgewerkt: "2026-12-11",
     gerelateerd: ["hoofdmeter-elektriciteit", "kwartierwaarden-en-kw-max"],
   },
   {
     slug: "brutoproductiemeter",
-    titel: "Brutoproductiemeter",
+    titel: "Brutoproductiemeter voor SDE++ en garanties van oorsprong",
     categorie: "Meters",
     samenvatting: "Meet hoeveel stroom je installatie opwekt. Nodig voor onder meer SDE++ en garanties van oorsprong.",
     intro:
@@ -128,11 +138,12 @@ export const artikelen: Artikel[] = [
         ],
       },
     ],
+    bijgewerkt: "2026-12-11",
     gerelateerd: ["mloea", "hoofdmeter-elektriciteit", "kwartierwaarden-en-kw-max"],
   },
   {
     slug: "mloea",
-    titel: "MLOEA",
+    titel: "MLOEA aanvragen: meerdere leveranciers op één aansluiting",
     categorie: "Meters",
     samenvatting: "Meerdere leveranciers op één aansluiting: een extra allocatiepunt met een eigen meting en een eigen contract.",
     intro:
@@ -164,11 +175,12 @@ export const artikelen: Artikel[] = [
         ],
       },
     ],
+    bijgewerkt: "2026-12-11",
     gerelateerd: ["brutoproductiemeter", "hoofdmeter-elektriciteit"],
   },
   {
     slug: "kwartierwaarden-en-kw-max",
-    titel: "Kwartierwaarden, kW-max en transportvermogen",
+    titel: "Kwartierwaarden, kW-max en gecontracteerd transportvermogen",
     categorie: "Meetdata",
     samenvatting: "Hoe je je meetdata leest: van kWh per kwartier naar vermogen, je maandpiek en je gecontracteerd transportvermogen.",
     intro:
@@ -201,33 +213,108 @@ export const artikelen: Artikel[] = [
         ],
       },
     ],
+    bijgewerkt: "2026-12-11",
     gerelateerd: ["hoofdmeter-elektriciteit", "tussenmeter"],
   },
   {
     slug: "overstappen-van-meetbedrijf",
-    titel: "Overstappen van meetbedrijf",
+    titel: "Overstappen van meetbedrijf: stappen, opzegtermijn en planning",
     categorie: "Overstappen",
-    samenvatting: "Waar je op let als je van meetbedrijf wisselt, en hoe de overstap verloopt.",
+    samenvatting:
+      "Met een grootverbruikaansluiting kies je zelf je meetbedrijf. Zo stap je over: opzegtermijn checken, nieuw meetbedrijf kiezen, meterwissel plannen en je meetdata veiligstellen.",
     intro:
-      "Heb je een grootverbruikaansluiting, dan kies je zelf je meetbedrijf. Overstappen is daardoor mogelijk, maar het loont om het goed voor te bereiden.",
+      "Heb je een grootverbruikaansluiting (groter dan 3x80A), dan kies je zelf je meetbedrijf en kun je dus ook overstappen. De overstap komt neer op vier dingen: je contract en opzegtermijn controleren, een nieuw meetbedrijf kiezen, de meterwissel laten plannen en je historische meetdata veiligstellen. Het nieuwe meetbedrijf regelt de wissel en de aanmelding bij de netbeheerder.",
     secties: [
       {
-        kop: "Voor je overstapt",
+        kop: "Kun jij overstappen?",
+        alineas: [
+          "Je kunt van meetbedrijf wisselen als je een grootverbruikaansluiting hebt: voor elektriciteit is dat een aansluiting groter dan 3x80 ampère. Een grootverbruiker is wettelijk verplicht een erkend meetbedrijf aan te wijzen. Dat meetbedrijf plaatst en onderhoudt de meter, leest hem op afstand uit en geeft de meetgegevens door aan de netbeheerder.",
+          "Bij een kleinverbruikaansluiting regelt de netbeheerder de meting. Daar kies je dus geen meetbedrijf en kun je ook niet overstappen.",
+        ],
+      },
+      {
+        kop: "Wanneer je kunt overstappen: kijk eerst naar je contract",
+        alineas: [
+          "Het moment van overstappen bepaal je met je huidige contract. Er zijn grofweg twee soorten.",
+          "Een contract voor bepaalde tijd loopt vaak vijf jaar of langer. Stap je eerder over, dan kan je meetbedrijf een vergoeding vragen. Kijk dus naar de einddatum en naar wat er gebeurt als je die laat verlopen: sommige contracten worden stilzwijgend verlengd.",
+          "Een contract voor onbepaalde tijd kun je opzeggen met inachtneming van een opzegtermijn, vaak enkele maanden. Veel bedrijven zitten na een oud vast contract op zo'n doorlopend contract, vaak tegen een hoger variabel tarief. Juist dan loont het om te vergelijken.",
+          "Weet je de einddatum of opzegtermijn niet? Vraag dan bij je huidige meetbedrijf naar je contractvrije datum: de eerste datum waarop je zonder kosten kunt wisselen.",
+        ],
+      },
+      {
+        kop: "Stappenplan",
         alineas: [],
         lijst: [
-          "Zoek de EAN-code van je aansluiting op: een code van 18 cijfers, te vinden op je factuur of bij je netbeheerder.",
-          "Kijk in je huidige contract naar de einddatum en de opzegtermijn, zodat je niet dubbel betaalt.",
-          "Bepaal welke meters je nodig hebt: alleen de hoofdmeter, of ook tussenmeters, een brutoproductiemeter of een MLOEA-meting.",
-          "Download je historische meetdata bij je huidige meetbedrijf, zodat je je verbruik over meerdere jaren kunt blijven vergelijken.",
+          "Zoek de EAN-code van je aansluiting op: een code van 18 cijfers, te vinden op je factuur van het meetbedrijf of de netbeheerder.",
+          "Vraag je contractvrije datum op bij je huidige meetbedrijf en noteer de opzegtermijn.",
+          "Bepaal welke metingen je nodig hebt: alleen de hoofdmeter, of ook tussenmeters, een brutoproductiemeter of een MLOEA-meting.",
+          "Vraag offertes aan en vergelijk niet alleen de prijs, maar ook de looptijd, de voorwaarden en wat je met je meetdata kunt.",
+          "Teken bij het nieuwe meetbedrijf. Dat plant de meterwissel, meldt zich bij de netbeheerder aan als meetverantwoordelijke en stemt de datum af met je huidige meetbedrijf.",
+          "Zorg dat je installatie klaar is voor de wissel (zie hieronder) en dat de meterruimte op de afgesproken dag toegankelijk is.",
+          "Controleer na de wissel of je data binnenkomt en of de eerste factuur klopt.",
+        ],
+      },
+      {
+        kop: "Wat je vooraf regelt",
+        alineas: [],
+        lijst: [
+          "Installatie-eisen: meetbedrijven stellen eisen aan de meetopstelling, bijvoorbeeld aan stroomtransformatoren bij een indirecte meting. Vraag de installatievoorschriften op en laat je installateur ze vooraf controleren. Is de installatie niet gereed, dan volgt een tweede afspraak en kunnen er kosten voor een loos bezoek komen.",
+          "Toegang: zorg dat de sleutel van de meterruimte of kast op de dag van de wissel beschikbaar is. Ligt de meter in een ruimte van de netbeheerder, dan vraagt het meetbedrijf die toegang aan.",
+          "Stroomonderbreking: vraag vooraf of de wissel een korte onderbreking vraagt. Dat hangt af van je meetopstelling.",
+          "Historische data: download je meetdata bij je huidige meetbedrijf, liefst per kwartier en over alle jaren die je hebt. Na de overstap heb je daar vaak geen toegang meer toe.",
+        ],
+      },
+      {
+        kop: "Kosten en valkuilen",
+        alineas: [],
+        lijst: [
+          "Dubbel betalen: zeg niet te laat op en stem de wisseldatum af op je contractvrije datum.",
+          "Vergoeding bij voortijdig opzeggen: lees in je contract wat er geldt als je stopt voor de einddatum.",
+          "Kosten voor het verwijderen of terugsturen van een meter: sommige contracten noemen die. De meter van je oude meetbedrijf blijft meestal van hen en gaat na de wissel terug.",
+          "Alleen op prijs kiezen: let ook op de looptijd, indexatie, en hoe makkelijk je bij je eigen meetdata kunt.",
+        ],
+      },
+      {
+        kop: "Controleer de erkenning",
+        alineas: [
+          "Alleen een erkend meetbedrijf mag de meetverantwoordelijkheid voor je aansluiting dragen. Onder de nieuwe Energiewet verleent de ACM die erkenning; meetbedrijven met een erkenning van TenneT moeten die uiterlijk 31 december 2027 bij de ACM omzetten. Vraag je nieuwe meetbedrijf wie de erkende meetverantwoordelijke voor jouw aansluiting is.",
         ],
       },
       {
         kop: "Zo verloopt de overstap bij Metricon",
         alineas: [
-          "Je vraagt een offerte aan, eventueel met je EAN-code. Na akkoord teken je digitaal. De overstap van je huidige meetbedrijf regelen wij, en we houden je op de hoogte tot je data in het dataportaal binnenkomt.",
+          "Je vraagt een offerte aan, eventueel met je EAN-code en de einddatum van je huidige contract. We kijken met je mee naar de juiste metingen en het beste moment om over te stappen. Na akkoord teken je digitaal. Daarna coördineren wij de overstap met je huidige meetbedrijf en de netbeheerder, en houden we je op de hoogte tot je data in het dataportaal binnenkomt.",
         ],
       },
     ],
+    faq: [
+      {
+        vraag: "Hoe lang duurt een overstap van meetbedrijf?",
+        antwoord:
+          "Dat hangt vooral af van je opzegtermijn of contractvrije datum en van de planning van de meterwissel. Reken voor de voorbereiding en planning op enkele weken. De wissel zelf is één bezoek op locatie.",
+      },
+      {
+        vraag: "Raak ik mijn oude meetdata kwijt als ik overstap?",
+        antwoord:
+          "Je nieuwe meetbedrijf begint met meten vanaf de wissel. Je historische data staat bij je oude meetbedrijf. Download die daarom vóór de overstap, het liefst per kwartier en over alle beschikbare jaren.",
+      },
+      {
+        vraag: "Kan ik ook mijn tussenmeters en brutoproductiemeter laten overgaan?",
+        antwoord:
+          "Ja. Geef bij je offerteaanvraag aan welke meters er op je locatie zitten, dan nemen we die mee in de offerte en in de planning.",
+      },
+      {
+        vraag: "Moet ik zelf mijn netbeheerder of energieleverancier inlichten?",
+        antwoord:
+          "Nee, de aanmelding als meetverantwoordelijke bij de netbeheerder regelt het nieuwe meetbedrijf. Je energiecontract verandert niet door een overstap van meetbedrijf.",
+      },
+    ],
+    bronnen: [
+      { titel: "Ondernemersplein: eisen aan meetverantwoordelijke voor elektriciteit en gas", url: "https://ondernemersplein.overheid.nl/wetten-en-regels/eisen-aan-meetverantwoordelijke-voor-elektriciteit-en-gas/" },
+      { titel: "Liander: grootverbruik en het verplichte meetbedrijf", url: "https://www.liander.nl/grootzakelijk/aansluiting/verhuizen/overnemen/niet" },
+      { titel: "Gaslicht: wat doet een meetbedrijf voor grootverbruikers", url: "https://www.gaslicht.com/zakelijk/wat-doet-een-meetbedrijf-voor-grootverbruikers" },
+    ],
+    bijgewerkt: "2026-12-16",
     gerelateerd: ["hoofdmeter-elektriciteit", "kwartierwaarden-en-kw-max"],
   },
 ];

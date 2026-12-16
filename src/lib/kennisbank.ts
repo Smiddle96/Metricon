@@ -87,7 +87,7 @@ export const kennisbank: Kennisitem[] = [
     id: "dataportal",
     vraag: "Wat kan ik in het dataportal?",
     antwoord:
-      "Je ziet je meetdata per kwartier, dag, maand en jaar, en realtime als je meting dat ondersteunt. Je downloadt in één klik als CSV of Excel, over elke periode en voor meerdere meters tegelijk. Je ziet je pieken tegenover je gecontracteerd transportvermogen, je basislast en je eigen verbruik van zonnestroom. Je stelt meldingen in en krijgt periodiek een rapport per mail.",
+      "Je ziet je meetdata per kwartier, uur, dag, maand en jaar, voor elke aansluiting. Je ziet je kW-max per maand, een gemiddeld weekprofiel en je verbruik per jaar naast elkaar. Je downloadt je meetdata als CSV, over elke periode, in het interval dat je kiest en voor meerdere aansluitingen tegelijk.",
     trefwoorden: ["portal", "dataportal", "portaal", "dashboard", "grafiek", "analyse", "inzicht", "inloggen"],
     faq: true,
   },
@@ -95,7 +95,7 @@ export const kennisbank: Kennisitem[] = [
     id: "downloaden",
     vraag: "Hoe download ik mijn meetdata?",
     antwoord:
-      "In het dataportal kies je de meters en de periode en klik je op downloaden. Je krijgt de kwartierwaarden als CSV of Excel. Je kunt ook een automatische export per mail instellen.",
+      "In het dataportal kies je de aansluitingen, de periode en het interval (15 minuten, uur, dag of maand) en klik je op downloaden. Je krijgt één CSV-bestand, dat je direct in Excel opent.",
     trefwoorden: ["download", "downloaden", "export", "exporteren", "csv", "excel", "kwartierwaarden", "data ophalen"],
   },
   {

@@ -20,11 +20,11 @@ export const metadata: Metadata = {
   openGraph: { type: "website", locale: "nl_NL", siteName: SITE_NAAM },
   twitter: { card: "summary_large_image" },
   title: {
-    default: "Metricon – meetbedrijf voor hoofdmeters, tussenmeters, BPM en MLOEA",
+    default: "Meetbedrijf voor grootverbruik met eigen dataportaal – Metricon",
     template: "%s – Metricon",
   },
   description:
-    "Metricon is een meetbedrijf voor hoofdmeters elektriciteit, tussenmeters, brutoproductiemeters en MLOEA's. Snelle klantenservice, scherpe prijzen en een dataportal waarin je je meetdata in één klik downloadt.",
+    "Meetbedrijf voor grootverbruik met een dataportaal dat je echt gebruikt. Snelle service, scherpe prijzen en je meetdata in één klik.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
