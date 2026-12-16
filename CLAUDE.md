@@ -9,6 +9,12 @@ Landingspagina voor metricon.nu, later uitgebreid met inloggen.
 - Hosting: Vercel, gekoppeld aan de GitHub-repo; domein metricon.nu.
 - Teksten op de site zijn in het Nederlands.
 
+## Vindbaarheid (SEO en AI-zoekdiensten)
+
+- Vast focuspunt bij al het werk: elke publieke pagina krijgt een canonieke URL (`alternates.canonical`), een goede titel en omschrijving, en waar passend JSON-LD (`src/lib/schema.ts`, component `JsonLd`).
+- Lanceringsschakelaar `SITE_LIVE` (`src/lib/site.ts`): zolang die niet `true` is blokkeert `robots.txt` alles en krijgt elke pagina noindex. Previews worden nooit geïndexeerd.
+- `robots.ts`, `sitemap.ts`, `llms.txt/route.ts` en `opengraph-image.tsx` staan in `src/app/`. Nieuwe publieke pagina's ook in de sitemap zetten.
+
 ## Beheer en offertes
 
 - `/beheer` (alleen voor gebruikers in tabel `beheerders`, check via `is_beheerder()`): aanvragen, conceptoffertes, prijzen.

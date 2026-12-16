@@ -1,9 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/json-ld";
+import { dienstenSchema, faqSchema } from "@/lib/schema";
 import { Terrein } from "@/components/terrein/terrein";
 import { PortaalScroll } from "@/components/portaal-scroll";
 import { PortaalDemo } from "@/components/portaal-demo";
 import { AanvraagForm } from "@/components/aanvraag-form";
 import { faqItems } from "@/lib/kennisbank";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const pijlers = [
   {
@@ -106,6 +111,8 @@ const stappen = [
 export default function Home() {
   return (
     <>
+      <JsonLd data={dienstenSchema(meters)} />
+      <JsonLd data={faqSchema(faqItems)} />
       {/* Hero */}
       <section className="mx-auto max-w-6xl px-5 pt-14 sm:pt-20">
         <div className="grid gap-8 md:grid-cols-[1.25fr_1fr] md:items-end">

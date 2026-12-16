@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { artikel, artikelen } from "@/lib/artikelen";
+import { JsonLd } from "@/components/json-ld";
+import { artikelSchema } from "@/lib/schema";
 
 export function generateStaticParams() {
   return artikelen.map((a) => ({ slug: a.slug }));
@@ -9,7 +11,13 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const a = artikel((await params).slug);
-  return a ? { title: `${a.titel} – Kennisbank`, description: a.samenvatting } : {};
+  if (!a) return {};
+  return {
+    title: `${a.titel} – Kennisbank`,
+    description: a.samenvatting,
+    alternates: { canonical: `/kennisbank/${a.slug}` },
+    openGraph: { type: "article", title: a.titel, description: a.samenvatting },
+  };
 }
 
 export default async function ArtikelPagina({ params }: { params: Promise<{ slug: string }> }) {
@@ -19,6 +27,7 @@ export default async function ArtikelPagina({ params }: { params: Promise<{ slug
 
   return (
     <article className="mx-auto w-full max-w-6xl px-5 pb-8 pt-10 sm:pt-14">
+      <JsonLd data={artikelSchema(a)} />
       <nav aria-label="Kruimelpad" className="text-sm text-zacht">
         <Link href="/kennisbank" className="hover:text-tekst">Kennisbank</Link>
         <span aria-hidden="true" className="px-2">/</span>

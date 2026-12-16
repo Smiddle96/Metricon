@@ -3,6 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Over ons",
+  alternates: { canonical: "/over-ons" },
   description:
     "Waarom Metricon bestaat, hoe we werken en met wie we samenwerken.",
 };

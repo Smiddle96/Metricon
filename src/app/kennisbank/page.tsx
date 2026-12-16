@@ -4,6 +4,7 @@ import { artikelen, type Artikel } from "@/lib/artikelen";
 
 export const metadata: Metadata = {
   title: "Kennisbank",
+  alternates: { canonical: "/kennisbank" },
   description: "Uitleg over hoofdmeters elektriciteit, tussenmeters, brutoproductiemeters, MLOEA's en het lezen van je meetdata.",
 };
 
