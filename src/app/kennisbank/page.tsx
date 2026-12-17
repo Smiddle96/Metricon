@@ -5,13 +5,14 @@ import { artikelen, type Artikel } from "@/lib/artikelen";
 export const metadata: Metadata = {
   title: "Kennisbank",
   alternates: { canonical: "/kennisbank" },
-  description: "Uitleg over hoofdmeters elektriciteit, tussenmeters, brutoproductiemeters, MLOEA's en het lezen van je meetdata.",
+  description: "Uitleg over hoofdmeters elektriciteit, tussenmeters, brutoproductiemeters, MLOEA's, het lezen van je meetdata en de tijdsafhankelijke nettarieven vanaf 2028.",
 };
 
 const CATEGORIEEN: { naam: Artikel["categorie"]; tekst: string }[] = [
   { naam: "Meters", tekst: "Welke meter meet wat, en wanneer heb je hem nodig." },
   { naam: "Meetdata", tekst: "Hoe je je kwartierwaarden leest en gebruikt." },
   { naam: "Overstappen", tekst: "Van meetbedrijf wisselen zonder gedoe." },
+  { naam: "Netkosten", tekst: "Wat je de netbeheerder betaalt en wat er verandert." },
 ];
 
 export default function Kennisbank() {

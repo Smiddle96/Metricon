@@ -8,7 +8,7 @@ export type Artikel = {
   titel: string;
   /** Korte omschrijving voor de overzichtspagina en zoekmachines */
   samenvatting: string;
-  categorie: "Meters" | "Meetdata" | "Overstappen";
+  categorie: "Meters" | "Meetdata" | "Overstappen" | "Netkosten";
   intro: string;
   secties: Sectie[];
   /** Vragen met antwoord, getoond onder het artikel en als FAQPage voor zoekmachines */
@@ -316,6 +316,91 @@ export const artikelen: Artikel[] = [
     ],
     bijgewerkt: "2026-12-16",
     gerelateerd: ["hoofdmeter-elektriciteit", "kwartierwaarden-en-kw-max"],
+  },
+  {
+    slug: "tijdsafhankelijke-transporttarieven-2028",
+    titel: "Tijdsafhankelijke transporttarieven vanaf 2028: wat verandert er voor grootverbruik",
+    samenvatting:
+      "Vanaf 1 januari 2028 telt het tijdstip van je verbruik mee in de netkosten. Wat het ontwerpbesluit van de ACM regelt, hoe de wegingsfactoren werken en wat je nu al kunt doen.",
+    categorie: "Netkosten",
+    intro:
+      "Grootverbruikers betalen de netbeheerder nu voor hun gecontracteerd vermogen, hun hoogste kwartierpiek per maand (de kW-max) en, op laagspanning, voor hun kWh. Vanaf 1 januari 2028 maakt het voor een groot deel van die kosten uit wanneer je stroom afneemt. Dat staat in het ontwerpbesluit dat de ACM op 8 oktober 2026 publiceerde. Het besluit is nog niet definitief; deze uitleg volgt het ontwerp.",
+    secties: [
+      {
+        kop: "Waarom tijdsafhankelijke tarieven",
+        alineas: [
+          "Het elektriciteitsnet zit op veel plekken vol, vooral op winteravonden en doordeweekse ochtenden. Op zonnige middagen is er juist ruimte. Met tijdsafhankelijke transporttarieven wil de ACM verbruik in drukke uren duurder maken en in rustige uren goedkoper, zodat bedrijven hun verbruik verschuiven en het net beter wordt benut.",
+          "Het gaat om grote aansluitingen: volgens de netbeheerders ongeveer 70.000 grootverbruikers. TenneT werkt op het hoogspanningsnet al sinds 2025 met een tijdsafhankelijk tarief. De nieuwe regels gelden voor afname; voor teruglevering loopt een apart traject.",
+        ],
+      },
+      {
+        kop: "Hoe de wegingsfactoren werken",
+        alineas: [
+          "Elk uur van het jaar krijgt een wegingsfactor: 0,10, 0,25, 0,58, 0,82 of 1,00. Welke factor geldt, hangt af van het seizoen, het uur en of het een werkdag is of een weekend- of feestdag. Het ontwerp kent drie seizoenen: winter (november tot en met februari), overgang (maart, april, september en oktober) en zomer (mei tot en met augustus).",
+          "Op werkdagen in de winter tellen de uren van 8 tot 10 uur 's ochtends en van 5 tot 10 uur 's avonds volledig mee (factor 1,00). Het goedkoopst zijn zomermiddagen op werkdagen van 2 tot 4 uur en overdag in het weekend van maart tot en met oktober (factor 0,10). 's Nachts geldt het hele jaar factor 0,58.",
+        ],
+      },
+      {
+        kop: "Van kW-max naar gewogen kW-max",
+        alineas: [
+          "In plaats van je hoogste gemeten kwartierpiek per maand betaal je straks voor je hoogste gewogen piek: per kwartier wordt het vermogen vermenigvuldigd met de wegingsfactor van dat uur, en het hoogste resultaat van de maand telt. Een piek van 100 kW om 3 uur 's middags in juli telt dan als 10 kW; dezelfde piek om 6 uur 's avonds in januari telt als 100 kW.",
+          "Voor het kWh-tarief werkt het vergelijkbaar: het tarief per kWh wordt per uur gewogen met dezelfde factoren. Het gecontracteerd vermogen wordt niet gewogen. Hoe de kosten over deze onderdelen worden verdeeld, verschilt per tariefcategorie:",
+        ],
+        lijst: [
+          "In een deel van de tariefcategorieën bestaat het tarief voor de helft uit gecontracteerd vermogen en voor de helft uit gewogen kW-max.",
+          "In andere categorieën gelden een gewogen kW-max en een tijdsafhankelijk kWh-tarief.",
+          "Voor grootverbruik op laagspanning (boven 3x80A) bestaat het tarief vooral uit een tijdsafhankelijk kWh-tarief, met een klein deel gecontracteerd vermogen.",
+        ],
+      },
+      {
+        kop: "Wat betekent dit voor je netkosten",
+        alineas: [
+          "De nieuwe tariefstructuur is kostenneutraal bedoeld: de netbeheerders halen samen evenveel op als zonder tijdsafhankelijkheid. De prijs per gewogen kW en per gewogen kWh ligt daarom hoger dan de huidige prijzen. Wie vooral in dure uren afneemt, gaat meer betalen; wie in rustige uren afneemt, minder. Volgens het ontwerp wordt 50 tot 75% van het transporttarief tijdsafhankelijk, en bij sommige categorieën meer.",
+          "De bedragen voor 2028 zijn nog niet bekend; die publiceren de netbeheerders met hun tarieven voor dat jaar. Los daarvan stijgen de nettarieven al in 2027. Volgens het tarievenbesluit van de ACM gaan de elektriciteitstarieven van Liander in 2027 gemiddeld met 27% omhoog.",
+        ],
+      },
+      {
+        kop: "Wat je nu al kunt doen",
+        alineas: [
+          "Je verbruiksprofiel bepaalt straks een groot deel van je netkosten. Dat profiel staat al in je kwartierwaarden. Wie die naast het tijdschema legt, ziet welke pieken in dure uren vallen en welke verschuiving het meeste oplevert.",
+        ],
+        lijst: [
+          "Bekijk in welke uren je maandpieken vallen, vooral in de wintermaanden.",
+          "Ga na welke processen je kunt verschuiven, zoals opstarttijden, laden van voertuigen en koeling.",
+          "Neem het tijdschema mee in investeringen in batterijen, laadpleinen en warmtepompen.",
+          "Controleer of je gecontracteerd vermogen nog past bij je werkelijke pieken.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        vraag: "Wanneer gaan de tijdsafhankelijke transporttarieven in?",
+        antwoord:
+          "Volgens het ontwerpbesluit van de ACM per 1 januari 2028. Het definitieve besluit wordt rond de jaarwisseling van 2026 op 2027 verwacht.",
+      },
+      {
+        vraag: "Voor wie gelden ze?",
+        antwoord:
+          "Voor grote aansluitingen, de grootverbruikers. Kleinverbruikers (tot en met 3x80A) vallen er niet onder. Het gaat om afname; voor teruglevering loopt een apart traject.",
+      },
+      {
+        vraag: "Is het een dynamisch tarief?",
+        antwoord:
+          "Nee. Het tijdschema met wegingsfactoren staat vooraf vast en verandert niet per dag of met de drukte op het net.",
+      },
+      {
+        vraag: "Ga ik meer betalen?",
+        antwoord:
+          "Dat hangt af van wanneer je afneemt. Omdat het systeem kostenneutraal is, betalen bedrijven met veel verbruik in dure uren meer en bedrijven die in rustige uren afnemen minder. De bedragen voor 2028 zijn nog niet bekend.",
+      },
+    ],
+    bronnen: [
+      { titel: "ACM: ontwerp codebesluit tijdsafhankelijke tarieven voor grote aansluitingen", url: "https://www.acm.nl/nl/publicaties/ontwerp-codebesluit-tijdsafhankelijke-tarieven-voor-grote-aansluitingen" },
+      { titel: "ACM: overzicht netcongestiemaatregelen, update 11 november 2026", url: "https://www.acm.nl/system/files/documents/overzicht-netcongestiemaatregelen-update-11-november-2026.pdf" },
+      { titel: "Solar Magazine: tijdsafhankelijke nettarieven voor 70.000 grootverbruikers", url: "https://solarmagazine.nl/nieuws-zonne-energie/i43213/netbeheerders-vragen-waakhond-om-tijdsafhankelijke-nettarieven-voor-70-000-grootverbruikers" },
+    ],
+    bijgewerkt: "2026-12-17",
+    gerelateerd: ["kwartierwaarden-en-kw-max", "hoofdmeter-elektriciteit"],
   },
 ];
 
