@@ -22,3 +22,9 @@ Landingspagina voor metricon.nu, later uitgebreid met inloggen.
 - Een offerte met voorlopige of ontbrekende prijzen kan niet worden goedgekeurd.
 - Rechten lopen via RLS in Supabase; geen service_role key in de app.
 - Migraties in `supabase/migrations/` worden handmatig uitgevoerd in de Supabase SQL editor, vóór de deploy van code die ze nodig heeft.
+
+## Netkosten
+
+- Tarieven van de regionale netbeheerders (2020 en later) staan in `src/lib/netkosten/tarieven-data.ts`, gegenereerd door `python3 scripts/nettarieven/genereer.py` uit de tarievenbladen van de ACM. Niet met de hand wijzigen; voor een nieuw jaar het script draaien met `--tot <jaar>` en de uitkomst steekproefsgewijs naast het tariefblad van de netbeheerder leggen.
+- Rekenen gebeurt in `src/lib/netkosten/rekenen.ts` (deterministisch, nooit via een taalmodel). Alleen transportdienst; geen aansluitvergoeding, blindvermogen of btw.
+- Per aansluiting: postcode, netbeheerder, netvlak en gecontracteerd vermogen (migratie `20261217_netkosten.sql`). De netbeheerder wordt opgezocht via de openbare API van het EAN-codeboek (`/api/netbeheerder`), op naam gematcht, niet op EAN-prefix.

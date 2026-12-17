@@ -165,6 +165,8 @@ export function LijnGrafiek({
   scheidingen = [],
   titelVoor,
   hoogte = 300,
+  opmaak,
+  minTop = 1,
 }: {
   reeksen: Reeks[];
   eenheid: string;
@@ -172,6 +174,10 @@ export function LijnGrafiek({
   scheidingen?: number[];
   titelVoor: (i: number) => string;
   hoogte?: number;
+  /** Opmaak van getallen op de as en in de tooltip (standaard hele getallen). */
+  opmaak?: (v: number) => string;
+  /** Kleinste bovengrens van de y-as; lager voor kleine waarden zoals tarieven per kWh. */
+  minTop?: number;
 }) {
   const [ref, W] = useBreedte();
   const [hover, setHover] = useState<number | null>(null);
@@ -179,7 +185,7 @@ export function LijnGrafiek({
   const iw = W - pad.l - pad.r;
   const ih = hoogte - pad.t - pad.b;
   const n = Math.max(2, ...reeksen.map((r) => r.waarden.length));
-  const max = Math.max(1, ...reeksen.flatMap((r) => r.waarden.map((v) => v ?? 0)));
+  const max = Math.max(minTop, ...reeksen.flatMap((r) => r.waarden.map((v) => v ?? 0)));
   const stap = mooieStap(max);
   const top = Math.ceil(max / stap) * stap;
   const x = (i: number) => pad.l + (i / (n - 1)) * iw;
@@ -218,7 +224,7 @@ export function LijnGrafiek({
         {ticks.map((v) => (
           <g key={v}>
             <line x1={pad.l} x2={pad.l + iw} y1={y(v)} y2={y(v)} stroke={v === 0 ? "#5a6b86" : "#2e4062"} />
-            <text x={pad.l - 8} y={y(v) + 4} textAnchor="end" fontSize="11" fill="#a9b6ca">{getal0.format(v)}</text>
+            <text x={pad.l - 8} y={y(v) + 4} textAnchor="end" fontSize="11" fill="#a9b6ca">{opmaak ? opmaak(v) : getal0.format(v)}</text>
           </g>
         ))}
         <text x={pad.l - 8} y={12} textAnchor="end" fontSize="11" fill="#a9b6ca">{eenheid}</text>
@@ -256,7 +262,7 @@ export function LijnGrafiek({
           titel={titelVoor(hover)}
           regels={reeksen.flatMap((r) => {
             const v = r.waarden[hover];
-            return v == null ? [] : [{ kleur: r.kleur, tekst: `${r.naam}: ${getal.format(v)} ${eenheid}` }];
+            return v == null ? [] : [{ kleur: r.kleur, tekst: `${r.naam}: ${opmaak ? opmaak(v) : getal.format(v)} ${eenheid}` }];
           })}
         />
       )}
