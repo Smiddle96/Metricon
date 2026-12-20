@@ -2,121 +2,102 @@
 
 import { useMemo, useState } from "react";
 import { NAMEN } from "@/lib/netkosten/tarieven-data";
-import { TARIEFJAREN, type Netkosten } from "@/lib/netkosten/rekenen";
-import { kostenPerJaar, reeksenVan, tdtmVan, telOp, telTdtmOp, type NetkostenAansluiting } from "@/lib/netkosten/laden";
-import type { TdtmUitkomst } from "@/lib/netkosten/tdtm";
-import { TdtmBlok } from "./tdtm-blok";
-import { COMPONENT_LABEL, NETVLAK_LABEL, WEEKPIEK_NETVLAKKEN } from "@/lib/netkosten/typen";
-import { KostenGrafieken } from "./kosten-grafieken";
+import { periodeKosten, telMaandenOp, type NetkostenAansluiting } from "@/lib/netkosten/laden";
+import type { MaandKosten } from "@/lib/netkosten/rekenen";
+import { NETVLAK_LABEL, WEEKPIEK_NETVLAKKEN } from "@/lib/netkosten/typen";
+import { MaandGrafieken } from "./kosten-grafieken";
 import { NetgegevensForm } from "./netgegevens-form";
 
 const euro0 = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
 const getal0 = new Intl.NumberFormat("nl-NL", { maximumFractionDigits: 0 });
 const getal1 = new Intl.NumberFormat("nl-NL", { maximumFractionDigits: 1 });
 const maandJaar = new Intl.DateTimeFormat("nl-NL", { month: "long", year: "numeric", timeZone: "UTC" });
-const pct = (nu: number, toen: number) => {
-  const v = (nu / toen - 1) * 100;
-  return `${v >= 0 ? "+" : ""}${getal0.format(v)}%`;
-};
+const maandKort = new Intl.DateTimeFormat("nl-NL", { month: "short", year: "numeric", timeZone: "UTC" });
 
-const HUIDIG_JAAR = Math.min(Math.max(new Date().getFullYear(), TARIEFJAREN[0]), TARIEFJAREN[TARIEFJAREN.length - 1]);
-
+/** Netkosten per aansluiting over de beschikbare meetdata, elke maand met het tarief van dat jaar. */
 export function NetkostenOverzicht({ aansluitingen }: { aansluitingen: NetkostenAansluiting[] }) {
-  const kosten = useMemo(() => aansluitingen.map(kostenPerJaar), [aansluitingen]);
-  const tdtm = useMemo(() => aansluitingen.map(tdtmVan), [aansluitingen]);
-  const compleet = aansluitingen.map((_, i) => kosten[i].some(Boolean));
-  const aantalCompleet = compleet.filter(Boolean).length;
-
-  // Portefeuille: alleen jaren waarin elke complete aansluiting een uitkomst heeft.
-  const portefeuille = telOp(kosten.filter((_, i) => compleet[i]).map(reeksenVan));
-  const totalen = portefeuille.totaal;
-  const iNu = TARIEFJAREN.indexOf(HUIDIG_JAAR);
-  const iVolgend = iNu + 1 < TARIEFJAREN.length ? iNu + 1 : null;
+  const kosten = useMemo(() => aansluitingen.map(periodeKosten), [aansluitingen]);
+  const metUitkomst = kosten.filter((k) => k.some(Boolean));
+  const portefeuille = telMaandenOp(metUitkomst);
 
   return (
     <div className="space-y-8">
-      {aantalCompleet > 1 && (
+      {metUitkomst.length > 1 && (
         <section className="rounded-xl border border-lijn bg-vlak p-5 sm:p-6">
           <h2 className="text-lg font-semibold">Portefeuille</h2>
           <p className="mt-1 text-sm text-zacht">
-            {aantalCompleet} van {aansluitingen.length} aansluitingen, elk met het verbruik van de laatste 12 maanden, doorgerekend met de tarieven van elk jaar.
+            {metUitkomst.length} van {aansluitingen.length} aansluitingen opgeteld, per maand.
           </p>
-          <Kerncijfers totalen={totalen} iNu={iNu} iVolgend={iVolgend} />
+          <Kerncijfers maanden={portefeuille} />
           <div className="mt-6">
-            <KostenGrafieken jaren={TARIEFJAREN} r={portefeuille} tdtm={telTdtmOp(tdtm.filter((_, i) => compleet[i]))} />
+            <MaandGrafieken maanden={portefeuille} />
           </div>
         </section>
       )}
 
       {aansluitingen.map((a, i) => (
-        <AansluitingKaart key={a.id} a={a} kosten={kosten[i]} tdtm={tdtm[i]} iNu={iNu} iVolgend={iVolgend} />
+        <AansluitingKaart key={a.id} a={a} kosten={kosten[i]} />
       ))}
 
       <div className="space-y-1 text-sm text-zacht">
         <p>
-          Hoe we rekenen: transportdienst van de netbeheerder (vastrecht, gecontracteerd vermogen, kW-max per maand en kWh),
-          met de maximale tarieven die de ACM per jaar vaststelt. Niet inbegrepen: de periodieke aansluitvergoeding,
-          blindvermogen, btw, energiebelasting en je energieleverancier.
+          Hoe we rekenen: transportdienst van de netbeheerder (vastrecht, gecontracteerd vermogen, kW-max per maand en kWh), met
+          de maximale tarieven die de ACM per jaar vaststelt. Elke maand rekenen we met het tarief van dat kalenderjaar; vastrecht
+          en gecontracteerd vermogen voor 1/12 per maand. Niet inbegrepen: de periodieke aansluitvergoeding, blindvermogen, btw,
+          energiebelasting en je energieleverancier.
         </p>
-        <p>
-          Om jaren eerlijk te vergelijken passen we de tarieven van elk jaar toe op hetzelfde verbruik: de laatste 12
-          volledige maanden met meetdata. Het laag-tarief per kWh (alleen laagspanning) rekenen we voor werkdagen van 23 tot 7
-          uur en het weekend.
-        </p>
+        <p>Het laag-tarief per kWh (alleen laagspanning) rekenen we voor werkdagen van 23 tot 7 uur en het weekend.</p>
       </div>
     </div>
   );
 }
 
-function Kerncijfers({ totalen, iNu, iVolgend }: { totalen: (number | null)[]; iNu: number; iVolgend: number | null }) {
-  const nu = totalen[iNu];
-  const volgend = iVolgend != null ? totalen[iVolgend] : null;
-  const eerste = totalen.find((t) => t != null) ?? null;
-  const iEerste = totalen.findIndex((t) => t != null);
+function Kerncijfers({ maanden }: { maanden: MaandKosten[] }) {
+  if (!maanden.length) return null;
+  const totaal = maanden.reduce((s, m) => s + m.totaal, 0);
+  const perJaar = new Map<number, { totaal: number; n: number }>();
+  for (const m of maanden) {
+    const j = perJaar.get(m.jaar) ?? { totaal: 0, n: 0 };
+    j.totaal += m.totaal;
+    j.n += 1;
+    perJaar.set(m.jaar, j);
+  }
   return (
     <dl className="mt-4 grid gap-3 sm:grid-cols-3">
       <div className="rounded-lg bg-nacht/40 p-4">
-        <dt className="text-sm text-zacht">Tarieven {TARIEFJAREN[iNu]}</dt>
-        <dd className="mt-1 text-2xl font-semibold tabular-nums">{nu != null ? euro0.format(nu) : "–"}</dd>
-        <dd className="text-xs text-zacht">per jaar</dd>
+        <dt className="text-sm text-zacht">
+          {maandKort.format(new Date(maanden[0].maand))} t/m {maandKort.format(new Date(maanden[maanden.length - 1].maand))}
+        </dt>
+        <dd className="mt-1 text-2xl font-semibold tabular-nums">{euro0.format(totaal)}</dd>
+        <dd className="text-xs text-zacht">{maanden.length} maanden</dd>
       </div>
-      {iVolgend != null && (
-        <div className="rounded-lg bg-nacht/40 p-4">
-          <dt className="text-sm text-zacht">Tarieven {TARIEFJAREN[iVolgend]}</dt>
-          <dd className="mt-1 text-2xl font-semibold tabular-nums">{volgend != null ? euro0.format(volgend) : "–"}</dd>
-          <dd className="text-xs text-zacht">{volgend != null && nu ? `${pct(volgend, nu)} t.o.v. ${TARIEFJAREN[iNu]}` : ""}</dd>
-        </div>
-      )}
       <div className="rounded-lg bg-nacht/40 p-4">
-        <dt className="text-sm text-zacht">Sinds {iEerste >= 0 ? TARIEFJAREN[iEerste] : "–"}</dt>
-        <dd className="mt-1 text-2xl font-semibold tabular-nums">{nu != null && eerste ? pct(nu, eerste) : "–"}</dd>
-        <dd className="text-xs text-zacht">{eerste != null ? `was ${euro0.format(eerste)} per jaar` : ""}</dd>
+        <dt className="text-sm text-zacht">Gemiddeld per maand</dt>
+        <dd className="mt-1 text-2xl font-semibold tabular-nums">{euro0.format(totaal / maanden.length)}</dd>
+      </div>
+      <div className="rounded-lg bg-nacht/40 p-4">
+        <dt className="text-sm text-zacht">Per kalenderjaar</dt>
+        {[...perJaar.entries()].map(([j, v]) => (
+          <dd key={j} className="mt-1 tabular-nums">
+            {j}: <span className="font-semibold">{euro0.format(v.totaal)}</span>
+            {v.n < 12 && <span className="text-xs text-zacht"> ({v.n} mnd)</span>}
+          </dd>
+        ))}
       </div>
     </dl>
   );
 }
 
-function AansluitingKaart({
-  a,
-  kosten,
-  tdtm,
-  iNu,
-  iVolgend,
-}: {
-  a: NetkostenAansluiting;
-  kosten: (Netkosten | null)[];
-  tdtm: TdtmUitkomst | null;
-  iNu: number;
-  iVolgend: number | null;
-}) {
+function AansluitingKaart({ a, kosten }: { a: NetkostenAansluiting; kosten: (MaandKosten | null)[] }) {
   const [bewerken, setBewerken] = useState(false);
-  const [gekozen, setGekozen] = useState(iVolgend ?? iNu);
   const titel = a.naam ?? (a.adres || `EAN ${a.ean}`);
-  const k = kosten[gekozen];
-  const vorig = gekozen > 0 ? kosten[gekozen - 1] : null;
   const compleet = Boolean(a.netbeheerder && a.netvlak);
+  const metKosten = kosten.filter((k): k is MaandKosten => k != null);
+  const zonderTarief = a.maanden.filter((_, i) => !kosten[i]).map((m) => m.maand);
+  const onvolledig = metKosten.filter((k) => !k.volledig).map((k) => k.maand);
   const kwh = a.maanden.reduce((s, m) => s + m.kwh, 0);
   const piek = a.maanden.length ? Math.max(...a.maanden.map((m) => m.piekKw)) : 0;
+  const verbruik = new Map(a.maanden.map((m) => [m.maand, m]));
 
   return (
     <section className="rounded-xl border border-lijn bg-vlak p-5 sm:p-6">
@@ -174,77 +155,69 @@ function AansluitingKaart({
       )}
       {compleet && !a.maanden.length && <p className="mt-4 text-sm text-zacht">Er is nog geen meetdata voor deze aansluiting.</p>}
 
-      {kosten.some(Boolean) && (
+      {metKosten.length > 0 && (
         <>
           <p className="mt-5 text-sm text-zacht">
-            Verbruik {maandJaar.format(new Date(a.maanden[0].maand))} t/m {maandJaar.format(new Date(a.maanden[a.maanden.length - 1].maand))}
-            {a.maanden.length < 12 ? ` (${a.maanden.length} maanden)` : ""}: {getal0.format(kwh)} kWh, hoogste piek {getal1.format(piek)} kW.
+            Meetdata {maandJaar.format(new Date(a.maanden[0].maand))} t/m {maandJaar.format(new Date(a.maanden[a.maanden.length - 1].maand))}:{" "}
+            {getal0.format(kwh)} kWh, hoogste piek {getal1.format(piek)} kW.
           </p>
-          <div className="mt-4">
-            <KostenGrafieken jaren={TARIEFJAREN} r={reeksenVan(kosten)} tdtm={tdtm} compact />
+          <Kerncijfers maanden={metKosten} />
+          <div className="mt-6">
+            <MaandGrafieken maanden={metKosten} compact />
           </div>
-          <h3 className="mt-6 text-sm font-medium text-tekst">Opbouw per jaar</h3>
-          <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Tariefjaar">
-            {TARIEFJAREN.map((j, i) =>
-              kosten[i] ? (
-                <button
-                  key={j}
-                  type="button"
-                  aria-pressed={i === gekozen}
-                  onClick={() => setGekozen(i)}
-                  className={`rounded-md px-3 py-1.5 text-sm ${i === gekozen ? "bg-accent text-nacht" : "bg-vlak-licht text-zacht hover:text-tekst"}`}
-                >
-                  {j}
-                </button>
-              ) : null,
-            )}
+
+          <h3 className="mt-6 text-sm font-medium text-tekst">Per maand</h3>
+          <div className="-mx-5 mt-2 overflow-x-auto sm:mx-0">
+            <table className="w-full min-w-[760px] text-right text-sm tabular-nums">
+              <caption className="sr-only">Netkosten per maand</caption>
+              <thead className="border-b border-lijn text-zacht">
+                <tr>
+                  <th scope="col" className="px-5 py-2 text-left font-medium sm:px-3">Maand</th>
+                  <th scope="col" className="px-3 py-2 font-medium">Piek (kW)</th>
+                  <th scope="col" className="px-3 py-2 font-medium">kW-max</th>
+                  <th scope="col" className="px-3 py-2 font-medium">kW-contract</th>
+                  <th scope="col" className="px-3 py-2 font-medium">Vastrecht</th>
+                  <th scope="col" className="px-3 py-2 font-medium">kWh</th>
+                  <th scope="col" className="px-3 py-2 font-medium">Totaal</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-lijn">
+                {metKosten.map((k) => (
+                  <tr key={k.maand}>
+                    <th scope="row" className="px-5 py-2 text-left font-normal sm:px-3">
+                      {maandKort.format(new Date(k.maand))}
+                      {!k.volledig && <span className="text-zacht"> *</span>}
+                    </th>
+                    <td className="px-3 py-2 text-zacht">{getal1.format(verbruik.get(k.maand)?.piekKw ?? 0)}</td>
+                    <td className="px-3 py-2">{euro0.format(k.kwMax)}</td>
+                    <td className="px-3 py-2">{euro0.format(k.kwContract)}</td>
+                    <td className="px-3 py-2">{euro0.format(k.vastrecht)}</td>
+                    <td className="px-3 py-2">{euro0.format(k.kwh)}</td>
+                    <td className="px-3 py-2 font-medium">{euro0.format(k.totaal)}</td>
+                  </tr>
+                ))}
+                <tr className="font-semibold">
+                  <th scope="row" className="px-5 py-2 text-left sm:px-3">Totaal</th>
+                  <td />
+                  {(["kwMax", "kwContract", "vastrecht", "kwh", "totaal"] as const).map((c) => (
+                    <td key={c} className="px-3 py-2">{euro0.format(metKosten.reduce((s, k) => s + k[c], 0))}</td>
+                  ))}
+                </tr>
+              </tbody>
+            </table>
           </div>
-          {k && (
-            <div className="-mx-5 mt-4 overflow-x-auto sm:mx-0">
-              <table className="w-full min-w-[560px] text-sm">
-                <caption className="sr-only">Opbouw netkosten met de tarieven van {k.jaar}</caption>
-                <thead className="border-b border-lijn text-zacht">
-                  <tr>
-                    <th scope="col" className="px-5 py-2 text-left font-medium sm:px-3">Onderdeel</th>
-                    <th scope="col" className="px-3 py-2 text-left font-medium">Berekening</th>
-                    <th scope="col" className="px-3 py-2 text-right font-medium">{k.jaar}</th>
-                    {vorig && <th scope="col" className="px-3 py-2 text-right font-medium">t.o.v. {vorig.jaar}</th>}
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-lijn">
-                  {k.regels.map((r) => {
-                    const oud = vorig?.regels.find((x) => x.component === r.component);
-                    return (
-                      <tr key={r.component}>
-                        <th scope="row" className="px-5 py-2 text-left font-normal sm:px-3">{COMPONENT_LABEL[r.component].naam}</th>
-                        <td className="px-3 py-2 text-zacht">{r.toelichting}</td>
-                        <td className="px-3 py-2 text-right tabular-nums">{euro0.format(r.bedrag)}</td>
-                        {vorig && <td className="px-3 py-2 text-right tabular-nums text-zacht">{oud && oud.bedrag ? pct(r.bedrag, oud.bedrag) : "–"}</td>}
-                      </tr>
-                    );
-                  })}
-                  <tr className="font-semibold">
-                    <th scope="row" className="px-5 py-2 text-left sm:px-3">Totaal per jaar</th>
-                    <td />
-                    <td className="px-3 py-2 text-right tabular-nums">{euro0.format(k.totaal)}</td>
-                    {vorig && <td className="px-3 py-2 text-right tabular-nums">{pct(k.totaal, vorig.totaal)}</td>}
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          )}
-          {k?.contractGeschat && (
-            <p className="mt-3 text-sm text-zacht">
-              Gecontracteerd vermogen nog niet ingevuld: we rekenen met je hoogste piek ({getal1.format(piek)} kW). Vul het in
-              voor een exacte berekening.
+          {onvolledig.length > 0 && <p className="mt-2 text-sm text-zacht">* Maand met onvolledige meetdata.</p>}
+          {a.gecontracteerdKw == null && (
+            <p className="mt-2 text-sm text-zacht">
+              Gecontracteerd vermogen nog niet ingevuld: we rekenen met je hoogste piek ({getal1.format(piek)} kW).
             </p>
           )}
-                  <div className="mt-8 border-t border-lijn pt-6">
-            <h3 className="text-base font-semibold">Tijdsafhankelijke transporttarieven vanaf 2028</h3>
-            <p className="mb-4 text-sm text-zacht">Schatting van de impact op je netkosten, met je eigen verbruiksprofiel.</p>
-            <TdtmBlok a={a} u={tdtm} />
-          </div>
-</>
+          {zonderTarief.length > 0 && (
+            <p className="mt-2 text-sm text-zacht">
+              Voor {zonderTarief.length} {zonderTarief.length === 1 ? "maand" : "maanden"} zijn de tarieven nog niet bekend; die tellen niet mee.
+            </p>
+          )}
+        </>
       )}
     </section>
   );

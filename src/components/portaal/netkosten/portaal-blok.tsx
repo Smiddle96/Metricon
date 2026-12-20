@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import type { Netkostenreeksen, TdtmSom } from "@/lib/netkosten/laden";
-import { KostenGrafieken } from "./kosten-grafieken";
+import type { MaandKosten } from "@/lib/netkosten/rekenen";
+import { MaandGrafieken } from "./kosten-grafieken";
 
-type Antwoord = { jaren: number[]; aantal: number; meegeteld: number; ontbrekend: string[]; reeksen: Netkostenreeksen | null; tdtm?: TdtmSom | null };
+type Antwoord = { aantal: number; meegeteld: number; ontbrekend: string[]; maanden: MaandKosten[] };
 
 const knop = (actief: boolean) =>
   `rounded-md px-3 py-1.5 text-sm transition-colors ${actief ? "bg-accent text-nacht" : "bg-vlak-licht text-zacht hover:text-tekst"}`;
@@ -36,7 +36,7 @@ export function NetkostenBlok({ aansluitingId, aantal }: { aansluitingId: string
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-lg font-semibold">Netkosten</h2>
-          <p className="text-sm text-zacht">Je verbruik van de laatste 12 maanden, doorgerekend met de tarieven van elk jaar.</p>
+          <p className="text-sm text-zacht">Wat je de netbeheerder per maand betaalt voor transport, berekend uit je meetdata.</p>
         </div>
         {aantal > 1 && (
           <div className="flex gap-2" role="group" aria-label="Netkosten voor">
@@ -54,14 +54,14 @@ export function NetkostenBlok({ aansluitingId, aantal }: { aansluitingId: string
         <p className="text-zacht">Netkosten worden berekend…</p>
       ) : huidig.fout ? (
         <p className="text-zacht">{huidig.fout}</p>
-      ) : !huidig.a?.reeksen ? (
+      ) : !huidig.a?.maanden.length ? (
         <p className="text-zacht">
           Vul de netbeheerder en tariefcategorie in om je netkosten te zien.{" "}
-          <Link href="/portaal/netkosten" className="text-accent hover:underline">Naar netkosten</Link>
+          <Link href="/portaal/netkosten/aansluitingen" className="text-accent hover:underline">Naar netkosten</Link>
         </p>
       ) : (
         <>
-          <KostenGrafieken jaren={huidig.a.jaren} r={huidig.a.reeksen} tdtm={huidig.a.tdtm} compact />
+          <MaandGrafieken maanden={huidig.a.maanden} compact />
           <p className="mt-4 text-sm text-zacht">
             {portefeuille && huidig.a.ontbrekend.length > 0 && (
               <>
@@ -69,8 +69,8 @@ export function NetkostenBlok({ aansluitingId, aantal }: { aansluitingId: string
                 {huidig.a.ontbrekend.join(", ")}.{" "}
               </>
             )}
-            Opbouw, tarieven per netbeheerder en de gegevens per aansluiting vind je bij{" "}
-            <Link href="/portaal/netkosten" className="text-accent hover:underline">Netkosten</Link>.
+            Opbouw per maand en de doorkijk naar 2028 vind je bij{" "}
+            <Link href="/portaal/netkosten/aansluitingen" className="text-accent hover:underline">Netkosten</Link>.
           </p>
         </>
       )}

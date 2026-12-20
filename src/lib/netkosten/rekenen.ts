@@ -104,3 +104,53 @@ export function berekenNetkosten(p: {
     contractGeschat: p.gecontracteerdKw == null && t.kwContract != null,
   };
 }
+
+export type MaandKosten = {
+  maand: string; // JJJJ-MM-01
+  jaar: number;
+  vastrecht: number;
+  kwContract: number;
+  kwMax: number;
+  kwh: number;
+  totaal: number;
+  /** Maand met (vrijwel) alle kwartierwaarden. */
+  volledig: boolean;
+};
+
+/**
+ * Netkosten per maand over de beschikbare meetdata, steeds met het tarief van het
+ * kalenderjaar van die maand. Vaste delen (vastrecht, gecontracteerd vermogen) per
+ * maand 1/12 van het jaarbedrag. Geen tarief voor dat jaar: null.
+ */
+export function kostenPerMaand(p: {
+  netbeheerder: NetbeheerderCode;
+  netvlak: Netvlak;
+  maanden: (MaandVerbruik & { kwartieren?: number })[];
+  gecontracteerdKw: number | null;
+}): (MaandKosten | null)[] {
+  if (WEEKPIEK_NETVLAKKEN.includes(p.netvlak)) return p.maanden.map(() => null);
+  const contractKw = p.gecontracteerdKw ?? Math.max(0, ...p.maanden.map((m) => m.piekKw));
+  return p.maanden.map((m) => {
+    const jaar = Number(m.maand.slice(0, 4));
+    const t = tariefset(p.netbeheerder, jaar, p.netvlak);
+    if (!t) return null;
+    const vastrecht = (t.vastrecht ?? 0) / 12;
+    const kwContract = ((t.kwContract ?? 0) * contractKw) / 12;
+    const kwMax = (t.kwMax ?? 0) * m.piekKw;
+    const kwh =
+      t.kwhLaag != null && t.kwhNormaal != null
+        ? (m.kwh - m.kwhLaag) * t.kwhNormaal + m.kwhLaag * t.kwhLaag
+        : m.kwh * (t.kwhNormaal ?? 0);
+    const dagen = new Date(Date.UTC(jaar, Number(m.maand.slice(5, 7)), 0)).getUTCDate();
+    return {
+      maand: m.maand,
+      jaar,
+      vastrecht,
+      kwContract,
+      kwMax,
+      kwh,
+      totaal: vastrecht + kwContract + kwMax + kwh,
+      volledig: m.kwartieren == null || m.kwartieren >= dagen * 96 - 4,
+    };
+  });
+}

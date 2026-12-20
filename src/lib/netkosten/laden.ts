@@ -1,5 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { berekenNetkosten, TARIEFJAREN, type Netkosten } from "./rekenen";
+import { berekenNetkosten, kostenPerMaand, TARIEFJAREN, type MaandKosten, type Netkosten } from "./rekenen";
 import { schatTdtm, type TdtmMaand, type TdtmUitkomst } from "./tdtm";
 import { isNetbeheerder, isNetvlak, type NetbeheerderCode, type Netvlak } from "./typen";
 
@@ -14,7 +14,7 @@ export type NetkostenAansluiting = {
   netvlak: Netvlak | null;
   gecontracteerdKw: number | null;
   uitCodeboek: boolean;
-  maanden: TdtmMaand[];
+  maanden: (TdtmMaand & { kwartieren?: number })[];
   /** Database levert gewogen pieken (migratie 20261220_tdtm.sql uitgevoerd). */
   tdtm: boolean;
 };
@@ -32,12 +32,15 @@ type MaandRij = {
   kwh_f058?: number;
   kwh_f082?: number;
   kwh_f100?: number;
+  kwartieren?: number;
 };
 
 /** Aansluitingen met netgegevens en verbruik van de laatste 12 maanden (RLS geldt). */
 export async function laadNetkostenAansluitingen(
   supabase: SupabaseClient,
   alleenId?: string,
+  /** "periode": alle maanden met meetdata; "twaalf": laatste 12 volledige maanden (voor 2028). */
+  bron: "periode" | "twaalf" = "twaalf",
 ): Promise<{ lijst: NetkostenAansluiting[]; migratieNodig?: boolean; fout?: boolean }> {
   let q = supabase
     .from("aansluitingen")
@@ -49,7 +52,7 @@ export async function laadNetkostenAansluitingen(
 
   const lijst = await Promise.all(
     (data ?? []).map(async (a) => {
-      const { data: rijen } = await supabase.rpc("netkosten_maanden", { p_aansluiting: a.id });
+      const { data: rijen } = await supabase.rpc(bron === "periode" ? "netkosten_alle_maanden" : "netkosten_maanden", { p_aansluiting: a.id });
       return {
         id: a.id,
         ean: a.ean,
@@ -69,6 +72,7 @@ export async function laadNetkostenAansluitingen(
           piekMoment: r.piek_moment ?? null,
           gewogenPiekKw: Number(r.gewogen_piek_kw ?? NaN),
           gewogenPiekMoment: r.gewogen_piek_moment ?? null,
+          kwartieren: r.kwartieren == null ? undefined : Number(r.kwartieren),
           kwhPerFactor: {
             f010: Number(r.kwh_f010 ?? 0),
             f025: Number(r.kwh_f025 ?? 0),
@@ -131,4 +135,29 @@ export function telTdtmOp(lijst: (TdtmUitkomst | null)[]): TdtmSom | null {
     nu: l.reduce((s, x) => s + x.nu, 0),
     scenario: l[0].scenario.map((sc, i) => ({ naam: sc.naam, totaal: l.reduce((s, x) => s + x.scenario[i].totaal, 0) })),
   };
+}
+
+
+export function periodeKosten(a: NetkostenAansluiting): (MaandKosten | null)[] {
+  if (!a.netbeheerder || !a.netvlak) return a.maanden.map(() => null);
+  return kostenPerMaand({ netbeheerder: a.netbeheerder, netvlak: a.netvlak, maanden: a.maanden, gecontracteerdKw: a.gecontracteerdKw });
+}
+
+/** Optellen per maand over aansluitingen (alleen maanden met een uitkomst). */
+export function telMaandenOp(lijst: (MaandKosten | null)[][]): MaandKosten[] {
+  const per = new Map<string, MaandKosten>();
+  for (const k of lijst.flat()) {
+    if (!k) continue;
+    const s = per.get(k.maand);
+    if (!s) per.set(k.maand, { ...k });
+    else {
+      s.vastrecht += k.vastrecht;
+      s.kwContract += k.kwContract;
+      s.kwMax += k.kwMax;
+      s.kwh += k.kwh;
+      s.totaal += k.totaal;
+      s.volledig = s.volledig && k.volledig;
+    }
+  }
+  return [...per.values()].sort((x, y) => x.maand.localeCompare(y.maand));
 }

@@ -49,7 +49,7 @@ export function Tariefontwikkeling() {
   const actiefNb = nbInNetvlak.includes(gekozenNb) ? gekozenNb : nbInNetvlak[0];
   // Eén grafiek per tariefonderdeel (vastrecht is overal gelijk en blijft weg).
   const grafieken = beschikbaar
-    .filter((c) => c !== "vastrecht")
+    .filter((c) => c === "kwMax" || c === "kwContract")
     .map((c) => ({ c, ruw: TARIEFJAREN.map((j) => TARIEVEN[actiefNb]?.[j]?.[netvlak]?.[c] ?? null) }))
     .filter((g) => g.ruw.some((v) => v != null));
 
@@ -99,7 +99,7 @@ export function Tariefontwikkeling() {
             </div>
           ))}
           {netvlak === "LS" && (
-            <p className="text-sm text-zacht">Op laagspanning rekent de netbeheerder geen kW-max, alleen gecontracteerd vermogen en kWh.</p>
+            <p className="text-sm text-zacht">Op laagspanning rekent de netbeheerder geen kW-max, alleen gecontracteerd vermogen en kWh (zie de tabel hieronder).</p>
           )}
           <div className="flex flex-wrap items-center gap-2 border-t border-lijn pt-5" role="group" aria-label="Vergelijk netbeheerders op">
             <span className="mr-1 text-sm text-zacht">Vergelijk alle netbeheerders op:</span>
