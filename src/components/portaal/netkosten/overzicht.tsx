@@ -2,24 +2,11 @@
 
 import { useMemo, useState } from "react";
 import { NAMEN } from "@/lib/netkosten/tarieven-data";
-import { berekenNetkosten, TARIEFJAREN, type MaandVerbruik, type Netkosten } from "@/lib/netkosten/rekenen";
-import { COMPONENT_LABEL, NETVLAK_LABEL, WEEKPIEK_NETVLAKKEN, type NetbeheerderCode, type Netvlak } from "@/lib/netkosten/typen";
-import { StaafGrafiek } from "../grafieken";
+import { TARIEFJAREN, type Netkosten } from "@/lib/netkosten/rekenen";
+import { kostenPerJaar, reeksenVan, telOp, type NetkostenAansluiting } from "@/lib/netkosten/laden";
+import { COMPONENT_LABEL, NETVLAK_LABEL, WEEKPIEK_NETVLAKKEN } from "@/lib/netkosten/typen";
+import { KostenGrafieken } from "./kosten-grafieken";
 import { NetgegevensForm } from "./netgegevens-form";
-
-export type NetkostenAansluiting = {
-  id: string;
-  ean: string;
-  naam: string | null;
-  kenmerk: string | null;
-  adres: string | null;
-  postcode: string | null;
-  netbeheerder: NetbeheerderCode | null;
-  netvlak: Netvlak | null;
-  gecontracteerdKw: number | null;
-  uitCodeboek: boolean;
-  maanden: MaandVerbruik[];
-};
 
 const euro0 = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
 const getal0 = new Intl.NumberFormat("nl-NL", { maximumFractionDigits: 0 });
@@ -32,23 +19,14 @@ const pct = (nu: number, toen: number) => {
 
 const HUIDIG_JAAR = Math.min(Math.max(new Date().getFullYear(), TARIEFJAREN[0]), TARIEFJAREN[TARIEFJAREN.length - 1]);
 
-function kostenPerJaar(a: NetkostenAansluiting): (Netkosten | null)[] {
-  if (!a.netbeheerder || !a.netvlak || !a.maanden.length) return TARIEFJAREN.map(() => null);
-  return TARIEFJAREN.map((jaar) =>
-    berekenNetkosten({ netbeheerder: a.netbeheerder!, netvlak: a.netvlak!, jaar, maanden: a.maanden, gecontracteerdKw: a.gecontracteerdKw }),
-  );
-}
-
 export function NetkostenOverzicht({ aansluitingen }: { aansluitingen: NetkostenAansluiting[] }) {
   const kosten = useMemo(() => aansluitingen.map(kostenPerJaar), [aansluitingen]);
   const compleet = aansluitingen.map((_, i) => kosten[i].some(Boolean));
   const aantalCompleet = compleet.filter(Boolean).length;
 
   // Portefeuille: alleen jaren waarin elke complete aansluiting een uitkomst heeft.
-  const totalen = TARIEFJAREN.map((_, j) => {
-    const r = kosten.filter((_, i) => compleet[i]).map((k) => k[j]);
-    return r.length && r.every(Boolean) ? r.reduce((s, k) => s + k!.totaal, 0) : null;
-  });
+  const portefeuille = telOp(kosten.filter((_, i) => compleet[i]).map(reeksenVan));
+  const totalen = portefeuille.totaal;
   const iNu = TARIEFJAREN.indexOf(HUIDIG_JAAR);
   const iVolgend = iNu + 1 < TARIEFJAREN.length ? iNu + 1 : null;
 
@@ -61,8 +39,8 @@ export function NetkostenOverzicht({ aansluitingen }: { aansluitingen: Netkosten
             {aantalCompleet} van {aansluitingen.length} aansluitingen, elk met het verbruik van de laatste 12 maanden, doorgerekend met de tarieven van elk jaar.
           </p>
           <Kerncijfers totalen={totalen} iNu={iNu} iVolgend={iVolgend} />
-          <div className="mt-4">
-            <StaafGrafiek categorieen={TARIEFJAREN.map(String)} reeksen={[{ naam: "Netkosten", kleur: "#f2b544", waarden: totalen }]} eenheid="€" />
+          <div className="mt-6">
+            <KostenGrafieken jaren={TARIEFJAREN} r={portefeuille} />
           </div>
         </section>
       )}
@@ -129,7 +107,6 @@ function AansluitingKaart({
   const [bewerken, setBewerken] = useState(false);
   const [gekozen, setGekozen] = useState(iVolgend ?? iNu);
   const titel = a.naam ?? (a.adres || `EAN ${a.ean}`);
-  const totalen = kosten.map((k) => k?.totaal ?? null);
   const k = kosten[gekozen];
   const vorig = gekozen > 0 ? kosten[gekozen - 1] : null;
   const compleet = Boolean(a.netbeheerder && a.netvlak);
@@ -198,15 +175,11 @@ function AansluitingKaart({
             Verbruik {maandJaar.format(new Date(a.maanden[0].maand))} t/m {maandJaar.format(new Date(a.maanden[a.maanden.length - 1].maand))}
             {a.maanden.length < 12 ? ` (${a.maanden.length} maanden)` : ""}: {getal0.format(kwh)} kWh, hoogste piek {getal1.format(piek)} kW.
           </p>
-          <div className="mt-3">
-            <StaafGrafiek
-              categorieen={TARIEFJAREN.map(String)}
-              reeksen={[{ naam: "Netkosten", kleur: "#f2b544", waarden: totalen }]}
-              eenheid="€"
-              hoogte={220}
-            />
+          <div className="mt-4">
+            <KostenGrafieken jaren={TARIEFJAREN} r={reeksenVan(kosten)} compact />
           </div>
-          <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Tariefjaar">
+          <h3 className="mt-6 text-sm font-medium text-tekst">Opbouw per jaar</h3>
+          <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Tariefjaar">
             {TARIEFJAREN.map((j, i) =>
               kosten[i] ? (
                 <button

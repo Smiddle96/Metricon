@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { BRONNEN, GRENZEN, NAMEN, TARIEVEN } from "@/lib/netkosten/tarieven-data";
 import { TARIEFJAREN } from "@/lib/netkosten/rekenen";
 import { COMPONENT_LABEL, NETVLAK_LABEL, type Component, type NetbeheerderCode, type Netvlak } from "@/lib/netkosten/typen";
-import { Legenda, LijnGrafiek, type Reeks } from "../grafieken";
+import { VerschilStaven } from "./verschil-staven";
 import { KLEUR } from "./kleuren";
 
 const NETVLAKKEN: Netvlak[] = ["LS", "MSLS", "MS", "MST", "HSMS", "TS"];
@@ -23,8 +23,7 @@ function opmaakVoor(c: Component) {
 export function Tariefontwikkeling() {
   const [netvlak, setNetvlak] = useState<Netvlak>("MS");
   const [component, setComponent] = useState<Component>("kwMax");
-  const [index, setIndex] = useState(false);
-  const [uit, setUit] = useState<NetbeheerderCode[]>([]);
+  const [gekozenNb, setGekozenNb] = useState<NetbeheerderCode>("liander");
 
   // Componenten die in dit netvlak voorkomen.
   const beschikbaar = useMemo(
@@ -37,21 +36,17 @@ export function Tariefontwikkeling() {
   const comp = beschikbaar.includes(component) ? component : beschikbaar[0];
 
   const reeksen = useMemo(() => {
-    const lijst: (Reeks & { code: NetbeheerderCode; ruw: (number | null)[] })[] = [];
+    const lijst: { code: NetbeheerderCode; naam: string; kleur: string; ruw: (number | null)[] }[] = [];
     for (const nb of VOLGORDE) {
       const ruw = TARIEFJAREN.map((j) => TARIEVEN[nb]?.[j]?.[netvlak]?.[comp] ?? null);
       if (ruw.every((v) => v == null)) continue;
-      const basis = ruw.find((v) => v != null && v > 0) ?? null;
-      const waarden = index ? ruw.map((v) => (v == null || !basis ? null : (v / basis) * 100)) : ruw;
-      lijst.push({ code: nb, naam: NAMEN[nb], kleur: KLEUR[nb], stippel: nb === "enduris", waarden, ruw });
+      lijst.push({ code: nb, naam: NAMEN[nb], kleur: KLEUR[nb], ruw });
     }
     return lijst;
-  }, [netvlak, comp, index]);
+  }, [netvlak, comp]);
 
-  const zichtbaar = reeksen.filter((r) => !uit.includes(r.code));
-  const opmaak = index ? (v: number) => new Intl.NumberFormat("nl-NL", { maximumFractionDigits: 0 }).format(v) : opmaakVoor(comp);
-  const eenheid = index ? "(eerste jaar = 100)" : COMPONENT_LABEL[comp].eenheid;
-  const maxWaarde = Math.max(0, ...zichtbaar.flatMap((r) => r.waarden.map((v) => v ?? 0)));
+  const actief = reeksen.find((r) => r.code === gekozenNb) ?? reeksen[0];
+  const opmaak = opmaakVoor(comp);
 
   return (
     <div className="space-y-5">
@@ -70,30 +65,36 @@ export function Tariefontwikkeling() {
             </button>
           ))}
         </div>
-        <div className="flex gap-2" role="group" aria-label="Weergave">
-          <button type="button" aria-pressed={!index} onClick={() => setIndex(false)} className={knop(!index)}>Tarief</button>
-          <button type="button" aria-pressed={index} onClick={() => setIndex(true)} className={knop(index)}>Index</button>
-        </div>
+
       </div>
 
       {reeksen.length ? (
         <>
-          <LijnGrafiek
-            reeksen={zichtbaar}
-            eenheid={eenheid}
-            labels={TARIEFJAREN.map((j, i) => ({ i, tekst: String(j) }))}
-            titelVoor={(i) => `${COMPONENT_LABEL[comp].naam} ${TARIEFJAREN[i]}`}
-            opmaak={opmaak}
-            minTop={index ? 100 : maxWaarde < 1 ? 0.01 : 1}
-          />
-          <Legenda
-            items={reeksen.map((r) => ({
-              naam: r.naam,
-              kleur: r.kleur,
-              stippel: r.stippel,
-              uit: uit.includes(r.code),
-              onClick: () => setUit((u) => (u.includes(r.code) ? u.filter((x) => x !== r.code) : [...u, r.code])),
-            }))}
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Netbeheerder">
+            {reeksen.map((r) => (
+              <button
+                key={r.code}
+                type="button"
+                aria-pressed={r.code === actief.code}
+                onClick={() => setGekozenNb(r.code)}
+                className={`flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm ${
+                  r.code === actief.code ? "border-tekst/60 text-tekst" : "border-lijn text-zacht hover:text-tekst"
+                }`}
+              >
+                <span className="h-2 w-2 rounded-sm" style={{ background: r.kleur }} />
+                {r.naam}
+              </button>
+            ))}
+          </div>
+          <VerschilStaven
+            labels={TARIEFJAREN.map(String)}
+            waarden={actief.ruw}
+            kleur={actief.kleur}
+            opmaak={(v) => `${opmaak(v)} ${COMPONENT_LABEL[comp].eenheid}`}
+            asOpmaak={opmaak}
+            eenheid={COMPONENT_LABEL[comp].eenheid}
+            titel={`${COMPONENT_LABEL[comp].naam} ${actief.naam} per jaar`}
+            hoogte={260}
           />
           <div className="-mx-5 overflow-x-auto sm:mx-0">
             <table className="w-full min-w-[720px] text-right text-sm tabular-nums">

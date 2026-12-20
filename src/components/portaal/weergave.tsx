@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Dashboard, type PortaalAansluiting } from "./dashboard";
 import { Analyse } from "./analyse";
+import { NetkostenBlok } from "./netkosten/portaal-blok";
 import { aansluitingNaam } from "@/lib/meetdata/naam";
 
 // Eén meterkeuze voor het hele dataportaal.
@@ -48,6 +49,7 @@ export function PortaalWeergave({
       </div>
       <Dashboard key={`d-${id}`} aansluiting={gekozen} bron={bron} />
       <Analyse key={`a-${id}`} aansluiting={gekozen} bron={bron} />
+      <NetkostenBlok aansluitingId={id} aantal={aansluitingen.length} />
     </div>
   );
 }

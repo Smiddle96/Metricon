@@ -12,7 +12,7 @@ function mooieStap(max: number) {
   return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * macht;
 }
 
-function useBreedte() {
+export function useBreedte() {
   const ref = useRef<HTMLDivElement>(null);
   const [w, setW] = useState(320);
   useEffect(() => {
