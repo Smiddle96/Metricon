@@ -25,6 +25,7 @@ const items: Item[] = [
       { href: "/portaal/netkosten/2028", label: "Tijdsafhankelijke tarieven" },
     ],
   },
+  { href: "/portaal/congestie", label: "Congestieanalyse", icoon: i("M3 15h14M4 15c2-6 4-9 6-9s4 3 6 9M10 3v2") },
   { href: "/portaal/downloads", label: "Downloads", icoon: i("M10 3v10M6 9l4 4 4-4M4 16h12") },
   { href: "/portaal/aansluitingen", label: "Aansluitingen & contracten", icoon: i("M4 4h12v12H4zM4 8h12M8 8v8") },
   { href: "/portaal/gegevens", label: "Mijn gegevens", icoon: i("M10 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM4 17c1-3 3.5-4.5 6-4.5s5 1.5 6 4.5") },
@@ -63,7 +64,7 @@ function NavLijst({ beheerder, pad }: { beheerder: boolean; pad: string }) {
                   aria-current={actief && !open ? "page" : undefined}
                   aria-expanded={it.sub ? open : undefined}
                   className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors ${
-                    actief ? "bg-vlak-licht text-tekst" : "text-zacht hover:bg-vlak hover:text-tekst"
+                    actief ? "bg-accent/15 text-tekst ring-1 ring-accent/30" : "text-zacht hover:bg-vlak hover:text-tekst"
                   }`}
                 >
                   <span className={actief ? "text-accent" : ""}>{it.icoon}</span>

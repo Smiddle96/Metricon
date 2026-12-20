@@ -32,10 +32,10 @@ export function NetkostenBlok({ aansluitingId, aantal }: { aansluitingId: string
   const huidig = data?.sleutel === sleutel ? data : null;
 
   return (
-    <section className="rounded-xl border border-lijn bg-vlak p-5 sm:p-6">
+    <section className="rounded-xl border border-lijn bg-linear-to-b from-vlak-licht/70 to-vlak p-5 sm:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-semibold">Netkosten</h2>
+          <h2 className="flex items-center gap-2 text-lg font-semibold"><span aria-hidden="true" className="h-4 w-1 rounded-full bg-accent" />Netkosten</h2>
           <p className="text-sm text-zacht">Wat je de netbeheerder per maand betaalt voor transport, berekend uit je meetdata.</p>
         </div>
         {aantal > 1 && (

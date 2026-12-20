@@ -1,3 +1,4 @@
+import { ArtikelBlokWeergave } from "@/components/kennisbank/artikel-blok";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -36,7 +37,7 @@ export default async function ArtikelPagina({ params }: { params: Promise<{ slug
       </nav>
 
       <div className="mt-6 grid gap-12 lg:grid-cols-[minmax(0,1fr)_18rem]">
-        <div className="max-w-[68ch]">
+        <div className="min-w-0 [&_dl]:max-w-[68ch] [&_h1]:max-w-[68ch] [&_h2]:max-w-[68ch] [&_p]:max-w-[68ch] [&_ul]:max-w-[68ch]">
           <h1 className="text-[2.25rem] font-semibold leading-[1.08] tracking-[-0.02em] sm:text-[3rem]">{a.titel}</h1>
           <p className="mt-6 text-xl leading-relaxed text-tekst/90">{a.intro}</p>
           <p className="mt-4 text-sm text-zacht">
@@ -63,6 +64,7 @@ export default async function ArtikelPagina({ params }: { params: Promise<{ slug
                   ))}
                 </ul>
               )}
+              {s.blok && <ArtikelBlokWeergave blok={s.blok} />}
             </section>
           ))}
 

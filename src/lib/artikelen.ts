@@ -1,7 +1,13 @@
 // Kennisbank: achtergrondartikelen. Houd de inhoud feitelijk en algemeen;
 // geen prijzen of beloftes die nog niet vastliggen.
 
-export type Sectie = { kop: string; alineas: string[]; lijst?: string[] };
+/** Visueel blok onder een sectie: grafiek of tabel, gevuld uit vaste data. */
+export type ArtikelBlok =
+  | { type: "factorschema" }
+  | { type: "tarieventabel"; netvlak: "MS" | "MSLS" | "LS"; component: "kwMax" | "kwContract" | "kwhNormaal" }
+  | { type: "tariefgrafiek" };
+
+export type Sectie = { kop: string; alineas: string[]; lijst?: string[]; blok?: ArtikelBlok };
 
 export type Artikel = {
   slug: string;
@@ -337,13 +343,14 @@ export const artikelen: Artikel[] = [
         kop: "Hoe de wegingsfactoren werken",
         alineas: [
           "Elk uur van het jaar krijgt een wegingsfactor: 0,10, 0,25, 0,58, 0,82 of 1,00. Welke factor geldt, hangt af van het seizoen, het uur en of het een werkdag is of een weekend- of feestdag. Het ontwerp kent drie seizoenen: winter (november tot en met februari), overgang (maart, april, september en oktober) en zomer (mei tot en met augustus).",
-          "Op werkdagen in de winter tellen de uren van 8 tot 10 uur 's ochtends en van 5 tot 10 uur 's avonds volledig mee (factor 1,00). Het goedkoopst zijn zomermiddagen op werkdagen van 2 tot 4 uur en overdag in het weekend van maart tot en met oktober (factor 0,10). 's Nachts geldt het hele jaar factor 0,58.",
+          "Op werkdagen in de winter tellen de uren van 8 tot 10 uur 's ochtends en van 4 tot 10 uur 's middags en 's avonds volledig mee (factor 1,00). Het goedkoopst zijn zomermiddagen op werkdagen van 1 tot 3 uur en overdag in het weekend van maart tot en met oktober (factor 0,10). 's Nachts geldt het hele jaar factor 0,58. Weekenddagen en officiële feestdagen hebben een eigen schema. Hieronder het volledige schema uit het ontwerpbesluit.",
         ],
+        blok: { type: "factorschema" },
       },
       {
         kop: "Van kW-max naar gewogen kW-max",
         alineas: [
-          "In plaats van je hoogste gemeten kwartierpiek per maand betaal je straks voor je hoogste gewogen piek: per kwartier wordt het vermogen vermenigvuldigd met de wegingsfactor van dat uur, en het hoogste resultaat van de maand telt. Een piek van 100 kW om 3 uur 's middags in juli telt dan als 10 kW; dezelfde piek om 6 uur 's avonds in januari telt als 100 kW.",
+          "In plaats van je hoogste gemeten kwartierpiek per maand betaal je straks voor je hoogste gewogen piek: per kwartier wordt het vermogen vermenigvuldigd met de wegingsfactor van dat uur, en het hoogste resultaat van de maand telt. Een piek van 100 kW om 2 uur 's middags op een werkdag in juli telt dan als 10 kW; dezelfde piek om 6 uur 's avonds op een werkdag in januari telt als 100 kW.",
           "Voor het kWh-tarief werkt het vergelijkbaar: het tarief per kWh wordt per uur gewogen met dezelfde factoren. Het gecontracteerd vermogen wordt niet gewogen. Hoe de kosten over deze onderdelen worden verdeeld, verschilt per tariefcategorie:",
         ],
         lijst: [
@@ -356,6 +363,7 @@ export const artikelen: Artikel[] = [
         kop: "Wat betekent dit voor je netkosten",
         alineas: [
           "De nieuwe tariefstructuur is kostenneutraal bedoeld: de netbeheerders halen samen evenveel op als zonder tijdsafhankelijkheid. De prijs per gewogen kW en per gewogen kWh ligt daarom hoger dan de huidige prijzen. Wie vooral in dure uren afneemt, gaat meer betalen; wie in rustige uren afneemt, minder. Volgens het ontwerp wordt 50 tot 75% van het transporttarief tijdsafhankelijk, en bij sommige categorieën meer.",
+          "De ACM heeft zelf ingeschat hoe de tarieven veranderen, voor middenspanning en tussenspanning: het tarief per gewogen kW-max komt 20 tot 40% hoger te liggen dan het huidige kW-max-tarief, en het kWh-tarief in de duurste uren 45 tot 75% hoger. In de goedkoopste uren betaal je per kWh 80 tot 85% minder dan nu. De verdeling van de kosten over gecontracteerd vermogen, kW-max en kWh blijft gelijk. Voor laagspanning geeft de ACM geen prognose.",
           "De bedragen voor 2028 zijn nog niet bekend; die publiceren de netbeheerders met hun tarieven voor dat jaar. Los daarvan stijgen de nettarieven al in 2027. Volgens het tarievenbesluit van de ACM gaan de elektriciteitstarieven van Liander in 2027 gemiddeld met 27% omhoog.",
         ],
       },
@@ -399,8 +407,99 @@ export const artikelen: Artikel[] = [
       { titel: "ACM: overzicht netcongestiemaatregelen, update 11 november 2026", url: "https://www.acm.nl/system/files/documents/overzicht-netcongestiemaatregelen-update-11-november-2026.pdf" },
       { titel: "Solar Magazine: tijdsafhankelijke nettarieven voor 70.000 grootverbruikers", url: "https://solarmagazine.nl/nieuws-zonne-energie/i43213/netbeheerders-vragen-waakhond-om-tijdsafhankelijke-nettarieven-voor-70-000-grootverbruikers" },
     ],
-    bijgewerkt: "2026-12-17",
-    gerelateerd: ["kwartierwaarden-en-kw-max", "hoofdmeter-elektriciteit"],
+    bijgewerkt: "2026-12-20",
+    gerelateerd: ["nettarieven-per-netbeheerder", "kwartierwaarden-en-kw-max"],
+  },
+  {
+    slug: "nettarieven-per-netbeheerder",
+    titel: "Nettarieven per netbeheerder 2020–2027: kW-max, kW-contract en kWh voor grootverbruik",
+    samenvatting:
+      "De transporttarieven van Liander, Enexis, Stedin, Westland Infra, Coteq en RENDO sinds 2020 naast elkaar. Met tabellen per tariefonderdeel en een grafiek om zelf te vergelijken.",
+    categorie: "Netkosten",
+    intro:
+      "Een grootverbruiker betaalt de regionale netbeheerder voor het transport van elektriciteit. De ACM stelt die tarieven elk jaar per netbeheerder vast. Sinds 2020 zijn ze flink gestegen: het kW-max-tarief op middenspanning is bij vijf van de zes netbeheerders meer dan verdubbeld. Hieronder staan de tarieven uit de tarievenbladen van de ACM naast elkaar.",
+    secties: [
+      {
+        kop: "Waaruit het transporttarief bestaat",
+        alineas: [
+          "Voor een grootverbruikaansluiting bestaat het transporttarief uit een paar vaste onderdelen. Welke onderdelen gelden, hangt af van de tariefcategorie (het netvlak) waarop je bent aangesloten.",
+        ],
+        lijst: [
+          "Vastrecht transport: een vast bedrag per jaar.",
+          "Gecontracteerd vermogen (kW-contract): per kW transportvermogen dat je hebt afgesproken, per jaar.",
+          "kW-max: per kW van je hoogste kwartierpiek in de maand, per maand. Niet op laagspanning.",
+          "kWh: per afgenomen kWh, op middenspanning en lager. Op laagspanning met een normaal- en een laagtarief.",
+        ],
+      },
+      {
+        kop: "kW-max per netbeheerder (middenspanning)",
+        alineas: [
+          "Het kW-max-tarief op middenspanning ligt in 2027 tussen € 2,73 (Westland Infra) en € 4,55 (Liander) per kW per maand. Ten opzichte van 2026 stijgt het het hardst bij Liander (+27%) en Enexis (+22%). Sinds 2020 is het tarief bij Enexis het meest gestegen: van € 1,42 naar € 4,45 (+213%).",
+        ],
+        blok: { type: "tarieventabel", netvlak: "MS", component: "kwMax" },
+      },
+      {
+        kop: "Gecontracteerd vermogen per netbeheerder (middenspanning)",
+        alineas: [
+          "Het tarief voor gecontracteerd vermogen op middenspanning ligt in 2027 tussen € 14,83 (Westland Infra) en € 30,87 (RENDO) per kW per jaar. Bij de meeste netbeheerders is het tussen 2020 en 2027 ongeveer verdubbeld.",
+        ],
+        blok: { type: "tarieventabel", netvlak: "MS", component: "kwContract" },
+      },
+      {
+        kop: "kWh-tarief per netbeheerder (middenspanning)",
+        alineas: [
+          "Het tarief per kWh op middenspanning ligt in 2027 tussen € 0,0192 (Coteq) en € 0,0357 (Enexis). Bij Liander stijgt het in 2027 met 52%, bij Enexis met 45%.",
+        ],
+        blok: { type: "tarieventabel", netvlak: "MS", component: "kwhNormaal" },
+      },
+      {
+        kop: "Zelf vergelijken",
+        alineas: [
+          "Kies een tariefcategorie en een of meer netbeheerders. Met één netbeheerder zie je per jaar de procentuele verandering; met meerdere staan de staven naast elkaar.",
+        ],
+        blok: { type: "tariefgrafiek" },
+      },
+      {
+        kop: "Waar je op let bij het vergelijken",
+        alineas: [
+          "Je kiest je netbeheerder niet: die hangt af van waar je aansluiting ligt. De vergelijking laat vooral zien hoe snel de tarieven in jouw gebied stijgen en wat dat betekent voor je begroting.",
+          "Elke netbeheerder legt de grenzen tussen de tariefcategorieën anders. Bij Liander valt middenspanning tussen 136 kW en 2 MW, bij Enexis tussen 125 en 1.500 kW, bij Stedin tussen 151 en 1.500 kW. Coteq en RENDO laten laagspanning doorlopen tot 3x225A. In het tarievenblad 2027 van Westland Infra heet de middenspanningscategorie MS-distributie (vanaf 1 MW); vergelijk die cijfers daarom met voorzichtigheid met eerdere jaren.",
+          "De bedragen zijn de maximale tarieven die de ACM vaststelt, exclusief btw. De periodieke aansluitvergoeding, energiebelasting en de kosten van je energieleverancier zitten er niet in. Vanaf 2028 worden kW-max en kWh tijdsafhankelijk.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        vraag: "Wat is het kW-max-tarief van Liander in 2027?",
+        antwoord:
+          "Voor middenspanning (meer dan 136 kW tot en met 2 MW) € 4,55 per kW per maand, exclusief btw. In 2026 was dat € 3,57, een stijging van 27%.",
+      },
+      {
+        vraag: "Welke netbeheerder heeft het hoogste kW-max-tarief op middenspanning?",
+        antwoord:
+          "In 2027 Liander met € 4,55 per kW per maand, gevolgd door Enexis (€ 4,45) en RENDO (€ 4,31). Westland Infra heeft het laagste tarief (€ 2,73).",
+      },
+      {
+        vraag: "Hoeveel zijn de nettarieven sinds 2020 gestegen?",
+        antwoord:
+          "Het kW-max-tarief op middenspanning steeg tussen 2020 en 2027 met 152% (Stedin) tot 213% (Enexis); alleen bij Westland Infra minder (+80%). Het kWh-tarief op middenspanning ging bij de meeste netbeheerders meer dan drie keer zo hoog.",
+      },
+      {
+        vraag: "Waar komen deze tarieven vandaan?",
+        antwoord:
+          "Uit de tarievenbladen die de ACM elk jaar per netbeheerder publiceert bij het tarievenbesluit elektriciteit. Daarin staan de maximale transporttarieven per tariefcategorie.",
+      },
+    ],
+    bronnen: [
+      { titel: "ACM: tarievenblad Liander elektriciteit 2027", url: "https://www.acm.nl/system/files/documents/tarievenblad-liander-elektriciteit-2027.xlsx" },
+      { titel: "ACM: tarievenblad Enexis elektriciteit 2027", url: "https://www.acm.nl/system/files/documents/tarievenblad-enexis-elektriciteit-2027.xlsx" },
+      { titel: "ACM: tarievenblad Stedin elektriciteit 2027", url: "https://www.acm.nl/system/files/documents/tarievenblad-stedin-elektriciteit-2027.xlsx" },
+      { titel: "ACM: tarievenblad Westland Infra elektriciteit 2027", url: "https://www.acm.nl/system/files/documents/tarievenblad-westland-elektriciteit-2027.xlsx" },
+      { titel: "ACM: tarievenblad Coteq elektriciteit 2027", url: "https://www.acm.nl/system/files/documents/tarievenblad-coteq-elektriciteit-2027.xlsx" },
+      { titel: "ACM: tarievenblad RENDO elektriciteit 2027", url: "https://www.acm.nl/system/files/documents/tarievenblad-rendo-elektriciteit-2027.xlsx" },
+    ],
+    bijgewerkt: "2026-12-20",
+    gerelateerd: ["tijdsafhankelijke-transporttarieven-2028", "kwartierwaarden-en-kw-max"],
   },
 ];
 

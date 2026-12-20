@@ -13,7 +13,7 @@ const veld = "rounded-md border border-lijn bg-nacht px-3 py-2 text-sm text-teks
 
 function Stap({ nr, titel, children }: { nr: number; titel: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-xl border border-lijn bg-vlak p-5 sm:p-6">
+    <section className="rounded-xl border border-lijn bg-linear-to-b from-vlak-licht/70 to-vlak p-5 sm:p-6">
       <h2 className="flex items-center gap-3 font-semibold">
         <span className="flex h-6 w-6 items-center justify-center rounded-full bg-vlak-licht text-xs text-zacht">{nr}</span>
         {titel}

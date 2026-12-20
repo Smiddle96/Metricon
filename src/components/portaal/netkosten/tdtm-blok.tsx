@@ -56,17 +56,17 @@ export function TdtmBlok({ a, u }: { a: NetkostenAansluiting; u: TdtmUitkomst | 
   return (
     <div className="space-y-6">
       <dl className="grid gap-3 sm:grid-cols-3">
-        <div className="rounded-lg bg-nacht/40 p-4">
+        <div className="rounded-lg border-t-2 border-t-accent/70 bg-nacht/40 p-4">
           <dt className="text-sm text-zacht">Nu (tarieven {u.basisjaar})</dt>
-          <dd className="mt-1 text-2xl font-semibold tabular-nums">{euro0.format(u.nu)}</dd>
+          <dd className="mt-1 text-2xl font-semibold tabular-nums text-accent">{euro0.format(u.nu)}</dd>
           <dd className="text-xs text-zacht">per jaar, zelfde verbruik</dd>
         </div>
-        <div className="rounded-lg bg-nacht/40 p-4">
+        <div className="rounded-lg border-t-2 border-t-accent/70 bg-nacht/40 p-4">
           <dt className="text-sm text-zacht">2028 met tijdsafhankelijke tarieven{u.laagspanning ? " (grove indicatie)" : ""}</dt>
-          <dd className="mt-1 text-2xl font-semibold tabular-nums">{euro0.format(midden.totaal)}</dd>
+          <dd className="mt-1 text-2xl font-semibold tabular-nums text-accent">{euro0.format(midden.totaal)}</dd>
           <dd className={`text-xs ${midden.totaal > u.nu ? "text-fout" : "text-terug"}`}>{pct(midden.totaal, u.nu)} t.o.v. nu (middenscenario)</dd>
         </div>
-        <div className="rounded-lg bg-nacht/40 p-4">
+        <div className="rounded-lg border-t-2 border-t-accent/70 bg-nacht/40 p-4">
           <dt className="text-sm text-zacht">Bandbreedte</dt>
           <dd className="mt-1 text-lg font-semibold tabular-nums">
             {euro0.format(gunstig.totaal)} – {euro0.format(ongunstig.totaal)}

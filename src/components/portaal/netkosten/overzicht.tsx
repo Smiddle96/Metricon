@@ -6,6 +6,7 @@ import { periodeKosten, telMaandenOp, type NetkostenAansluiting } from "@/lib/ne
 import type { MaandKosten } from "@/lib/netkosten/rekenen";
 import { NETVLAK_LABEL, WEEKPIEK_NETVLAKKEN } from "@/lib/netkosten/typen";
 import { MaandGrafieken } from "./kosten-grafieken";
+import { AansluitingKiezer, JaarKiezer, jarenLijst } from "../aansluiting-kiezer";
 import { NetgegevensForm } from "./netgegevens-form";
 
 const euro0 = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
@@ -17,27 +18,87 @@ const maandKort = new Intl.DateTimeFormat("nl-NL", { month: "short", year: "nume
 /** Netkosten per aansluiting over de beschikbare meetdata, elke maand met het tarief van dat jaar. */
 export function NetkostenOverzicht({ aansluitingen }: { aansluitingen: NetkostenAansluiting[] }) {
   const kosten = useMemo(() => aansluitingen.map(periodeKosten), [aansluitingen]);
-  const metUitkomst = kosten.filter((k) => k.some(Boolean));
-  const portefeuille = telMaandenOp(metUitkomst);
+  const [gekozen, setGekozen] = useState(aansluitingen.map((a) => a.id));
+  const metData = useMemo(
+    () => [...new Set(aansluitingen.flatMap((a) => a.maanden.map((m) => Number(m.maand.slice(0, 4)))))].sort((x, y) => x - y),
+    [aansluitingen],
+  );
+  const [jaarKeuze, setJaarKeuze] = useState<number | null>(null);
+  const jaar = jaarKeuze ?? metData[metData.length - 1] ?? new Date().getFullYear();
+
+  // Alleen de maanden van het gekozen jaar.
+  const inJaar = aansluitingen.map((a, i) => {
+    const idx = a.maanden.map((m, j) => (Number(m.maand.slice(0, 4)) === jaar ? j : -1)).filter((j) => j >= 0);
+    return { a: { ...a, maanden: idx.map((j) => a.maanden[j]) }, kosten: idx.map((j) => kosten[i][j]) };
+  });
+  const selectie = inJaar.filter((x) => gekozen.includes(x.a.id));
+  const metUitkomst = selectie.filter((x) => x.kosten.some(Boolean));
+  const opgeteld = telMaandenOp(metUitkomst.map((x) => x.kosten));
+  const kies = (labelVan: NetkostenAansluiting) => labelVan.naam ?? labelVan.adres ?? `EAN …${labelVan.ean.slice(-6)}`;
 
   return (
     <div className="space-y-8">
-      {metUitkomst.length > 1 && (
-        <section className="rounded-xl border border-lijn bg-vlak p-5 sm:p-6">
-          <h2 className="text-lg font-semibold">Portefeuille</h2>
+      <section className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-lijn bg-linear-to-b from-vlak-licht/70 to-vlak p-5 sm:p-6">
+        <AansluitingKiezer aansluitingen={aansluitingen.map((a) => ({ id: a.id, label: kies(a) }))} gekozen={gekozen} onChange={setGekozen} />
+        <JaarKiezer jaren={jarenLijst(metData)} metData={metData} jaar={jaar} onChange={setJaarKeuze} />
+      </section>
+
+      {selectie.length > 1 && (
+        <section className="rounded-xl border border-lijn bg-linear-to-b from-vlak-licht/70 to-vlak p-5 sm:p-6">
+          <h2 className="flex items-center gap-2 text-lg font-semibold"><span aria-hidden="true" className="h-4 w-1 rounded-full bg-accent" />{selectie.length === aansluitingen.length ? "Hele portefeuille" : `Selectie van ${selectie.length} aansluitingen`}, {jaar}</h2>
           <p className="mt-1 text-sm text-zacht">
-            {metUitkomst.length} van {aansluitingen.length} aansluitingen opgeteld, per maand.
+            {metUitkomst.length} van {selectie.length} aansluitingen met netgegevens en meetdata in {jaar}, per maand opgeteld.
           </p>
-          <Kerncijfers maanden={portefeuille} />
-          <div className="mt-6">
-            <MaandGrafieken maanden={portefeuille} />
+          {opgeteld.length ? (
+            <>
+              <Kerncijfers maanden={opgeteld} />
+              <div className="mt-6">
+                <MaandGrafieken maanden={opgeteld} />
+              </div>
+            </>
+          ) : (
+            <p className="mt-4 text-sm text-zacht">Geen netkosten te berekenen voor {jaar}.</p>
+          )}
+          <h3 className="mt-6 text-sm font-medium text-tekst">Per aansluiting</h3>
+          <div className="-mx-5 mt-2 overflow-x-auto sm:mx-0">
+            <table className="w-full min-w-[720px] text-right text-sm tabular-nums">
+              <caption className="sr-only">Netkosten per aansluiting in {jaar}</caption>
+              <thead className="border-b border-lijn text-zacht">
+                <tr>
+                  <th scope="col" className="px-5 py-2 text-left font-medium sm:px-3">Aansluiting</th>
+                  <th scope="col" className="px-3 py-2 text-left font-medium">Netbeheerder</th>
+                  <th scope="col" className="px-3 py-2 font-medium">kW-max</th>
+                  <th scope="col" className="px-3 py-2 font-medium">kW-contract</th>
+                  <th scope="col" className="px-3 py-2 font-medium">kWh</th>
+                  <th scope="col" className="px-3 py-2 font-medium">Totaal</th>
+                  <th scope="col" className="px-3 py-2"><span className="sr-only">Bekijken</span></th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-lijn">
+                {selectie.map(({ a, kosten: k }) => {
+                  const som = (c: "kwMax" | "kwContract" | "kwh" | "totaal") => k.reduce((s, x) => s + (x?.[c] ?? 0), 0);
+                  const heeft = k.some(Boolean);
+                  return (
+                    <tr key={a.id}>
+                      <th scope="row" className="px-5 py-2 text-left font-normal sm:px-3">{kies(a)}</th>
+                      <td className="px-3 py-2 text-left text-zacht">{a.netbeheerder ? NAMEN[a.netbeheerder] : "nog niet ingevuld"}</td>
+                      <td className="px-3 py-2">{heeft ? euro0.format(som("kwMax")) : "–"}</td>
+                      <td className="px-3 py-2">{heeft ? euro0.format(som("kwContract")) : "–"}</td>
+                      <td className="px-3 py-2">{heeft ? euro0.format(som("kwh")) : "–"}</td>
+                      <td className="px-3 py-2 font-medium">{heeft ? euro0.format(som("totaal")) : "–"}</td>
+                      <td className="px-3 py-2">
+                        <button type="button" onClick={() => setGekozen([a.id])} className="text-accent hover:underline">Bekijk</button>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
           </div>
         </section>
       )}
 
-      {aansluitingen.map((a, i) => (
-        <AansluitingKaart key={a.id} a={a} kosten={kosten[i]} />
-      ))}
+      {selectie.length === 1 && <AansluitingKaart key={selectie[0].a.id} a={selectie[0].a} kosten={selectie[0].kosten} />}
 
       <div className="space-y-1 text-sm text-zacht">
         <p>
@@ -64,18 +125,18 @@ function Kerncijfers({ maanden }: { maanden: MaandKosten[] }) {
   }
   return (
     <dl className="mt-4 grid gap-3 sm:grid-cols-3">
-      <div className="rounded-lg bg-nacht/40 p-4">
+      <div className="rounded-lg border-t-2 border-t-accent/70 bg-nacht/40 p-4">
         <dt className="text-sm text-zacht">
           {maandKort.format(new Date(maanden[0].maand))} t/m {maandKort.format(new Date(maanden[maanden.length - 1].maand))}
         </dt>
-        <dd className="mt-1 text-2xl font-semibold tabular-nums">{euro0.format(totaal)}</dd>
+        <dd className="mt-1 text-2xl font-semibold tabular-nums text-accent">{euro0.format(totaal)}</dd>
         <dd className="text-xs text-zacht">{maanden.length} maanden</dd>
       </div>
-      <div className="rounded-lg bg-nacht/40 p-4">
+      <div className="rounded-lg border-t-2 border-t-accent/70 bg-nacht/40 p-4">
         <dt className="text-sm text-zacht">Gemiddeld per maand</dt>
-        <dd className="mt-1 text-2xl font-semibold tabular-nums">{euro0.format(totaal / maanden.length)}</dd>
+        <dd className="mt-1 text-2xl font-semibold tabular-nums text-accent">{euro0.format(totaal / maanden.length)}</dd>
       </div>
-      <div className="rounded-lg bg-nacht/40 p-4">
+      <div className="rounded-lg border-t-2 border-t-accent/70 bg-nacht/40 p-4">
         <dt className="text-sm text-zacht">Per kalenderjaar</dt>
         {[...perJaar.entries()].map(([j, v]) => (
           <dd key={j} className="mt-1 tabular-nums">
@@ -100,10 +161,10 @@ function AansluitingKaart({ a, kosten }: { a: NetkostenAansluiting; kosten: (Maa
   const verbruik = new Map(a.maanden.map((m) => [m.maand, m]));
 
   return (
-    <section className="rounded-xl border border-lijn bg-vlak p-5 sm:p-6">
+    <section className="rounded-xl border border-lijn bg-linear-to-b from-vlak-licht/70 to-vlak p-5 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-lg font-semibold">{titel}</h2>
+          <h2 className="flex items-center gap-2 text-lg font-semibold"><span aria-hidden="true" className="h-4 w-1 rounded-full bg-accent" />{titel}</h2>
           <p className="text-sm text-zacht">
             <span className="font-mono">{a.ean}</span>
             {a.kenmerk ? ` · ${a.kenmerk}` : ""}

@@ -42,20 +42,20 @@ export function Doorkijk2028({ aansluitingen }: { aansluitingen: NetkostenAanslu
       </p>
 
       {som && (
-        <section className="rounded-xl border border-lijn bg-vlak p-5 sm:p-6">
-          <h2 className="text-lg font-semibold">Portefeuille</h2>
+        <section className="rounded-xl border border-lijn bg-linear-to-b from-vlak-licht/70 to-vlak p-5 sm:p-6">
+          <h2 className="flex items-center gap-2 text-lg font-semibold"><span aria-hidden="true" className="h-4 w-1 rounded-full bg-accent" />Portefeuille</h2>
           <p className="mt-1 text-sm text-zacht">{metUitkomst.length} van {aansluitingen.length} aansluitingen opgeteld.</p>
           <dl className="mt-4 grid gap-3 sm:grid-cols-3">
-            <div className="rounded-lg bg-nacht/40 p-4">
+            <div className="rounded-lg border-t-2 border-t-accent/70 bg-nacht/40 p-4">
               <dt className="text-sm text-zacht">Nu (tarieven {som.basisjaar})</dt>
-              <dd className="mt-1 text-2xl font-semibold tabular-nums">{euro0.format(som.nu)}</dd>
+              <dd className="mt-1 text-2xl font-semibold tabular-nums text-accent">{euro0.format(som.nu)}</dd>
             </div>
-            <div className="rounded-lg bg-nacht/40 p-4">
+            <div className="rounded-lg border-t-2 border-t-accent/70 bg-nacht/40 p-4">
               <dt className="text-sm text-zacht">2028, middenscenario</dt>
-              <dd className="mt-1 text-2xl font-semibold tabular-nums">{euro0.format(som.scenario[1].totaal)}</dd>
+              <dd className="mt-1 text-2xl font-semibold tabular-nums text-accent">{euro0.format(som.scenario[1].totaal)}</dd>
               <dd className="text-xs text-zacht">{pct(som.scenario[1].totaal, som.nu)} t.o.v. nu</dd>
             </div>
-            <div className="rounded-lg bg-nacht/40 p-4">
+            <div className="rounded-lg border-t-2 border-t-accent/70 bg-nacht/40 p-4">
               <dt className="text-sm text-zacht">Bandbreedte</dt>
               <dd className="mt-1 text-lg font-semibold tabular-nums">
                 {euro0.format(som.scenario[0].totaal)} – {euro0.format(som.scenario[2].totaal)}
@@ -71,8 +71,8 @@ export function Doorkijk2028({ aansluitingen }: { aansluitingen: NetkostenAanslu
       {aansluitingen.map((a, i) => {
         const u = uitkomsten[i];
         return (
-          <section key={a.id} className="rounded-xl border border-lijn bg-vlak p-5 sm:p-6">
-            <h2 className="text-lg font-semibold">{a.naam ?? (a.adres || `EAN ${a.ean}`)}</h2>
+          <section key={a.id} className="rounded-xl border border-lijn bg-linear-to-b from-vlak-licht/70 to-vlak p-5 sm:p-6">
+            <h2 className="flex items-center gap-2 text-lg font-semibold"><span aria-hidden="true" className="h-4 w-1 rounded-full bg-accent" />{a.naam ?? (a.adres || `EAN ${a.ean}`)}</h2>
             <p className="text-sm text-zacht">
               <span className="font-mono">{a.ean}</span>
               {a.netbeheerder && a.netvlak ? ` · ${NAMEN[a.netbeheerder]} · ${NETVLAK_LABEL[a.netvlak]}` : ""}
