@@ -69,7 +69,7 @@ export function NetkostenBlok({ aansluitingId, aantal }: { aansluitingId: string
                 {huidig.a.ontbrekend.join(", ")}.{" "}
               </>
             )}
-            Opbouw per maand en de doorkijk naar 2028 vind je bij{" "}
+            Opbouw per maand en de tijdsafhankelijke tarieven vanaf 2028 vind je bij{" "}
             <Link href="/portaal/netkosten/aansluitingen" className="text-accent hover:underline">Netkosten</Link>.
           </p>
         </>

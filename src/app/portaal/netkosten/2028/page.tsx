@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { createClient } from "@/lib/supabase/server";
+import { Kaart, PaginaKop } from "@/components/omgeving/kop";
+import { FactorSchema } from "@/components/portaal/netkosten/factor-schema";
 import { Doorkijk2028 } from "@/components/portaal/netkosten/doorkijk-2028";
 import { laadNetkostenAansluitingen } from "@/lib/netkosten/laden";
 
-export const metadata: Metadata = { title: "Doorkijk 2028", robots: { index: false } };
+export const metadata: Metadata = { title: "Tijdsafhankelijke transporttarieven", robots: { index: false } };
 
 async function Inhoud() {
   const supabase = await createClient();
@@ -17,8 +19,17 @@ async function Inhoud() {
 
 export default function Doorkijk() {
   return (
-    <Suspense fallback={<p className="text-zacht">De doorkijk wordt berekend…</p>}>
-      <Inhoud />
-    </Suspense>
+    <div className="space-y-8">
+      <PaginaKop
+        titel="Tijdsafhankelijke transporttarieven"
+        tekst="Vanaf 1 januari 2028 telt het tijdstip van je afname mee in de netkosten. Welke uren duur en goedkoop zijn, en wat het voor jouw aansluitingen betekent."
+      />
+      <Kaart titel="Dure en goedkope uren volgens de ACM">
+        <FactorSchema />
+      </Kaart>
+      <Suspense fallback={<p className="text-zacht">De doorkijk wordt berekend…</p>}>
+        <Inhoud />
+      </Suspense>
+    </div>
   );
 }

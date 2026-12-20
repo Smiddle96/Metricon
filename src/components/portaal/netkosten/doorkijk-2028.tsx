@@ -37,8 +37,8 @@ export function Doorkijk2028({ aansluitingen }: { aansluitingen: NetkostenAanslu
   return (
     <div className="space-y-8">
       <p className="max-w-3xl text-zacht">
-        Vanaf 1 januari 2028 telt het tijdstip van je afname mee in de netkosten. Hieronder rekenen we het verbruik van de laatste
-        12 maanden door volgens de nieuwe methode van de ACM, en zetten we dat naast de netkosten met de huidige tarieven.
+        Per aansluiting rekenen we het verbruik van de laatste 12 maanden door volgens de nieuwe methode, en zetten we dat naast
+        de netkosten met de huidige tarieven.
       </p>
 
       {som && (

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { createClient } from "@/lib/supabase/server";
+import { PaginaKop } from "@/components/omgeving/kop";
 import { NetkostenOverzicht } from "@/components/portaal/netkosten/overzicht";
 import { laadNetkostenAansluitingen } from "@/lib/netkosten/laden";
 
@@ -17,8 +18,14 @@ async function Inhoud() {
 
 export default function NetkostenPerAansluiting() {
   return (
-    <Suspense fallback={<p className="text-zacht">Je aansluitingen worden geladen…</p>}>
-      <Inhoud />
-    </Suspense>
+    <>
+      <PaginaKop
+        titel="Netkosten per aansluiting"
+        tekst="Wat je de netbeheerder per maand betaalt voor transport, berekend uit je meetdata en het tarief van dat jaar."
+      />
+      <Suspense fallback={<p className="text-zacht">Je aansluitingen worden geladen…</p>}>
+        <Inhoud />
+      </Suspense>
+    </>
   );
 }

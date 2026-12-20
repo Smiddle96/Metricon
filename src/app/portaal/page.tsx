@@ -5,7 +5,7 @@ import { laadAansluitingen } from "@/lib/meetdata/aansluitingen";
 import { PortaalWeergave } from "@/components/portaal/weergave";
 import { PaginaKop } from "@/components/omgeving/kop";
 
-export const metadata: Metadata = { title: "Dataportaal", robots: { index: false } };
+export const metadata: Metadata = { title: "Dashboard", robots: { index: false } };
 
 async function Meters({ zoek }: { zoek: Promise<Record<string, string | string[] | undefined>> }) {
   const supabase = await createClient();
@@ -21,7 +21,7 @@ export default function Portaal({ searchParams }: { searchParams: Promise<Record
   return (
     <div className="mx-auto max-w-7xl">
       <PaginaKop
-        titel="Dataportaal"
+        titel="Dashboard"
         tekst="Je verbruik, teruglevering en pieken per aansluiting. Kies een periode en interval, of bekijk de analyses."
       />
       <Suspense fallback={<p className="text-zacht">Je meters worden geladen…</p>}>

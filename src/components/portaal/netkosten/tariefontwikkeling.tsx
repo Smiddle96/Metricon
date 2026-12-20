@@ -5,6 +5,7 @@ import { BRONNEN, GRENZEN, NAMEN, TARIEVEN } from "@/lib/netkosten/tarieven-data
 import { TARIEFJAREN } from "@/lib/netkosten/rekenen";
 import { COMPONENT_LABEL, NETVLAK_LABEL, type Component, type NetbeheerderCode, type Netvlak } from "@/lib/netkosten/typen";
 import { VerschilStaven } from "./verschil-staven";
+import { VergelijkStaven } from "./vergelijk-staven";
 import { KLEUR } from "./kleuren";
 
 const NETVLAKKEN: Netvlak[] = ["LS", "MSLS", "MS", "MST", "HSMS", "TS"];
@@ -23,7 +24,7 @@ function opmaakVoor(c: Component) {
 export function Tariefontwikkeling() {
   const [netvlak, setNetvlak] = useState<Netvlak>("MS");
   const [component, setComponent] = useState<Component>("kwMax");
-  const [gekozenNb, setGekozenNb] = useState<NetbeheerderCode>("liander");
+  const [gekozen, setGekozen] = useState<NetbeheerderCode[]>(["liander"]);
 
   // Componenten die in dit netvlak voorkomen.
   const beschikbaar = useMemo(
@@ -46,12 +47,18 @@ export function Tariefontwikkeling() {
   }, [netvlak, comp]);
 
   const nbInNetvlak = VOLGORDE.filter((nb) => TARIEFJAREN.some((j) => TARIEVEN[nb]?.[j]?.[netvlak]));
-  const actiefNb = nbInNetvlak.includes(gekozenNb) ? gekozenNb : nbInNetvlak[0];
-  // Eén grafiek per tariefonderdeel (vastrecht is overal gelijk en blijft weg).
-  const grafieken = beschikbaar
-    .filter((c) => c === "kwMax" || c === "kwContract")
-    .map((c) => ({ c, ruw: TARIEFJAREN.map((j) => TARIEVEN[actiefNb]?.[j]?.[netvlak]?.[c] ?? null) }))
-    .filter((g) => g.ruw.some((v) => v != null));
+  const actief = nbInNetvlak.filter((nb) => gekozen.includes(nb));
+  const zichtbaar = actief.length ? actief : nbInNetvlak.slice(0, 1);
+  const wissel = (nb: NetbeheerderCode) =>
+    setGekozen((g) => (g.includes(nb) ? (g.length > 1 ? g.filter((x) => x !== nb) : g) : [...g, nb]));
+  // Eén grafiek per tariefonderdeel: kW-max en kW-contract.
+  const grafieken = (["kwMax", "kwContract"] as const)
+    .filter((c) => beschikbaar.includes(c))
+    .map((c) => ({
+      c,
+      reeksen: zichtbaar.map((nb) => ({ nb, naam: NAMEN[nb], kleur: KLEUR[nb], waarden: TARIEFJAREN.map((j) => TARIEVEN[nb]?.[j]?.[netvlak]?.[c] ?? null) })),
+    }))
+    .filter((g) => g.reeksen.some((r) => r.waarden.some((v) => v != null)));
 
   return (
     <div className="space-y-5">
@@ -64,15 +71,16 @@ export function Tariefontwikkeling() {
       </div>
       {reeksen.length ? (
         <>
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Netbeheerder">
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Netbeheerders vergelijken">
+            <span className="mr-1 text-sm text-zacht">Netbeheerders (meerdere mogelijk):</span>
             {nbInNetvlak.map((nb) => (
               <button
                 key={nb}
                 type="button"
-                aria-pressed={nb === actiefNb}
-                onClick={() => setGekozenNb(nb)}
+                aria-pressed={zichtbaar.includes(nb)}
+                onClick={() => wissel(nb)}
                 className={`flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm ${
-                  nb === actiefNb ? "border-tekst/60 text-tekst" : "border-lijn text-zacht hover:text-tekst"
+                  zichtbaar.includes(nb) ? "border-tekst/60 text-tekst" : "border-lijn text-zacht hover:text-tekst"
                 }`}
               >
                 <span className="h-2 w-2 rounded-sm" style={{ background: KLEUR[nb] }} />
@@ -80,22 +88,37 @@ export function Tariefontwikkeling() {
               </button>
             ))}
           </div>
-          {grafieken.map(({ c, ruw }) => (
+          {grafieken.map(({ c, reeksen: rs }) => (
             <div key={c}>
               <h3 className="text-sm font-medium text-tekst">
                 {COMPONENT_LABEL[c].naam} <span className="font-normal text-zacht">({COMPONENT_LABEL[c].eenheid})</span>
               </h3>
-              <VerschilStaven
-                labels={TARIEFJAREN.map(String)}
-                waarden={ruw}
-                kleur={KLEUR[actiefNb]}
-                opmaak={(v) => `${opmaakVoor(c)(v)} ${COMPONENT_LABEL[c].eenheid}`}
-                asOpmaak={opmaakVoor(c)}
-                labelOpmaak={opmaakVoor(c)}
-                eenheid={COMPONENT_LABEL[c].eenheid}
-                titel={`${COMPONENT_LABEL[c].naam} ${NAMEN[actiefNb]} per jaar`}
-                hoogte={230}
-              />
+              {rs.length === 1 ? (
+                <VerschilStaven
+                  labels={TARIEFJAREN.map(String)}
+                  waarden={rs[0].waarden}
+                  kleur={rs[0].kleur}
+                  opmaak={(v) => `${opmaakVoor(c)(v)} ${COMPONENT_LABEL[c].eenheid}`}
+                  asOpmaak={opmaakVoor(c)}
+                  labelOpmaak={opmaakVoor(c)}
+                  eenheid={COMPONENT_LABEL[c].eenheid}
+                  titel={`${COMPONENT_LABEL[c].naam} ${rs[0].naam} per jaar`}
+                  hoogte={230}
+                />
+              ) : (
+                <>
+                  <VergelijkStaven
+                    labels={TARIEFJAREN.map(String)}
+                    reeksen={rs}
+                    opmaak={(v) => `${opmaakVoor(c)(v)} ${COMPONENT_LABEL[c].eenheid}`}
+                    asOpmaak={opmaakVoor(c)}
+                    eenheid={COMPONENT_LABEL[c].eenheid}
+                    titel={`${COMPONENT_LABEL[c].naam} per netbeheerder per jaar`}
+                    hoogte={250}
+                  />
+                  <p className="mt-1 text-xs text-zacht">Ga met de muis over een jaar voor de bedragen en de verandering t.o.v. het jaar ervoor.</p>
+                </>
+              )}
             </div>
           ))}
           {netvlak === "LS" && (

@@ -82,7 +82,7 @@ export function VerschilStaven({
             <text x={pad.l - 8} y={y(v) + 4} textAnchor="end" fontSize="11" fill="#a9b6ca">{asOpmaak(v)}</text>
           </g>
         ))}
-        <text x={pad.l - 8} y={12} textAnchor="end" fontSize="11" fill="#a9b6ca">{eenheid}</text>
+        <text x={4} y={12} textAnchor="start" fontSize="11" fill="#a9b6ca">{eenheid}</text>
         <defs>
           <pattern id={`arcering-${kleur.slice(1)}`} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
             <rect width="6" height="6" fill={kleur} opacity="0.35" />
@@ -120,6 +120,8 @@ export function VerschilStaven({
           const vorig = i > 0 ? waarden[i - 1] : null;
           if (v == null || vorig == null || vorig === 0) return null;
           const p = (v / vorig - 1) * 100;
+          // Geen label bij een gelijkblijvend bedrag (bijv. gecontracteerd vermogen per maand).
+          if (Math.abs(p) < 0.05 && i !== iS) return null;
           const tekst = `${i === iS ? "≈" : ""}${p > 0 ? "+" : p < 0 ? "−" : ""}${Math.abs(p) >= 10 ? Math.round(Math.abs(p)) : Math.abs(p).toFixed(1).replace(".", ",")}%`;
           const x = pad.l + i * groep;
           const yy = Math.min(y(i === iS && schatting ? schatting.hoog : v), y(vorig)) - (toonWaarde ? 24 : 10);
