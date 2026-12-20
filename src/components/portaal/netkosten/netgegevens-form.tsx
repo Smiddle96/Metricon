@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { bewaarNetgegevens } from "@/app/portaal/netkosten/actions";
 import { GRENZEN, NAMEN } from "@/lib/netkosten/tarieven-data";
@@ -27,7 +26,6 @@ export function NetgegevensForm({
   start: { postcode: string | null; netbeheerder: NetbeheerderCode | null; netvlak: string | null; gecontracteerdKw: number | null; uitCodeboek: boolean };
   onKlaar: () => void;
 }) {
-  const router = useRouter();
   const [postcode, setPostcode] = useState(start.postcode ?? "");
   const [nb, setNb] = useState<string>(start.netbeheerder ?? "");
   const [uitCodeboek, setUitCodeboek] = useState(start.uitCodeboek);
@@ -76,7 +74,8 @@ export function NetgegevensForm({
           const r = await bewaarNetgegevens(id, { postcode, netbeheerder: nb, netvlak, gecontracteerdKw: kw, uitCodeboek });
           if (r.fout) return setFout(r.fout);
           onKlaar();
-          router.refresh();
+          // Volledig herladen: de berekening hangt aan serverdata die in de routercache kan blijven hangen.
+          window.location.reload();
         });
       }}
     >
