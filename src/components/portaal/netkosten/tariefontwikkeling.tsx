@@ -45,8 +45,13 @@ export function Tariefontwikkeling() {
     return lijst;
   }, [netvlak, comp]);
 
-  const actief = reeksen.find((r) => r.code === gekozenNb) ?? reeksen[0];
-  const opmaak = opmaakVoor(comp);
+  const nbInNetvlak = VOLGORDE.filter((nb) => TARIEFJAREN.some((j) => TARIEVEN[nb]?.[j]?.[netvlak]));
+  const actiefNb = nbInNetvlak.includes(gekozenNb) ? gekozenNb : nbInNetvlak[0];
+  // Eén grafiek per tariefonderdeel (vastrecht is overal gelijk en blijft weg).
+  const grafieken = beschikbaar
+    .filter((c) => c !== "vastrecht")
+    .map((c) => ({ c, ruw: TARIEFJAREN.map((j) => TARIEVEN[actiefNb]?.[j]?.[netvlak]?.[c] ?? null) }))
+    .filter((g) => g.ruw.some((v) => v != null));
 
   return (
     <div className="space-y-5">
@@ -57,45 +62,52 @@ export function Tariefontwikkeling() {
           </button>
         ))}
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Tariefonderdeel">
-          {beschikbaar.map((c) => (
-            <button key={c} type="button" aria-pressed={c === comp} onClick={() => setComponent(c)} className={knop(c === comp)}>
-              {COMPONENT_LABEL[c].naam}
-            </button>
-          ))}
-        </div>
-
-      </div>
-
       {reeksen.length ? (
         <>
           <div className="flex flex-wrap gap-2" role="group" aria-label="Netbeheerder">
-            {reeksen.map((r) => (
+            {nbInNetvlak.map((nb) => (
               <button
-                key={r.code}
+                key={nb}
                 type="button"
-                aria-pressed={r.code === actief.code}
-                onClick={() => setGekozenNb(r.code)}
+                aria-pressed={nb === actiefNb}
+                onClick={() => setGekozenNb(nb)}
                 className={`flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm ${
-                  r.code === actief.code ? "border-tekst/60 text-tekst" : "border-lijn text-zacht hover:text-tekst"
+                  nb === actiefNb ? "border-tekst/60 text-tekst" : "border-lijn text-zacht hover:text-tekst"
                 }`}
               >
-                <span className="h-2 w-2 rounded-sm" style={{ background: r.kleur }} />
-                {r.naam}
+                <span className="h-2 w-2 rounded-sm" style={{ background: KLEUR[nb] }} />
+                {NAMEN[nb]}
               </button>
             ))}
           </div>
-          <VerschilStaven
-            labels={TARIEFJAREN.map(String)}
-            waarden={actief.ruw}
-            kleur={actief.kleur}
-            opmaak={(v) => `${opmaak(v)} ${COMPONENT_LABEL[comp].eenheid}`}
-            asOpmaak={opmaak}
-            eenheid={COMPONENT_LABEL[comp].eenheid}
-            titel={`${COMPONENT_LABEL[comp].naam} ${actief.naam} per jaar`}
-            hoogte={260}
-          />
+          {grafieken.map(({ c, ruw }) => (
+            <div key={c}>
+              <h3 className="text-sm font-medium text-tekst">
+                {COMPONENT_LABEL[c].naam} <span className="font-normal text-zacht">({COMPONENT_LABEL[c].eenheid})</span>
+              </h3>
+              <VerschilStaven
+                labels={TARIEFJAREN.map(String)}
+                waarden={ruw}
+                kleur={KLEUR[actiefNb]}
+                opmaak={(v) => `${opmaakVoor(c)(v)} ${COMPONENT_LABEL[c].eenheid}`}
+                asOpmaak={opmaakVoor(c)}
+                eenheid={COMPONENT_LABEL[c].eenheid}
+                titel={`${COMPONENT_LABEL[c].naam} ${NAMEN[actiefNb]} per jaar`}
+                hoogte={230}
+              />
+            </div>
+          ))}
+          {netvlak === "LS" && (
+            <p className="text-sm text-zacht">Op laagspanning rekent de netbeheerder geen kW-max, alleen gecontracteerd vermogen en kWh.</p>
+          )}
+          <div className="flex flex-wrap items-center gap-2 border-t border-lijn pt-5" role="group" aria-label="Vergelijk netbeheerders op">
+            <span className="mr-1 text-sm text-zacht">Vergelijk alle netbeheerders op:</span>
+            {beschikbaar.map((c) => (
+              <button key={c} type="button" aria-pressed={c === comp} onClick={() => setComponent(c)} className={knop(c === comp)}>
+                {COMPONENT_LABEL[c].naam}
+              </button>
+            ))}
+          </div>
           <div className="-mx-5 overflow-x-auto sm:mx-0">
             <table className="w-full min-w-[720px] text-right text-sm tabular-nums">
               <caption className="sr-only">
