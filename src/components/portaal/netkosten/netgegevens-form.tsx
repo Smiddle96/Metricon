@@ -23,14 +23,17 @@ export function NetgegevensForm({
   onKlaar,
 }: {
   id: string;
-  start: { postcode: string | null; netbeheerder: NetbeheerderCode | null; netvlak: string | null; gecontracteerdKw: number | null; uitCodeboek: boolean };
+  start: { postcode: string | null; netbeheerder: NetbeheerderCode | null; netvlak: string | null; gecontracteerdKw: number | null; uitCodeboek: boolean; capaciteitKw?: number | null; terugKw?: number | null };
   onKlaar: () => void;
 }) {
   const [postcode, setPostcode] = useState(start.postcode ?? "");
   const [nb, setNb] = useState<string>(start.netbeheerder ?? "");
   const [uitCodeboek, setUitCodeboek] = useState(start.uitCodeboek);
   const [netvlak, setNetvlak] = useState(start.netvlak ?? "");
-  const [kw, setKw] = useState(start.gecontracteerdKw == null ? "" : String(start.gecontracteerdKw).replace(".", ","));
+  const naarTekst = (v?: number | null) => (v == null ? "" : String(v).replace(".", ","));
+  const [kw, setKw] = useState(naarTekst(start.gecontracteerdKw));
+  const [capaciteit, setCapaciteit] = useState(naarTekst(start.capaciteitKw));
+  const [terug, setTerug] = useState(naarTekst(start.terugKw));
   const [melding, setMelding] = useState<string | null>(null);
   const [fout, setFout] = useState<string | null>(null);
   const [zoeken, setZoeken] = useState(false);
@@ -71,7 +74,7 @@ export function NetgegevensForm({
         e.preventDefault();
         setFout(null);
         start_(async () => {
-          const r = await bewaarNetgegevens(id, { postcode, netbeheerder: nb, netvlak, gecontracteerdKw: kw, uitCodeboek });
+          const r = await bewaarNetgegevens(id, { postcode, netbeheerder: nb, netvlak, gecontracteerdKw: kw, uitCodeboek, capaciteitKw: capaciteit, terugKw: terug });
           if (r.fout) return setFout(r.fout);
           onKlaar();
           // Volledig herladen: de berekening hangt aan serverdata die in de routercache kan blijven hangen.
@@ -123,6 +126,15 @@ export function NetgegevensForm({
       <label className="block">
         <span className="mb-1 block text-sm text-zacht">Gecontracteerd transportvermogen (kW)</span>
         <input value={kw} onChange={(e) => setKw(e.target.value)} inputMode="decimal" placeholder="bijv. 125" className={veld} />
+      </label>
+      <label className="block">
+        <span className="mb-1 block text-sm text-zacht">Fysieke aansluitcapaciteit (kW, optioneel)</span>
+        <input value={capaciteit} onChange={(e) => setCapaciteit(e.target.value)} inputMode="decimal" placeholder="bijv. 160" className={veld} />
+        <span className="mt-1 block text-xs text-zacht">Wat de aansluiting technisch aankan; vaak hoger dan het gecontracteerd vermogen.</span>
+      </label>
+      <label className="block">
+        <span className="mb-1 block text-sm text-zacht">Gecontracteerd vermogen teruglevering (kW, optioneel)</span>
+        <input value={terug} onChange={(e) => setTerug(e.target.value)} inputMode="decimal" placeholder="bijv. 50" className={veld} />
       </label>
       {(melding || fout) && (
         <p role={fout ? "alert" : "status"} className={`text-sm sm:col-span-2 ${fout ? "text-fout" : "text-zacht"}`}>{fout ?? melding}</p>

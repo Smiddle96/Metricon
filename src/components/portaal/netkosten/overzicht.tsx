@@ -181,7 +181,7 @@ function AansluitingKaart({ a, kosten }: { a: NetkostenAansluiting; kosten: (Maa
         <div className="mt-4">
           <NetgegevensForm
             id={a.id}
-            start={{ postcode: a.postcode, netbeheerder: a.netbeheerder, netvlak: a.netvlak, gecontracteerdKw: a.gecontracteerdKw, uitCodeboek: a.uitCodeboek }}
+            start={{ postcode: a.postcode, netbeheerder: a.netbeheerder, netvlak: a.netvlak, gecontracteerdKw: a.gecontracteerdKw, uitCodeboek: a.uitCodeboek, capaciteitKw: a.capaciteitKw, terugKw: a.terugKw }}
             onKlaar={() => setBewerken(false)}
           />
         </div>
@@ -201,6 +201,14 @@ function AansluitingKaart({ a, kosten }: { a: NetkostenAansluiting; kosten: (Maa
           <div>
             <dt className="text-zacht">Gecontracteerd vermogen</dt>
             <dd>{a.gecontracteerdKw != null ? `${getal1.format(a.gecontracteerdKw)} kW` : "Nog niet bekend"}</dd>
+          </div>
+          <div>
+            <dt className="text-zacht">Aansluitcapaciteit</dt>
+            <dd>{a.capaciteitKw != null ? `${getal1.format(a.capaciteitKw)} kW` : "Niet ingevuld"}</dd>
+          </div>
+          <div>
+            <dt className="text-zacht">Gecontracteerd teruglevering</dt>
+            <dd>{a.terugKw != null ? `${getal1.format(a.terugKw)} kW` : "Niet ingevuld"}</dd>
           </div>
         </dl>
       )}

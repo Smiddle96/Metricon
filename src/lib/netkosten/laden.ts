@@ -13,6 +13,8 @@ export type NetkostenAansluiting = {
   netbeheerder: NetbeheerderCode | null;
   netvlak: Netvlak | null;
   gecontracteerdKw: number | null;
+  capaciteitKw: number | null;
+  terugKw: number | null;
   uitCodeboek: boolean;
   maanden: (TdtmMaand & { kwartieren?: number })[];
   /** Database levert gewogen pieken (migratie 20261220_tdtm.sql uitgevoerd). */
@@ -44,7 +46,7 @@ export async function laadNetkostenAansluitingen(
 ): Promise<{ lijst: NetkostenAansluiting[]; migratieNodig?: boolean; fout?: boolean }> {
   let q = supabase
     .from("aansluitingen")
-    .select("id, ean, naam, kenmerk, adres, postcode, netbeheerder, netvlak, gecontracteerd_kw, netbeheerder_bron")
+    .select("id, ean, naam, kenmerk, adres, postcode, netbeheerder, netvlak, gecontracteerd_kw, netbeheerder_bron, aansluitcapaciteit_kw, gecontracteerd_terug_kw")
     .order("aangemaakt_op");
   if (alleenId) q = q.eq("id", alleenId);
   const { data, error } = await q;
@@ -63,6 +65,8 @@ export async function laadNetkostenAansluitingen(
         netbeheerder: isNetbeheerder(a.netbeheerder) ? a.netbeheerder : null,
         netvlak: isNetvlak(a.netvlak) ? a.netvlak : null,
         gecontracteerdKw: a.gecontracteerd_kw == null ? null : Number(a.gecontracteerd_kw),
+        capaciteitKw: a.aansluitcapaciteit_kw == null ? null : Number(a.aansluitcapaciteit_kw),
+        terugKw: a.gecontracteerd_terug_kw == null ? null : Number(a.gecontracteerd_terug_kw),
         uitCodeboek: a.netbeheerder_bron === "eancodeboek",
         maanden: ((rijen ?? []) as MaandRij[]).map((r) => ({
           maand: String(r.maand).slice(0, 10),

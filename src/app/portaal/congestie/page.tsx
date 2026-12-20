@@ -10,9 +10,9 @@ async function Inhoud() {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("aansluitingen")
-    .select("id, ean, naam, kenmerk, metertype, adres, gecontracteerd_kw")
+    .select("id, ean, naam, kenmerk, metertype, adres, gecontracteerd_kw, aansluitcapaciteit_kw, gecontracteerd_terug_kw")
     .order("aangemaakt_op");
-  if (error) return <p className="text-fout">Aansluitingen ophalen mislukt.</p>;
+  if (error) return <p className="text-zacht">{error.code === "42703" ? "De congestieanalyse is nog niet beschikbaar: de database wordt bijgewerkt." : "Aansluitingen ophalen mislukt."}</p>;
   if (!data?.length) return <p className="text-zacht">Er zijn nog geen aansluitingen aan je account gekoppeld.</p>;
   return (
     <CongestieAnalyse
@@ -20,6 +20,8 @@ async function Inhoud() {
         id: a.id,
         label: a.naam ?? a.adres ?? `EAN …${a.ean.slice(-6)}`,
         gecontracteerdKw: a.gecontracteerd_kw == null ? null : Number(a.gecontracteerd_kw),
+        capaciteitKw: a.aansluitcapaciteit_kw == null ? null : Number(a.aansluitcapaciteit_kw),
+        terugKw: a.gecontracteerd_terug_kw == null ? null : Number(a.gecontracteerd_terug_kw),
       }))}
     />
   );

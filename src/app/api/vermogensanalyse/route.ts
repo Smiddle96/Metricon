@@ -27,7 +27,8 @@ export async function GET(request: Request) {
   if (!Number.isInteger(jaar) || jaar < 2000 || jaar > 2100 || (grens != null && (!Number.isFinite(grens) || grens <= 0))) {
     return NextResponse.json({ fout: "Ongeldige aanvraag." }, { status: 400 });
   }
-  const { data, error } = await supabase.rpc("vermogensanalyse", { p_aansluitingen: ids, p_jaar: jaar, p_grens: grens });
+  const richting = p.get("richting") === "teruglevering" ? "teruglevering" : "afname";
+  const { data, error } = await supabase.rpc("vermogensanalyse", { p_aansluitingen: ids, p_jaar: jaar, p_grens: grens, p_richting: richting });
   if (error) {
     console.error("Vermogensanalyse mislukt:", error.message);
     return NextResponse.json({ fout: "De analyse kon niet worden gemaakt." }, { status: 500 });

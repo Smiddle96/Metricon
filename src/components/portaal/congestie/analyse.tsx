@@ -1,16 +1,18 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { AansluitingKiezer, JaarKiezer, jarenLijst } from "../aansluiting-kiezer";
+import Link from "next/link";
 import { Legenda, LijnGrafiek, StaafGrafiek } from "../grafieken";
+import { AfdrukKnop } from "@/components/omgeving/afdrukken";
 
-type Maand = { maand: number; piek: number; piek_moment: string; gemiddeld: number; piek_terug: number; boven: number; boven_kwh: number; kwartieren: number };
+type Maand = { maand: number; piek: number; piek_moment: string; gemiddeld: number; piek_ander: number; boven: number; boven_kwh: number; kwartieren: number };
 type Analyse = {
   kwartieren: number;
   piek: number | null;
   piekMoment: string | null;
   gemiddeld: number | null;
-  piekTerug: number | null;
+  piekAnder: number | null;
   kwh: number | null;
   somIndividuelePieken: number | null;
   boven: number;
@@ -21,7 +23,8 @@ type Analyse = {
   top: { tijdstip: string; kw: number }[];
 };
 
-type Aansluiting = { id: string; label: string; gecontracteerdKw: number | null };
+type Aansluiting = { id: string; label: string; gecontracteerdKw: number | null; capaciteitKw: number | null; terugKw: number | null };
+type Richting = "afname" | "teruglevering";
 
 const getal0 = new Intl.NumberFormat("nl-NL", { maximumFractionDigits: 0 });
 const getal1 = new Intl.NumberFormat("nl-NL", { maximumFractionDigits: 1 });
@@ -39,10 +42,13 @@ function benuttingKleur(f: number) {
 
 export function CongestieAnalyse({ aansluitingen }: { aansluitingen: Aansluiting[] }) {
   const [gekozen, setGekozen] = useState(aansluitingen.map((a) => a.id));
-  const contractSom = useMemo(() => {
-    const k = aansluitingen.filter((a) => gekozen.includes(a.id)).map((a) => a.gecontracteerdKw);
-    return k.every((v) => v != null) ? k.reduce((s, v) => s + v!, 0) : null;
-  }, [aansluitingen, gekozen]);
+  const [richting, setRichting] = useState<Richting>("afname");
+  const som = (veld: "gecontracteerdKw" | "capaciteitKw" | "terugKw") => {
+    const k = aansluitingen.filter((a) => gekozen.includes(a.id)).map((a) => a[veld]);
+    return k.length && k.every((v) => v != null) ? k.reduce((s, v) => s + v!, 0) : null;
+  };
+  const contractSom = som(richting === "afname" ? "gecontracteerdKw" : "terugKw");
+  const capaciteitSom = som("capaciteitKw");
   const [grensInvoer, setGrensInvoer] = useState<string | null>(null);
   const grens = grensInvoer != null ? (Number(grensInvoer.replace(",", ".")) || null) : contractSom;
 
@@ -61,12 +67,12 @@ export function CongestieAnalyse({ aansluitingen }: { aansluitingen: Aansluiting
   const metData = jarenData?.ids === ids ? jarenData.jaren : [];
   const jaar = jaarKeuze != null && metData.includes(jaarKeuze) ? jaarKeuze : metData[metData.length - 1] ?? null;
 
-  const sleutel = jaar ? `${ids}|${jaar}|${grens ?? ""}` : null;
+  const sleutel = jaar ? `${ids}|${jaar}|${grens ?? ""}|${richting}` : null;
   const [res, setRes] = useState<{ sleutel: string; a?: Analyse; fout?: string } | null>(null);
   useEffect(() => {
     if (!sleutel || !jaar) return;
     let weg = false;
-    fetch(`/api/vermogensanalyse?ids=${ids}&jaar=${jaar}${grens ? `&grens=${grens}` : ""}`)
+    fetch(`/api/vermogensanalyse?ids=${ids}&jaar=${jaar}&richting=${richting}${grens ? `&grens=${grens}` : ""}`)
       .then(async (r) => {
         const j = await r.json();
         if (!weg) setRes(r.ok ? { sleutel, a: j } : { sleutel, fout: j.fout ?? "De analyse kon niet worden gemaakt." });
@@ -75,13 +81,32 @@ export function CongestieAnalyse({ aansluitingen }: { aansluitingen: Aansluiting
     return () => {
       weg = true;
     };
-  }, [sleutel, ids, jaar, grens]);
+  }, [sleutel, ids, jaar, grens, richting]);
   const huidig = res && res.sleutel === sleutel ? res : null;
 
   return (
     <div className="space-y-8">
       <section className="space-y-4 rounded-xl border border-lijn bg-linear-to-b from-vlak-licht/70 to-vlak p-5 sm:p-6">
-        <AansluitingKiezer aansluitingen={aansluitingen} gekozen={gekozen} onChange={setGekozen} />
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <AansluitingKiezer aansluitingen={aansluitingen} gekozen={gekozen} onChange={setGekozen} />
+          <AfdrukKnop />
+        </div>
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Richting">
+          {(["afname", "teruglevering"] as const).map((r) => (
+            <button
+              key={r}
+              type="button"
+              aria-pressed={richting === r}
+              onClick={() => {
+                setRichting(r);
+                setGrensInvoer(null);
+              }}
+              className={`rounded-md px-3 py-1.5 text-sm ${richting === r ? "bg-accent text-nacht" : "bg-vlak-licht text-zacht hover:text-tekst"}`}
+            >
+              {r === "afname" ? "Afname" : "Teruglevering"}
+            </button>
+          ))}
+        </div>
         <div className="flex flex-wrap items-end gap-4">
           <JaarKiezer jaren={jarenLijst(metData)} metData={metData} jaar={jaar ?? new Date().getFullYear()} onChange={setJaarKeuze} />
           <label className="flex items-center gap-2 text-sm text-zacht">
@@ -97,9 +122,14 @@ export function CongestieAnalyse({ aansluitingen }: { aansluitingen: Aansluiting
           <p className="text-xs text-zacht">
             {grensInvoer == null
               ? contractSom != null
-                ? "Standaard: het gecontracteerd vermogen (opgeteld bij meerdere aansluitingen)."
-                : "Vul een grens in, of het gecontracteerd vermogen bij Netkosten › Per aansluiting."
+                ? `Standaard: het gecontracteerd vermogen voor ${richting} (opgeteld bij meerdere aansluitingen). `
+                : `Vul een grens in, of het gecontracteerd vermogen voor ${richting}. `
               : "Eigen grens. "}
+            {grensInvoer == null && (
+              <Link href="/portaal/netkosten/aansluitingen" className="text-accent hover:underline">
+                Gegevens per aansluiting wijzigen
+              </Link>
+            )}
             {grensInvoer != null && (
               <button type="button" onClick={() => setGrensInvoer(null)} className="text-accent hover:underline">
                 Terug naar gecontracteerd vermogen
@@ -116,7 +146,7 @@ export function CongestieAnalyse({ aansluitingen }: { aansluitingen: Aansluiting
       ) : huidig?.fout ? (
         <p className="text-zacht">{huidig.fout}</p>
       ) : huidig?.a && huidig.a.kwartieren > 0 ? (
-        <Resultaat a={huidig.a} grens={grens} aantal={gekozen.length} jaar={jaar} />
+        <Resultaat a={huidig.a} grens={grens} capaciteit={capaciteitSom} richting={richting} aantal={gekozen.length} jaar={jaar} />
       ) : (
         <p className="text-zacht">Geen meetdata in {jaar} voor deze selectie.</p>
       )}
@@ -124,7 +154,22 @@ export function CongestieAnalyse({ aansluitingen }: { aansluitingen: Aansluiting
   );
 }
 
-function Resultaat({ a, grens, aantal, jaar }: { a: Analyse; grens: number | null; aantal: number; jaar: number }) {
+function Resultaat({
+  a,
+  grens,
+  capaciteit,
+  richting,
+  aantal,
+  jaar,
+}: {
+  a: Analyse;
+  grens: number | null;
+  capaciteit: number | null;
+  richting: Richting;
+  aantal: number;
+  jaar: number;
+}) {
+  const ander = richting === "afname" ? "teruglevering" : "afname";
   const [heat, setHeat] = useState<"piek" | "gemiddeld">("piek");
   const piek = a.piek ?? 0;
   const ruimte = grens != null ? grens - piek : null;
@@ -137,7 +182,7 @@ function Resultaat({ a, grens, aantal, jaar }: { a: Analyse; grens: number | nul
     <div className="space-y-8">
       <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div className={kaart}>
-          <dt className="text-sm text-zacht">Hoogste piek {jaar}</dt>
+          <dt className="text-sm text-zacht">Hoogste piek {richting} {jaar}</dt>
           <dd className="mt-1 text-2xl font-semibold tabular-nums text-accent">{getal1.format(piek)} kW</dd>
           <dd className="text-xs text-zacht">{a.piekMoment ? moment.format(new Date(a.piekMoment)) : ""}</dd>
         </div>
@@ -147,6 +192,9 @@ function Resultaat({ a, grens, aantal, jaar }: { a: Analyse; grens: number | nul
             {ruimte != null ? `${getal1.format(Math.abs(ruimte))} kW` : "–"}
           </dd>
           <dd className="text-xs text-zacht">{grens != null ? `${getal0.format((piek / grens) * 100)}% van ${getal1.format(grens)} kW` : "geen grens ingevuld"}</dd>
+          {capaciteit != null && richting === "afname" && (
+            <dd className="text-xs text-zacht">Tot de aansluitcapaciteit ({getal1.format(capaciteit)} kW): {getal1.format(capaciteit - piek)} kW</dd>
+          )}
         </div>
         <div className={kaart}>
           <dt className="text-sm text-zacht">Boven de grens</dt>
@@ -166,7 +214,7 @@ function Resultaat({ a, grens, aantal, jaar }: { a: Analyse; grens: number | nul
             <>
               <dt className="text-sm text-zacht">Gemiddeld vermogen</dt>
               <dd className="mt-1 text-2xl font-semibold tabular-nums">{getal1.format(a.gemiddeld ?? 0)} kW</dd>
-              <dd className="text-xs text-zacht">{getal0.format(a.kwh ?? 0)} kWh afname{a.piekTerug ? `, teruglevering max. ${getal1.format(a.piekTerug)} kW` : ""}</dd>
+              <dd className="text-xs text-zacht">{getal0.format(a.kwh ?? 0)} kWh {richting}{a.piekAnder ? `, ${ander} max. ${getal1.format(a.piekAnder)} kW` : ""}</dd>
             </>
           )}
         </div>
@@ -179,13 +227,20 @@ function Resultaat({ a, grens, aantal, jaar }: { a: Analyse; grens: number | nul
           reeksen={[
             { naam: "Vermogen", kleur: "#f2b544", waarden: dk },
             ...(grens != null ? [{ naam: "Grens", kleur: "#f27a6e", waarden: dk.map(() => grens), stippel: true }] : []),
+            ...(capaciteit != null && richting === "afname" ? [{ naam: "Aansluitcapaciteit", kleur: "#4fc3e0", waarden: dk.map(() => capaciteit), stippel: true }] : []),
           ]}
           eenheid="kW"
           labels={[0, 40, 80, 120, 160, 200].map((i) => ({ i, tekst: `${i / 2}%` }))}
           titelVoor={(i) => `${i / 2}% van de tijd hoger dan`}
           hoogte={260}
         />
-        <Legenda items={[{ naam: "Vermogen", kleur: "#f2b544" }, ...(grens != null ? [{ naam: "Grens", kleur: "#f27a6e", stippel: true }] : [])]} />
+        <Legenda
+          items={[
+            { naam: "Vermogen", kleur: "#f2b544" },
+            ...(grens != null ? [{ naam: "Grens", kleur: "#f27a6e", stippel: true }] : []),
+            ...(capaciteit != null && richting === "afname" ? [{ naam: "Aansluitcapaciteit", kleur: "#4fc3e0", stippel: true }] : []),
+          ]}
+        />
         <div className="-mx-5 mt-4 overflow-x-auto sm:mx-0">
           <table className="w-full min-w-[520px] text-right text-sm tabular-nums">
             <caption className="sr-only">Vrije ruimte per aandeel van de tijd</caption>
@@ -194,6 +249,7 @@ function Resultaat({ a, grens, aantal, jaar }: { a: Analyse; grens: number | nul
                 <th scope="col" className="px-5 py-2 text-left font-medium sm:px-3">Gedurende</th>
                 <th scope="col" className="px-3 py-2 font-medium">Vermogen maximaal</th>
                 <th scope="col" className="px-3 py-2 font-medium">Vrije ruimte minstens</th>
+                {capaciteit != null && richting === "afname" && <th scope="col" className="px-3 py-2 font-medium">Tot aansluitcapaciteit</th>}
               </tr>
             </thead>
             <tbody className="divide-y divide-lijn">
@@ -204,6 +260,7 @@ function Resultaat({ a, grens, aantal, jaar }: { a: Analyse; grens: number | nul
                     <th scope="row" className="px-5 py-2 text-left font-normal sm:px-3">{pct}% van de tijd</th>
                     <td className="px-3 py-2">{getal1.format(v)} kW</td>
                     <td className={`px-3 py-2 ${grens != null && grens - v < 0 ? "text-fout" : ""}`}>{grens != null ? `${getal1.format(grens - v)} kW` : "–"}</td>
+                    {capaciteit != null && richting === "afname" && <td className="px-3 py-2">{getal1.format(capaciteit - v)} kW</td>}
                   </tr>
                 );
               })}
@@ -234,7 +291,7 @@ function Resultaat({ a, grens, aantal, jaar }: { a: Analyse; grens: number | nul
                 <th scope="col" className="px-3 py-2 text-left font-medium">Moment</th>
                 <th scope="col" className="px-3 py-2 font-medium">Benutting</th>
                 <th scope="col" className="px-3 py-2 font-medium">Kwartieren boven grens</th>
-                <th scope="col" className="px-3 py-2 font-medium">Piek teruglevering</th>
+                <th scope="col" className="px-3 py-2 font-medium">Piek {ander}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-lijn">
@@ -254,7 +311,7 @@ function Resultaat({ a, grens, aantal, jaar }: { a: Analyse; grens: number | nul
                     )}
                   </td>
                   <td className={`px-3 py-2 ${m.boven > 0 ? "text-fout" : ""}`}>{grens != null ? getal0.format(m.boven) : "–"}</td>
-                  <td className="px-3 py-2 text-zacht">{getal1.format(m.piek_terug)} kW</td>
+                  <td className="px-3 py-2 text-zacht">{getal1.format(m.piek_ander)} kW</td>
                 </tr>
               ))}
             </tbody>
@@ -350,7 +407,7 @@ function Resultaat({ a, grens, aantal, jaar }: { a: Analyse; grens: number | nul
       </section>
 
       <p className="text-sm text-zacht">
-        Vermogen per kwartier = afgenomen kWh in dat kwartier × 4. Bij meerdere aansluitingen tellen we per kwartier op, zodat je
+        Vermogen per kwartier = kWh in dat kwartier × 4 ({richting}). Bij meerdere aansluitingen tellen we per kwartier op, zodat je
         ziet hoe de pieken samenvallen. De grens is standaard het gecontracteerd transportvermogen; de fysieke aansluitcapaciteit kan
         hoger liggen.
       </p>
