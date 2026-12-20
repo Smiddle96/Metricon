@@ -91,6 +91,7 @@ export function Tariefontwikkeling() {
                 kleur={KLEUR[actiefNb]}
                 opmaak={(v) => `${opmaakVoor(c)(v)} ${COMPONENT_LABEL[c].eenheid}`}
                 asOpmaak={opmaakVoor(c)}
+                labelOpmaak={opmaakVoor(c)}
                 eenheid={COMPONENT_LABEL[c].eenheid}
                 titel={`${COMPONENT_LABEL[c].naam} ${NAMEN[actiefNb]} per jaar`}
                 hoogte={230}

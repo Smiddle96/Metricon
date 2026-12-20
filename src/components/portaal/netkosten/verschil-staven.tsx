@@ -25,6 +25,7 @@ export function VerschilStaven({
   hoogte = 240,
   opmaak = (v: number) => euro0.format(v),
   asOpmaak = (v: number) => kort.format(v),
+  labelOpmaak = (v: number) => kort.format(v),
   eenheid = "€",
   titel,
 }: {
@@ -34,6 +35,8 @@ export function VerschilStaven({
   hoogte?: number;
   opmaak?: (v: number) => string;
   asOpmaak?: (v: number) => string;
+  /** Opmaak van de waarde boven elke staaf (standaard compact, bijv. 15,8K). */
+  labelOpmaak?: (v: number) => string;
   eenheid?: string;
   titel: string;
   /** Extra staaf voor een schatting (gearceerd), met bandbreedte laag-hoog. */
@@ -108,7 +111,7 @@ export function VerschilStaven({
                 </g>
               )}
               {toonWaarde && (
-                <text x={midden(i)} y={(i === iS && schatting ? y(schatting.hoog) : y(v)) - 5} textAnchor="middle" fontSize="10.5" fill="#e9eef5">{kort.format(v)}</text>
+                <text x={midden(i)} y={(i === iS && schatting ? y(schatting.hoog) : y(v)) - 5} textAnchor="middle" fontSize="10.5" fill="#e9eef5">{labelOpmaak(v)}</text>
               )}
             </g>
           ),
