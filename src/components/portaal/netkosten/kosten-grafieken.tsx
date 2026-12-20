@@ -28,7 +28,7 @@ export function KostenGrafieken({
         {schatting && (
           <p className="mt-1 text-xs text-zacht">
             * 2028: schatting met tijdsafhankelijke transporttarieven, op basis van de tarieven {tdtm!.basisjaar} en je eigen
-            verbruiksprofiel. De lijn geeft de bandbreedte van de scenario&apos;s.
+            verbruiksprofiel. De lijn geeft de bandbreedte volgens de inschatting van de ACM.
           </p>
         )}
       </div>

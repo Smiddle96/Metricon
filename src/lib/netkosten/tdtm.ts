@@ -5,11 +5,14 @@
 // kwartierpiek van de maand; het kWh-tarief wordt per uur gewogen. Het gecontracteerd
 // vermogen wordt niet gewogen. De bedragen voor 2028 zijn nog niet bekend.
 //
-// De schatting: de tarieven van het laatst bekende jaar, kostenneutraal omgerekend
-// naar de gewogen grondslag. Omdat de netbeheerder evenveel ophaalt, stijgt de prijs per
-// gewogen kW en per gewogen kWh. Hoeveel, hangt af van het gemiddelde profiel in het
-// net; daarvoor rekenen we met drie scenario's. Niet meegenomen: de verschuiving van
-// de verdeling tussen tariefonderdelen die de ACM per categorie voorstelt.
+// De schatting: de tarieven van het laatst bekende jaar, met de prijsstijging per
+// gewogen eenheid die de ACM zelf heeft ingeschat (ontwerpbesluit rn. 77-78, op basis
+// van de tarieven 2026 en volumes van de netbeheerders, netvlakken TS en MS):
+// - tarief kWmaxgewogen 20% tot 40% hoger dan het huidige kWmax-tarief;
+// - hoogste kWh-tarief (factor 1,00) 45% tot 75% hoger dan het huidige kWh-tarief.
+// De verhouding tussen de tariefonderdelen blijft gelijk (rn. 31). Voor laagspanning
+// geeft de ACM geen prognose (rn. 79): daar rekenen we kostenneutraal vanuit het
+// gemiddelde kWh-tarief van een vlak profiel, als grove indicatie.
 //
 // Dezelfde factorregels staan in supabase/migrations/20261220_tdtm.sql; houd ze gelijk.
 
@@ -33,7 +36,13 @@ function pasen(j: number): { maand: number; dag: number } {
 
 const sleutel = (j: number, m: number, d: number) => `${j}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
 
-/** Nationale feestdagen die als weekenddag tellen (aanname, zie migratie). */
+/**
+ * Officiële feestdagen die als niet-werkdag tellen: de algemeen erkende feestdagen uit
+ * artikel 3 van de Algemene termijnenwet (Nieuwjaarsdag, Tweede Paas- en Pinksterdag,
+ * beide Kerstdagen, Hemelvaartsdag, Koningsdag en 5 mei), plus Eerste Paas- en
+ * Pinksterdag (altijd zondag). Goede Vrijdag telt niet mee. Aanname: de ACM noemt
+ * "officiële Nederlandse feestdagen" zonder lijst.
+ */
 export function feestdagen(j: number): Set<string> {
   const p = pasen(j);
   const basis = Date.UTC(j, p.maand - 1, p.dag);
@@ -42,9 +51,7 @@ export function feestdagen(j: number): Set<string> {
     return sleutel(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate());
   };
   const koningsdag = new Date(Date.UTC(j, 3, 27)).getUTCDay() === 0 ? sleutel(j, 4, 26) : sleutel(j, 4, 27);
-  const s = new Set([sleutel(j, 1, 1), plus(0), plus(1), koningsdag, plus(39), plus(49), plus(50), sleutel(j, 12, 25), sleutel(j, 12, 26)]);
-  if (j % 5 === 0) s.add(sleutel(j, 5, 5));
-  return s;
+  return new Set([sleutel(j, 1, 1), plus(0), plus(1), koningsdag, sleutel(j, 5, 5), plus(39), plus(49), plus(50), sleutel(j, 12, 25), sleutel(j, 12, 26)]);
 }
 
 /** Wegingsfactor voor een uur in Nederlandse tijd. vrij: weekend of feestdag. */
@@ -98,19 +105,19 @@ export type TdtmMaand = {
   kwhPerFactor: Record<"f010" | "f025" | "f058" | "f082" | "f100", number>;
 };
 
-export type Scenario = { naam: string; rRef: number; fRef: number };
-
 /**
- * Scenario's voor het net als geheel. rRef: gemiddelde verhouding gewogen / gemeten
- * maandpiek; fRef: gemiddelde factor per kWh. Hoe hoger, hoe lager de nieuwe
- * prijs per gewogen eenheid. Midden: vlak profiel voor de kWh en 0,80 voor de piek.
+ * Scenario's: prijsstijging per gewogen eenheid ten opzichte van het huidige tarief,
+ * volgens de bandbreedte van de ACM. fRef alleen voor laagspanning (gemiddelde factor
+ * per kWh in het net; hoe hoger, hoe lager het nieuwe tarief).
  */
+export type Scenario = { naam: string; kwMax: number; kwhTop: number; fRef: number };
+
 export function scenarios(jaar = 2028): Scenario[] {
   const vlak = vlakkeFactor(jaar);
   return [
-    { naam: "Gunstig", rRef: 0.9, fRef: 0.62 },
-    { naam: "Midden", rRef: 0.8, fRef: vlak },
-    { naam: "Ongunstig", rRef: 0.7, fRef: 0.52 },
+    { naam: "Gunstig", kwMax: 1.2, kwhTop: 1.45, fRef: 0.62 },
+    { naam: "Midden", kwMax: 1.3, kwhTop: 1.6, fRef: vlak },
+    { naam: "Ongunstig", kwMax: 1.4, kwhTop: 1.75, fRef: 0.52 },
   ];
 }
 
@@ -121,6 +128,8 @@ export type TdtmUitkomst = {
   nu: number; // huidige structuur, tarieven basisjaar
   regels: TdtmRegel[]; // scenario midden
   scenario: { naam: string; totaal: number }[];
+  /** Laagspanning: geen prognose van de ACM, dus grovere indicatie. */
+  laagspanning: boolean;
   eigenFactor: number; // gemiddelde factor van het eigen verbruik
   vlakFactor: number;
   pieken: { gemeten: number; gewogen: number }; // som over de maanden
@@ -154,12 +163,15 @@ export function schatTdtm(p: {
   // kWh nu; bij normaal/laag geldt straks één tijdsafhankelijk tarief. Het
   // vertrekpunt is dan het gemiddelde tarief van een vlak profiel.
   const kwhNu = t.kwhLaag != null && t.kwhNormaal != null ? (kwh - laag) * t.kwhNormaal + laag * t.kwhLaag : kwh * (t.kwhNormaal ?? 0);
+  const laagspanning = t.kwhLaag != null && t.kwhNormaal != null;
   const dal = vlakDalaandeel(2028);
-  const kwhTarief = t.kwhLaag != null && t.kwhNormaal != null ? t.kwhNormaal * (1 - dal) + t.kwhLaag * dal : t.kwhNormaal ?? 0;
+  const gemiddeldLs = laagspanning ? t.kwhNormaal! * (1 - dal) + t.kwhLaag! * dal : 0;
 
   const reken = (s: Scenario) => {
-    const kwMax = ((t.kwMax ?? 0) * gewogenPiek) / s.rRef;
-    const kwhStraks = (kwhTarief * gewogenKwh) / s.fRef;
+    const kwMax = (t.kwMax ?? 0) * gewogenPiek * s.kwMax;
+    // Tarief bij factor 1,00; de andere uren betalen dat tarief × hun factor.
+    const topTarief = laagspanning ? gemiddeldLs / s.fRef : (t.kwhNormaal ?? 0) * s.kwhTop;
+    const kwhStraks = topTarief * gewogenKwh;
     return { kwMax, kwh: kwhStraks, totaal: vast + contract + kwMax + kwhStraks };
   };
   const sc = scenarios(2028);
@@ -176,8 +188,9 @@ export function schatTdtm(p: {
     nu: vast + contract + kwMaxNu + kwhNu,
     regels,
     scenario: sc.map((s) => ({ naam: s.naam, totaal: reken(s).totaal })),
+    laagspanning,
     eigenFactor: kwh ? gewogenKwh / kwh : 0,
-    vlakFactor: sc[1].fRef,
+    vlakFactor: vlakkeFactor(2028),
     pieken: { gemeten: piek, gewogen: gewogenPiek },
   };
 }

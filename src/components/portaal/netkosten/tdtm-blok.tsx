@@ -62,7 +62,7 @@ export function TdtmBlok({ a, u }: { a: NetkostenAansluiting; u: TdtmUitkomst | 
           <dd className="text-xs text-zacht">per jaar, zelfde verbruik</dd>
         </div>
         <div className="rounded-lg bg-nacht/40 p-4">
-          <dt className="text-sm text-zacht">2028 met tijdsafhankelijke tarieven</dt>
+          <dt className="text-sm text-zacht">2028 met tijdsafhankelijke tarieven{u.laagspanning ? " (grove indicatie)" : ""}</dt>
           <dd className="mt-1 text-2xl font-semibold tabular-nums">{euro0.format(midden.totaal)}</dd>
           <dd className={`text-xs ${midden.totaal > u.nu ? "text-fout" : "text-terug"}`}>{pct(midden.totaal, u.nu)} t.o.v. nu (middenscenario)</dd>
         </div>
@@ -171,20 +171,28 @@ export function TdtmBlok({ a, u }: { a: NetkostenAansluiting; u: TdtmUitkomst | 
         <div className="mt-2 space-y-2">
           <p>
             We volgen het ontwerpbesluit van de ACM van 8 oktober 2026: vanaf 1 januari 2028 weegt elk uur met een factor van 0,10
-            tot 1,00, afhankelijk van seizoen, uur en werkdag of weekend. Je kW-max wordt de hoogste gewogen kwartierpiek van de
-            maand en de kWh worden per uur gewogen. Het gecontracteerd vermogen en het vastrecht blijven gelijk.
+            tot 1,00, afhankelijk van maand, uur en werkdag of niet-werkdag (weekend en officiële feestdagen). Je kW-max wordt de
+            hoogste gewogen kwartierpiek van de maand en de kWh worden per uur gewogen. Het gecontracteerd vermogen en het
+            vastrecht veranderen niet, en de verdeling van de kosten over de tariefonderdelen blijft gelijk.
           </p>
           <p>
-            De bedragen voor 2028 zijn nog niet bekend. Daarom gaan we uit van de tarieven van {u.basisjaar}, kostenneutraal
-            omgerekend: de netbeheerder haalt in totaal evenveel op, dus de prijs per gewogen kW en per gewogen kWh stijgt. Hoeveel,
-            hangt af van het gemiddelde profiel van alle afnemers. Daarvoor rekenen we met drie scenario&apos;s: gewogen pieken
-            gemiddeld 90%, 80% of 70% van de gemeten pieken, en een gemiddelde factor per kWh van 0,62, die van een vlak profiel
-            ({getal2.format(u.vlakFactor)}) of 0,52.
+            De bedragen voor 2028 zijn nog niet bekend. We gaan uit van de tarieven van {u.basisjaar} en rekenen met de
+            prijsstijging per gewogen eenheid die de ACM zelf heeft ingeschat: een kWmax-gewogen-tarief dat 20% tot 40% hoger
+            ligt dan het huidige kWmax-tarief, en een hoogste kWh-tarief (factor 1,00) dat 45% tot 75% hoger ligt dan het huidige
+            kWh-tarief. Gunstig, midden en ongunstig zijn de onderkant, het midden en de bovenkant van die bandbreedtes. De ACM
+            baseert zich op de netvlakken TS en MS; voor de andere categorieën gebruiken we dezelfde bandbreedte.
           </p>
+          {u.laagspanning && (
+            <p>
+              Laagspanning: de ACM geeft hiervoor geen prognose, omdat het normaal- en laagtarief per kWh opgaan in één
+              tijdsafhankelijk tarief. We rekenen kostenneutraal vanuit het gemiddelde kWh-tarief bij een vlak profiel. Dit is een
+              grove indicatie.
+            </p>
+          )}
           <p>
-            Niet meegenomen: de verschuiving tussen tariefonderdelen die de ACM per categorie voorstelt, de nieuwe tarieven voor
-            teruglevering en de algemene tariefstijging in 2028. Feestdagen tellen als weekenddag. Het besluit is nog niet
-            definitief.
+            Niet meegenomen: de nieuwe tarieven voor teruglevering, de algemene tariefstijging in 2028 en de uitzondering voor een
+            netbeheerder bij wie het grootste deel van het verbruik in de goedkope uren valt (dan vervalt de weging). Het besluit
+            is nog niet definitief.
           </p>
         </div>
       </details>
