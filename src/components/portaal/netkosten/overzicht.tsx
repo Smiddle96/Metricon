@@ -3,7 +3,9 @@
 import { useMemo, useState } from "react";
 import { NAMEN } from "@/lib/netkosten/tarieven-data";
 import { TARIEFJAREN, type Netkosten } from "@/lib/netkosten/rekenen";
-import { kostenPerJaar, reeksenVan, telOp, type NetkostenAansluiting } from "@/lib/netkosten/laden";
+import { kostenPerJaar, reeksenVan, tdtmVan, telOp, telTdtmOp, type NetkostenAansluiting } from "@/lib/netkosten/laden";
+import type { TdtmUitkomst } from "@/lib/netkosten/tdtm";
+import { TdtmBlok } from "./tdtm-blok";
 import { COMPONENT_LABEL, NETVLAK_LABEL, WEEKPIEK_NETVLAKKEN } from "@/lib/netkosten/typen";
 import { KostenGrafieken } from "./kosten-grafieken";
 import { NetgegevensForm } from "./netgegevens-form";
@@ -21,6 +23,7 @@ const HUIDIG_JAAR = Math.min(Math.max(new Date().getFullYear(), TARIEFJAREN[0]),
 
 export function NetkostenOverzicht({ aansluitingen }: { aansluitingen: NetkostenAansluiting[] }) {
   const kosten = useMemo(() => aansluitingen.map(kostenPerJaar), [aansluitingen]);
+  const tdtm = useMemo(() => aansluitingen.map(tdtmVan), [aansluitingen]);
   const compleet = aansluitingen.map((_, i) => kosten[i].some(Boolean));
   const aantalCompleet = compleet.filter(Boolean).length;
 
@@ -40,13 +43,13 @@ export function NetkostenOverzicht({ aansluitingen }: { aansluitingen: Netkosten
           </p>
           <Kerncijfers totalen={totalen} iNu={iNu} iVolgend={iVolgend} />
           <div className="mt-6">
-            <KostenGrafieken jaren={TARIEFJAREN} r={portefeuille} />
+            <KostenGrafieken jaren={TARIEFJAREN} r={portefeuille} tdtm={telTdtmOp(tdtm.filter((_, i) => compleet[i]))} />
           </div>
         </section>
       )}
 
       {aansluitingen.map((a, i) => (
-        <AansluitingKaart key={a.id} a={a} kosten={kosten[i]} iNu={iNu} iVolgend={iVolgend} />
+        <AansluitingKaart key={a.id} a={a} kosten={kosten[i]} tdtm={tdtm[i]} iNu={iNu} iVolgend={iVolgend} />
       ))}
 
       <div className="space-y-1 text-sm text-zacht">
@@ -96,11 +99,13 @@ function Kerncijfers({ totalen, iNu, iVolgend }: { totalen: (number | null)[]; i
 function AansluitingKaart({
   a,
   kosten,
+  tdtm,
   iNu,
   iVolgend,
 }: {
   a: NetkostenAansluiting;
   kosten: (Netkosten | null)[];
+  tdtm: TdtmUitkomst | null;
   iNu: number;
   iVolgend: number | null;
 }) {
@@ -176,7 +181,7 @@ function AansluitingKaart({
             {a.maanden.length < 12 ? ` (${a.maanden.length} maanden)` : ""}: {getal0.format(kwh)} kWh, hoogste piek {getal1.format(piek)} kW.
           </p>
           <div className="mt-4">
-            <KostenGrafieken jaren={TARIEFJAREN} r={reeksenVan(kosten)} compact />
+            <KostenGrafieken jaren={TARIEFJAREN} r={reeksenVan(kosten)} tdtm={tdtm} compact />
           </div>
           <h3 className="mt-6 text-sm font-medium text-tekst">Opbouw per jaar</h3>
           <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Tariefjaar">
@@ -234,7 +239,12 @@ function AansluitingKaart({
               voor een exacte berekening.
             </p>
           )}
-        </>
+                  <div className="mt-8 border-t border-lijn pt-6">
+            <h3 className="text-base font-semibold">Tijdsafhankelijke transporttarieven vanaf 2028</h3>
+            <p className="mb-4 text-sm text-zacht">Schatting van de impact op je netkosten, met je eigen verbruiksprofiel.</p>
+            <TdtmBlok a={a} u={tdtm} />
+          </div>
+</>
       )}
     </section>
   );

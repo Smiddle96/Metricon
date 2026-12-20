@@ -18,8 +18,9 @@ function mooieStap(max: number) {
  * verandering. Stijging in rood, daling in groen (het gaat om kosten).
  */
 export function VerschilStaven({
-  labels,
-  waarden,
+  labels: basisLabels,
+  waarden: basisWaarden,
+  schatting,
   kleur = "#f2b544",
   hoogte = 240,
   opmaak = (v: number) => euro0.format(v),
@@ -35,7 +36,12 @@ export function VerschilStaven({
   asOpmaak?: (v: number) => string;
   eenheid?: string;
   titel: string;
+  /** Extra staaf voor een schatting (gearceerd), met bandbreedte laag-hoog. */
+  schatting?: { label: string; midden: number; laag: number; hoog: number };
 }) {
+  const labels = schatting ? [...basisLabels, schatting.label] : basisLabels;
+  const waarden = schatting ? [...basisWaarden, schatting.midden] : basisWaarden;
+  const iS = schatting ? labels.length - 1 : -1;
   const [ref, W] = useBreedte();
   const [hover, setHover] = useState<number | null>(null);
   const pad = { l: 48, r: 8, t: 40, b: 26 };
@@ -44,7 +50,7 @@ export function VerschilStaven({
   const n = Math.max(1, labels.length);
   const groep = iw / n;
   const bw = Math.min(46, groep * 0.56);
-  const max = Math.max(0, ...waarden.map((v) => v ?? 0));
+  const max = Math.max(0, ...waarden.map((v) => v ?? 0), schatting?.hoog ?? 0);
   const stap = mooieStap(max || 1);
   const top = Math.max(stap, Math.ceil(max / stap) * stap);
   const y = (v: number) => pad.t + ih - (v / top) * ih;
@@ -74,6 +80,12 @@ export function VerschilStaven({
           </g>
         ))}
         <text x={pad.l - 8} y={12} textAnchor="end" fontSize="11" fill="#a9b6ca">{eenheid}</text>
+        <defs>
+          <pattern id={`arcering-${kleur.slice(1)}`} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="6" height="6" fill={kleur} opacity="0.35" />
+            <line x1="0" y1="0" x2="0" y2="6" stroke={kleur} strokeWidth="3" />
+          </pattern>
+        </defs>
         {waarden.map((v, i) =>
           v == null ? null : (
             <g key={labels[i]}>
@@ -83,11 +95,20 @@ export function VerschilStaven({
                 width={bw}
                 height={Math.max(0, pad.t + ih - y(v))}
                 rx="3"
-                fill={kleur}
+                fill={i === iS ? `url(#arcering-${kleur.slice(1)})` : kleur}
+                stroke={i === iS ? kleur : undefined}
+                strokeDasharray={i === iS ? "4 3" : undefined}
                 opacity={hover === null || hover === i ? 1 : 0.55}
               />
+              {i === iS && schatting && (
+                <g stroke="#e9eef5" strokeWidth="1.5">
+                  <line x1={midden(i)} x2={midden(i)} y1={y(schatting.hoog)} y2={y(schatting.laag)} />
+                  <line x1={midden(i) - 6} x2={midden(i) + 6} y1={y(schatting.hoog)} y2={y(schatting.hoog)} />
+                  <line x1={midden(i) - 6} x2={midden(i) + 6} y1={y(schatting.laag)} y2={y(schatting.laag)} />
+                </g>
+              )}
               {toonWaarde && (
-                <text x={midden(i)} y={y(v) - 5} textAnchor="middle" fontSize="10.5" fill="#e9eef5">{kort.format(v)}</text>
+                <text x={midden(i)} y={(i === iS && schatting ? y(schatting.hoog) : y(v)) - 5} textAnchor="middle" fontSize="10.5" fill="#e9eef5">{kort.format(v)}</text>
               )}
             </g>
           ),
@@ -96,9 +117,9 @@ export function VerschilStaven({
           const vorig = i > 0 ? waarden[i - 1] : null;
           if (v == null || vorig == null || vorig === 0) return null;
           const p = (v / vorig - 1) * 100;
-          const tekst = `${p > 0 ? "+" : p < 0 ? "−" : ""}${Math.abs(p) >= 10 ? Math.round(Math.abs(p)) : Math.abs(p).toFixed(1).replace(".", ",")}%`;
+          const tekst = `${i === iS ? "≈" : ""}${p > 0 ? "+" : p < 0 ? "−" : ""}${Math.abs(p) >= 10 ? Math.round(Math.abs(p)) : Math.abs(p).toFixed(1).replace(".", ",")}%`;
           const x = pad.l + i * groep;
-          const yy = Math.min(y(v), y(vorig)) - (toonWaarde ? 24 : 10);
+          const yy = Math.min(y(i === iS && schatting ? schatting.hoog : v), y(vorig)) - (toonWaarde ? 24 : 10);
           const kl = p > 0.05 ? "#f27a6e" : p < -0.05 ? "#7dd3a8" : "#a9b6ca";
           const breed = tekst.length * 6.2 + 10;
           return (
@@ -119,6 +140,9 @@ export function VerschilStaven({
         >
           <p className="font-semibold text-tekst">{labels[hover]}</p>
           <p className="text-tekst/90">{opmaak(waarden[hover]!)}</p>
+          {hover === iS && schatting && (
+            <p className="text-zacht">Bandbreedte {opmaak(schatting.laag)} – {opmaak(schatting.hoog)}</p>
+          )}
           {hover > 0 && waarden[hover - 1] ? (
             <p className="text-zacht">t.o.v. {labels[hover - 1]}: {opmaak(waarden[hover]! - waarden[hover - 1]!)}</p>
           ) : null}

@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import type { Netkostenreeksen } from "@/lib/netkosten/laden";
+import type { Netkostenreeksen, TdtmSom } from "@/lib/netkosten/laden";
 import { KostenGrafieken } from "./kosten-grafieken";
 
-type Antwoord = { jaren: number[]; aantal: number; meegeteld: number; ontbrekend: string[]; reeksen: Netkostenreeksen | null };
+type Antwoord = { jaren: number[]; aantal: number; meegeteld: number; ontbrekend: string[]; reeksen: Netkostenreeksen | null; tdtm?: TdtmSom | null };
 
 const knop = (actief: boolean) =>
   `rounded-md px-3 py-1.5 text-sm transition-colors ${actief ? "bg-accent text-nacht" : "bg-vlak-licht text-zacht hover:text-tekst"}`;
@@ -61,7 +61,7 @@ export function NetkostenBlok({ aansluitingId, aantal }: { aansluitingId: string
         </p>
       ) : (
         <>
-          <KostenGrafieken jaren={huidig.a.jaren} r={huidig.a.reeksen} compact />
+          <KostenGrafieken jaren={huidig.a.jaren} r={huidig.a.reeksen} tdtm={huidig.a.tdtm} compact />
           <p className="mt-4 text-sm text-zacht">
             {portefeuille && huidig.a.ontbrekend.length > 0 && (
               <>

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { isUuid } from "@/lib/beheer/toegang";
-import { kostenPerJaar, laadNetkostenAansluitingen, reeksenVan, telOp } from "@/lib/netkosten/laden";
+import { kostenPerJaar, laadNetkostenAansluitingen, reeksenVan, tdtmVan, telOp, telTdtmOp } from "@/lib/netkosten/laden";
 import { TARIEFJAREN } from "@/lib/netkosten/rekenen";
 
 // Netkosten per tariefjaar voor één aansluiting (?aansluiting=<id>) of de hele
@@ -29,5 +29,6 @@ export async function GET(request: Request) {
     meegeteld: metUitkomst.length,
     ontbrekend: lijst.filter((a) => !metUitkomst.some((x) => x.a.id === a.id)).map((a) => a.naam ?? a.ean),
     reeksen: metUitkomst.length ? telOp(metUitkomst.map((x) => x.r)) : null,
+    tdtm: metUitkomst.length ? telTdtmOp(metUitkomst.map((x) => tdtmVan(x.a))) : null,
   });
 }

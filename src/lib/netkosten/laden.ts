@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { berekenNetkosten, TARIEFJAREN, type MaandVerbruik, type Netkosten } from "./rekenen";
+import { berekenNetkosten, TARIEFJAREN, type Netkosten } from "./rekenen";
+import { schatTdtm, type TdtmMaand, type TdtmUitkomst } from "./tdtm";
 import { isNetbeheerder, isNetvlak, type NetbeheerderCode, type Netvlak } from "./typen";
 
 export type NetkostenAansluiting = {
@@ -13,10 +14,25 @@ export type NetkostenAansluiting = {
   netvlak: Netvlak | null;
   gecontracteerdKw: number | null;
   uitCodeboek: boolean;
-  maanden: MaandVerbruik[];
+  maanden: TdtmMaand[];
+  /** Database levert gewogen pieken (migratie 20261220_tdtm.sql uitgevoerd). */
+  tdtm: boolean;
 };
 
-type MaandRij = { maand: string; afname_kwh: number; afname_laag_kwh: number; piek_kw: number };
+type MaandRij = {
+  maand: string;
+  afname_kwh: number;
+  afname_laag_kwh: number;
+  piek_kw: number;
+  piek_moment?: string;
+  gewogen_piek_kw?: number;
+  gewogen_piek_moment?: string;
+  kwh_f010?: number;
+  kwh_f025?: number;
+  kwh_f058?: number;
+  kwh_f082?: number;
+  kwh_f100?: number;
+};
 
 /** Aansluitingen met netgegevens en verbruik van de laatste 12 maanden (RLS geldt). */
 export async function laadNetkostenAansluitingen(
@@ -50,7 +66,18 @@ export async function laadNetkostenAansluitingen(
           kwh: Number(r.afname_kwh),
           kwhLaag: Number(r.afname_laag_kwh),
           piekKw: Number(r.piek_kw),
+          piekMoment: r.piek_moment ?? null,
+          gewogenPiekKw: Number(r.gewogen_piek_kw ?? NaN),
+          gewogenPiekMoment: r.gewogen_piek_moment ?? null,
+          kwhPerFactor: {
+            f010: Number(r.kwh_f010 ?? 0),
+            f025: Number(r.kwh_f025 ?? 0),
+            f058: Number(r.kwh_f058 ?? 0),
+            f082: Number(r.kwh_f082 ?? 0),
+            f100: Number(r.kwh_f100 ?? 0),
+          },
         })),
+        tdtm: ((rijen ?? []) as MaandRij[]).length > 0 && ((rijen ?? []) as MaandRij[]).every((r) => r.gewogen_piek_kw != null),
       } satisfies NetkostenAansluiting;
     }),
   );
@@ -83,4 +110,25 @@ export function telOp(lijst: Netkostenreeksen[]): Netkostenreeksen {
       return lijst.reduce((s, r) => s + r[sleutel][j]!, 0);
     });
   return { totaal: som("totaal", true), kwMax: som("kwMax", false), kwContract: som("kwContract", false), heeftKwMax: lijst.some((r) => r.heeftKwMax) };
+}
+
+/** Laatste tariefjaar waarvoor deze netbeheerder tarieven heeft: basis voor de schatting 2028. */
+export const BASISJAAR = TARIEFJAREN[TARIEFJAREN.length - 1];
+
+export function tdtmVan(a: NetkostenAansluiting): TdtmUitkomst | null {
+  if (!a.tdtm || !a.netbeheerder || !a.netvlak) return null;
+  return schatTdtm({ netbeheerder: a.netbeheerder, netvlak: a.netvlak, basisjaar: BASISJAAR, maanden: a.maanden, gecontracteerdKw: a.gecontracteerdKw });
+}
+
+export type TdtmSom = { basisjaar: number; nu: number; scenario: { naam: string; totaal: number }[] };
+
+/** Optellen van schattingen; null als er één ontbreekt. */
+export function telTdtmOp(lijst: (TdtmUitkomst | null)[]): TdtmSom | null {
+  if (!lijst.length || lijst.some((x) => !x)) return null;
+  const l = lijst as TdtmUitkomst[];
+  return {
+    basisjaar: l[0].basisjaar,
+    nu: l.reduce((s, x) => s + x.nu, 0),
+    scenario: l[0].scenario.map((sc, i) => ({ naam: sc.naam, totaal: l.reduce((s, x) => s + x.scenario[i].totaal, 0) })),
+  };
 }
