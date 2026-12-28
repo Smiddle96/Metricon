@@ -83,7 +83,7 @@ export default function OverOns() {
       {/* TODO: teamsectie met namen, rollen en foto's zodra die vastliggen */}
 
       <section className="mx-auto max-w-6xl px-5 pt-24">
-        <div className="flex flex-col items-start justify-between gap-6 border-t border-lijn pt-10 md:flex-row md:items-center">
+        <div className="op-donker flex flex-col items-start justify-between gap-6 rounded-xl bg-diep p-8 md:flex-row md:items-center">
           <p className="max-w-xl text-xl font-medium">
             Benieuwd wat Metricon voor jouw meters kost?
           </p>

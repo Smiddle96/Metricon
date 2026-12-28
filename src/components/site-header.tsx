@@ -12,7 +12,7 @@ const links = [
 
 export function SiteHeader() {
   return (
-    <header className="print:hidden border-b border-lijn bg-nacht/95 backdrop-blur sticky top-0 z-30">
+    <header className="op-donker print:hidden border-b border-lijn bg-diep sticky top-0 z-30">
       <div className="site-header-binnen mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-4">
         <Link href="/" aria-label="Metricon, naar de startpagina">
           <Logo />

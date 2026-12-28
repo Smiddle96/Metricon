@@ -70,7 +70,7 @@ export function ChatWidget() {
           onKeyDown={(e) => e.key === "Escape" && sluit()}
           className="flex h-[min(560px,calc(100vh-7rem))] w-[min(380px,calc(100vw-2rem))] flex-col overflow-hidden rounded-xl border border-lijn bg-vlak shadow-[0_12px_40px_-12px_rgba(26,35,54,0.35)]"
         >
-          <header className="flex items-start justify-between gap-3 border-b border-lijn px-4 py-3">
+          <header className="op-donker flex items-start justify-between gap-3 bg-diep px-4 py-3">
             <div>
               <h2 className="font-semibold">Metricon-assistent</h2>
               <p className="text-xs leading-snug text-zacht">

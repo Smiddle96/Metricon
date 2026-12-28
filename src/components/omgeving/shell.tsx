@@ -32,7 +32,7 @@ async function Account() {
 export function OmgevingShell({ children }: { children: ReactNode }) {
   return (
     <div data-omgeving className="w-full min-w-0 flex-1 lg:grid lg:grid-cols-[264px_minmax(0,1fr)]">
-      <aside className="flex flex-col border-b border-lijn bg-diep print:hidden lg:sticky lg:top-[var(--kop-hoogte)] lg:h-[calc(100vh-var(--kop-hoogte))] lg:border-b-0 lg:border-r">
+      <aside className="op-donker flex flex-col border-b border-lijn bg-diep print:hidden lg:sticky lg:top-[var(--kop-hoogte)] lg:h-[calc(100vh-var(--kop-hoogte))] lg:border-b-0 lg:border-r">
         <div className="px-6 pb-2 pt-5">
           <Link href="/portaal" className="text-sm font-medium text-zacht hover:text-tekst">
             Mijn omgeving

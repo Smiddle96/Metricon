@@ -108,7 +108,7 @@ export function PortaalScroll() {
             <div className="rounded-2xl border border-lijn bg-inkt p-2 shadow-[0_30px_80px_-30px_rgba(26,35,54,0.45)]">
               <div className="relative aspect-[16/9] overflow-hidden rounded-lg bg-vlak text-[11px] text-tekst sm:text-xs">
                 {/* bovenbalk */}
-                <div className="flex items-center justify-between border-b border-lijn px-3 py-2">
+                <div className="op-donker flex items-center justify-between bg-diep px-3 py-2">
                   <span className="font-semibold">Metricon dataportal</span>
                   <span className="rounded-full border border-lijn px-2 py-0.5 text-[10px] text-zacht">Voorbeelddata</span>
                 </div>

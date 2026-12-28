@@ -39,9 +39,13 @@
     --color-zacht: #b3bdcf;
     --color-lijn: #35425e;
     --color-accent-tekst: #e9b65b;
+    --color-data: #4fc3e0;
+    --color-terug: #7dd3a8;
+    --color-fout: #f59a90;
     --logo-vlak: #e9b65b;
     --logo-teken: #1a2336;
     --logo-streep: #ffffff;
+    color: var(--color-tekst);
     color-scheme: dark;
   }
 }

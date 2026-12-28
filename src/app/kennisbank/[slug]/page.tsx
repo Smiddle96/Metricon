@@ -97,7 +97,7 @@ export default async function ArtikelPagina({ params }: { params: Promise<{ slug
             </section>
           )}
 
-          <div className="mt-14 rounded-xl border border-lijn bg-vlak p-6">
+          <div className="op-donker mt-14 rounded-xl bg-diep p-6">
             <p className="text-lg font-semibold">Vraag over jouw situatie?</p>
             <p className="mt-2 leading-relaxed text-zacht">
               Vraag een offerte aan of stel je vraag aan de assistent rechtsonder. We kijken met je mee welke meting je nodig hebt.

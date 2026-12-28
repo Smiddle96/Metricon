@@ -19,7 +19,7 @@ Landingspagina voor metricon.nu, later uitgebreid met inloggen.
 
 - Licht als basis, met marine (#1a2336) en amber (#e9b65b) uit het logo. Kleuren staan als variabelen in `src/app/globals.css`; gebruik in componenten en grafieken nooit losse hexcodes voor deze kleuren.
 - Amber (`accent`) is voor knoppen en vlakken, met `text-inkt` erop. Amber als tekst of link: `text-accent-tekst` (leesbaar contrast). In grafieken: `--color-piek`.
-- Donkere vlakken krijgen de klasse `op-donker`; kleuren en logo wisselen dan vanzelf. Spaarzaam gebruiken.
+- Donkere vlakken krijgen de klasse `op-donker`; kleuren en logo wisselen dan vanzelf. In gebruik voor bovenbalk, zijbalk, footer, speerpunten, "Wat er anders is", chatkop en oproepblokken; de pagina zelf blijft licht.
 - Logo: `src/components/logo.tsx` (`Logo`, `Beeldmerk`). Losse bestanden voor extern gebruik in `public/merk/`.
 
 ## Beheer en offertes

@@ -86,9 +86,6 @@ export function Terrein() {
             wolkjes={!smal}
           />
         </Vangnet>
-        <p className="pointer-events-none absolute left-4 top-4 rounded-full border border-lijn bg-nacht/80 px-3 py-1.5 text-xs text-zacht backdrop-blur">
-          {aanraak ? "Tik op een meter voor uitleg" : "Klik op een meter voor uitleg · sleep om te draaien"}
-        </p>
       </div>
 
       <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Kies een meter">

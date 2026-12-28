@@ -143,9 +143,10 @@ export default function Home() {
       {/* Pijlers */}
       <section className="mx-auto max-w-6xl px-5 pt-24">
         <h2 className="sr-only">Waar Metricon voor staat</h2>
-        <div className="grid gap-10 md:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-3">
           {pijlers.map((p) => (
-            <div key={p.titel} className="border-t-2 border-accent pt-5">
+            <div key={p.titel} className="op-donker rounded-xl bg-diep p-6 sm:p-7">
+              <span aria-hidden="true" className="mb-5 block h-1 w-10 rounded-full bg-accent" />
               <h3 className="text-2xl font-semibold tracking-tight">{p.titel}</h3>
               <p className="mt-3 leading-relaxed text-zacht">{p.tekst}</p>
             </div>
