@@ -3,6 +3,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/json-ld";
 import { dienstenSchema, faqSchema } from "@/lib/schema";
 import { Terrein } from "@/components/terrein/terrein";
+import { PaginaKabel } from "@/components/pagina-kabel";
 import { PortaalScroll } from "@/components/portaal-scroll";
 import { PortaalDemo } from "@/components/portaal-demo";
 import { AanvraagForm } from "@/components/aanvraag-form";
@@ -114,8 +115,9 @@ export default function Home() {
       <JsonLd data={dienstenSchema(meters)} />
       <JsonLd data={faqSchema(faqItems)} />
       {/* Hero */}
-      <div className="hero-achtergrond">
-      <section className="mx-auto max-w-6xl px-5 pt-14 sm:pt-20">
+      <PaginaKabel />
+      <div id="start" className="hero-achtergrond scroll-mt-24">
+      <section className="mx-auto w-full max-w-6xl px-5 pt-14 sm:pt-20">
         <div className="grid gap-8 md:grid-cols-[1.25fr_1fr] md:items-end">
           <h1 className="text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.02em] sm:text-[3.6rem]">
             Het meetbedrijf dat snel antwoordt en je data gewoon laat downloaden.
@@ -143,7 +145,7 @@ export default function Home() {
       </div>
 
       {/* Pijlers */}
-      <section className="mx-auto max-w-6xl px-5 pt-24">
+      <section id="speerpunten" className="mx-auto w-full max-w-6xl px-5 pt-24">
         <h2 className="sr-only">Waar Metricon voor staat</h2>
         <div className="grid gap-5 md:grid-cols-3">
           {pijlers.map((p) => (
@@ -157,7 +159,7 @@ export default function Home() {
       </section>
 
       {/* Meters */}
-      <section id="meters" className="mx-auto max-w-6xl scroll-mt-24 px-5 pt-24">
+      <section id="meters" className="mx-auto w-full max-w-6xl scroll-mt-24 px-5 pt-24">
         <h2 className="max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">Welke meters we verzorgen</h2>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-zacht">
           Eén meetbedrijf voor al je meters. Plaatsen, beheren, uitlezen en de
@@ -187,7 +189,7 @@ export default function Home() {
         <PortaalScroll />
       </div>
       <PortaalDemo />
-      <section className="mx-auto max-w-6xl px-5 pt-20">
+      <section className="mx-auto w-full max-w-6xl px-5 pt-20">
         <h2 className="text-xl font-semibold tracking-tight">Verder in het dataportal</h2>
         <dl className="mt-6 grid gap-x-12 gap-y-8 border-t border-lijn pt-8 sm:grid-cols-3">
           {functies.map((f) => (
@@ -200,7 +202,7 @@ export default function Home() {
       </section>
 
       {/* Verschil */}
-      <section className="mt-24 op-donker zeshoek-patroon bg-diep py-20 text-tekst">
+      <section id="verschil" className="scroll-mt-16 mt-24 op-donker zeshoek-patroon bg-diep py-20 text-tekst">
         <div className="mx-auto max-w-6xl px-5">
           <h2 className="max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">
             Wat er anders is bij Metricon
@@ -227,7 +229,7 @@ export default function Home() {
       </section>
 
       {/* Overstappen */}
-      <section id="overstappen" className="mx-auto max-w-6xl scroll-mt-24 px-5 pt-24">
+      <section id="overstappen" className="mx-auto w-full max-w-6xl scroll-mt-24 px-5 pt-24">
         <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Zo stap je over</h2>
         <ol className="mt-10 grid gap-8 md:grid-cols-4">
           {stappen.map((s, i) => (
@@ -241,7 +243,7 @@ export default function Home() {
       </section>
 
       {/* FAQ */}
-      <section id="vragen" className="mx-auto max-w-3xl scroll-mt-24 px-5 pt-24">
+      <section id="vragen" className="mx-auto w-full max-w-3xl scroll-mt-24 px-5 pt-24">
         <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Veelgestelde vragen</h2>
         <div className="mt-8 divide-y divide-lijn border-y border-lijn">
           {faqItems.map((item) => (
@@ -261,7 +263,7 @@ export default function Home() {
       </section>
 
       {/* Offerte */}
-      <section id="offerte" className="mx-auto max-w-6xl scroll-mt-24 px-5 pt-24">
+      <section id="offerte" className="mx-auto w-full max-w-6xl scroll-mt-24 px-5 pt-24">
         <div className="grid gap-12 md:grid-cols-[1fr_1.5fr]">
           <div>
             <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Offerte aanvragen</h2>

@@ -29,7 +29,7 @@ const principes = [
 export default function OverOns() {
   return (
     <>
-      <section className="mx-auto max-w-6xl px-5 pt-14 sm:pt-20">
+      <section className="mx-auto w-full max-w-6xl px-5 pt-14 sm:pt-20">
         <h1 className="max-w-3xl text-[2.4rem] font-semibold leading-[1.08] tracking-[-0.02em] sm:text-5xl">
           We vinden dat meetdata je moet helpen beslissen, niet alleen je
           factuur moet onderbouwen.
@@ -53,7 +53,7 @@ export default function OverOns() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 pt-24">
+      <section className="mx-auto w-full max-w-6xl px-5 pt-24">
         <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Waar we voor staan</h2>
         <dl className="mt-10 grid gap-10 border-t border-lijn pt-10 md:grid-cols-3">
           {principes.map((p) => (
@@ -65,7 +65,7 @@ export default function OverOns() {
         </dl>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 pt-24">
+      <section className="mx-auto w-full max-w-6xl px-5 pt-24">
         <div className="rounded-xl border border-lijn bg-vlak p-8 text-tekst sm:p-12">
           <h2 className="max-w-2xl text-2xl font-semibold tracking-tight sm:text-3xl">
             Eén aanspreekpunt voor al je meters
@@ -82,7 +82,7 @@ export default function OverOns() {
 
       {/* TODO: teamsectie met namen, rollen en foto's zodra die vastliggen */}
 
-      <section className="mx-auto max-w-6xl px-5 pt-24">
+      <section className="mx-auto w-full max-w-6xl px-5 pt-24">
         <div className="op-donker flex flex-col items-start justify-between gap-6 rounded-xl bg-diep p-8 md:flex-row md:items-center">
           <p className="max-w-xl text-xl font-medium">
             Benieuwd wat Metricon voor jouw meters kost?

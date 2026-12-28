@@ -77,7 +77,7 @@ export function PortaalDemo() {
   const zichtbaar = profielen.filter((p) => !verborgen.includes(p.sleutel));
 
   return (
-    <section aria-labelledby="demo-kop" className="mx-auto max-w-6xl px-5 pt-20">
+    <section id="demo" aria-labelledby="demo-kop" className="mx-auto w-full max-w-6xl px-5 pt-20">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="max-w-2xl">
           <h2 id="demo-kop" className="text-3xl font-semibold tracking-tight sm:text-4xl">Probeer het dataportaal</h2>
