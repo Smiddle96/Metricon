@@ -21,7 +21,7 @@ export function VerschilStaven({
   labels: basisLabels,
   waarden: basisWaarden,
   schatting,
-  kleur = "#f2b544",
+  kleur = "var(--color-piek)",
   hoogte = 240,
   opmaak = (v: number) => euro0.format(v),
   asOpmaak = (v: number) => kort.format(v),
@@ -78,13 +78,13 @@ export function VerschilStaven({
       >
         {ticks.map((v) => (
           <g key={v}>
-            <line x1={pad.l} x2={pad.l + iw} y1={y(v)} y2={y(v)} stroke={v === 0 ? "#5a6b86" : "#2e4062"} />
-            <text x={pad.l - 8} y={y(v) + 4} textAnchor="end" fontSize="11" fill="#a9b6ca">{asOpmaak(v)}</text>
+            <line x1={pad.l} x2={pad.l + iw} y1={y(v)} y2={y(v)} stroke={v === 0 ? "var(--color-as)" : "var(--color-lijn)"} />
+            <text x={pad.l - 8} y={y(v) + 4} textAnchor="end" fontSize="11" fill="var(--color-zacht)">{asOpmaak(v)}</text>
           </g>
         ))}
-        <text x={4} y={12} textAnchor="start" fontSize="11" fill="#a9b6ca">{eenheid}</text>
+        <text x={4} y={12} textAnchor="start" fontSize="11" fill="var(--color-zacht)">{eenheid}</text>
         <defs>
-          <pattern id={`arcering-${kleur.slice(1)}`} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <pattern id={`arcering-${kleur.replace(/[^a-z0-9]/gi, "")}`} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
             <rect width="6" height="6" fill={kleur} opacity="0.35" />
             <line x1="0" y1="0" x2="0" y2="6" stroke={kleur} strokeWidth="3" />
           </pattern>
@@ -98,20 +98,20 @@ export function VerschilStaven({
                 width={bw}
                 height={Math.max(0, pad.t + ih - y(v))}
                 rx="3"
-                fill={i === iS ? `url(#arcering-${kleur.slice(1)})` : kleur}
+                fill={i === iS ? `url(#arcering-${kleur.replace(/[^a-z0-9]/gi, "")})` : kleur}
                 stroke={i === iS ? kleur : undefined}
                 strokeDasharray={i === iS ? "4 3" : undefined}
                 opacity={hover === null || hover === i ? 1 : 0.55}
               />
               {i === iS && schatting && (
-                <g stroke="#e9eef5" strokeWidth="1.5">
+                <g stroke="var(--color-tekst)" strokeWidth="1.5">
                   <line x1={midden(i)} x2={midden(i)} y1={y(schatting.hoog)} y2={y(schatting.laag)} />
                   <line x1={midden(i) - 6} x2={midden(i) + 6} y1={y(schatting.hoog)} y2={y(schatting.hoog)} />
                   <line x1={midden(i) - 6} x2={midden(i) + 6} y1={y(schatting.laag)} y2={y(schatting.laag)} />
                 </g>
               )}
               {toonWaarde && (
-                <text x={midden(i)} y={(i === iS && schatting ? y(schatting.hoog) : y(v)) - 5} textAnchor="middle" fontSize="10.5" fill="#e9eef5">{labelOpmaak(v)}</text>
+                <text x={midden(i)} y={(i === iS && schatting ? y(schatting.hoog) : y(v)) - 5} textAnchor="middle" fontSize="10.5" fill="var(--color-tekst)">{labelOpmaak(v)}</text>
               )}
             </g>
           ),
@@ -125,17 +125,17 @@ export function VerschilStaven({
           const tekst = `${i === iS ? "≈" : ""}${p > 0 ? "+" : p < 0 ? "−" : ""}${Math.abs(p) >= 10 ? Math.round(Math.abs(p)) : Math.abs(p).toFixed(1).replace(".", ",")}%`;
           const x = pad.l + i * groep;
           const yy = Math.min(y(i === iS && schatting ? schatting.hoog : v), y(vorig)) - (toonWaarde ? 24 : 10);
-          const kl = p > 0.05 ? "#f27a6e" : p < -0.05 ? "#7dd3a8" : "#a9b6ca";
+          const kl = p > 0.05 ? "var(--color-fout)" : p < -0.05 ? "var(--color-terug)" : "var(--color-zacht)";
           const breed = tekst.length * 6.2 + 10;
           return (
             <g key={`p-${labels[i]}`}>
-              <rect x={x - breed / 2} y={Math.max(2, yy - 11)} width={breed} height={16} rx="8" fill="#172338" stroke={kl} strokeOpacity="0.6" />
+              <rect x={x - breed / 2} y={Math.max(2, yy - 11)} width={breed} height={16} rx="8" fill="var(--color-vlak)" stroke={kl} strokeOpacity="0.6" />
               <text x={x} y={Math.max(2, yy - 11) + 11.5} textAnchor="middle" fontSize="10.5" fontWeight="600" fill={kl}>{tekst}</text>
             </g>
           );
         })}
         {labels.map((l, i) => (
-          <text key={l} x={midden(i)} y={hoogte - 8} textAnchor="middle" fontSize="11" fill="#a9b6ca">{l}</text>
+          <text key={l} x={midden(i)} y={hoogte - 8} textAnchor="middle" fontSize="11" fill="var(--color-zacht)">{l}</text>
         ))}
       </svg>
       {hover !== null && waarden[hover] != null && (

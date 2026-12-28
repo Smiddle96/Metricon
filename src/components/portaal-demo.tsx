@@ -68,9 +68,9 @@ export function PortaalDemo() {
 
   const profielen = data
     ? [
-        { sleutel: "jaar", naam: "Gemiddelde week van het jaar", kleur: "#a9b6ca", stippel: true, waarden: data.profielJaar },
-        { sleutel: "feb", naam: "Gemiddelde week februari", kleur: "#4fc3e0", waarden: data.profielFeb },
-        { sleutel: "week", naam: "Week 7", kleur: "#f2b544", waarden: data.profielWeek },
+        { sleutel: "jaar", naam: "Gemiddelde week van het jaar", kleur: "var(--color-zacht)", stippel: true, waarden: data.profielJaar },
+        { sleutel: "feb", naam: "Gemiddelde week februari", kleur: "var(--color-data)", waarden: data.profielFeb },
+        { sleutel: "week", naam: "Week 7", kleur: "var(--color-piek)", waarden: data.profielWeek },
       ]
     : [];
   const wissel = (k: string) => setVerborgen((v) => (v.includes(k) ? v.filter((x) => x !== k) : [...v, k]));
@@ -133,7 +133,7 @@ export function PortaalDemo() {
                     ))}
                   </div>
                 </div>
-                <Legenda items={[{ naam: "Afname", kleur: "#4fc3e0" }, { naam: "Teruglevering", kleur: "#7dd3a8" }]} />
+                <Legenda items={[{ naam: "Afname", kleur: "var(--color-data)" }, { naam: "Teruglevering", kleur: "var(--color-terug)" }]} />
               </div>
               <MeetGrafiek punten={punten} periode="week" resolutie={interval} />
             </>
@@ -176,7 +176,7 @@ export function PortaalDemo() {
                 reeksen={[
                   {
                     naam: "kW-max",
-                    kleur: "#4fc3e0",
+                    kleur: "var(--color-data)",
                     waarden: data.kwMax,
                     extra: data.kwMaxMoment.map((m) => (m ? `op ${tijdstip.format(new Date(m))}` : null)),
                   },

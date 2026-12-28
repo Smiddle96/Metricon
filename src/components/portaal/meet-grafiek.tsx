@@ -105,28 +105,28 @@ export function MeetGrafiek({ punten, periode, resolutie }: Props) {
       >
         <defs>
           <linearGradient id="afname-vlak" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#4fc3e0" stopOpacity="0.4" />
-            <stop offset="100%" stopColor="#4fc3e0" stopOpacity="0.02" />
+            <stop offset="0%" stopColor="var(--color-data)" stopOpacity="0.4" />
+            <stop offset="100%" stopColor="var(--color-data)" stopOpacity="0.02" />
           </linearGradient>
         </defs>
         {ticks.map((v) => (
           <g key={v}>
-            <line x1={pad.l} x2={pad.l + iw} y1={y(v)} y2={y(v)} stroke={v === 0 ? "#5a6b86" : "#2a3a55"} />
-            <text x={pad.l - 8} y={y(v) + 4} textAnchor="end" fontSize="11" fill="#9aa9bf">
+            <line x1={pad.l} x2={pad.l + iw} y1={y(v)} y2={y(v)} stroke={v === 0 ? "var(--color-as)" : "var(--color-lijn)"} />
+            <text x={pad.l - 8} y={y(v) + 4} textAnchor="end" fontSize="11" fill="var(--color-zacht)">
               {getal.format(Math.abs(v))}
             </text>
           </g>
         ))}
-        <text x={pad.l - 8} y={12} textAnchor="end" fontSize="11" fill="#9aa9bf">{eenheid}</text>
+        <text x={pad.l - 8} y={12} textAnchor="end" fontSize="11" fill="var(--color-zacht)">{eenheid}</text>
 
         {lijn ? (
           <>
             <path d={`${lijnOp} L${pad.l + iw} ${y(0)} L${pad.l} ${y(0)} Z`} fill="url(#afname-vlak)" />
-            <path d={lijnOp} fill="none" stroke="#4fc3e0" strokeWidth="1.5" strokeLinejoin="round" />
+            <path d={lijnOp} fill="none" stroke="var(--color-data)" strokeWidth="1.5" strokeLinejoin="round" />
             {maxNeer > 0 && (
               <>
-                <path d={`${lijnNeer} L${pad.l + iw} ${y(0)} L${pad.l} ${y(0)} Z`} fill="#7dd3a8" fillOpacity="0.25" />
-                <path d={lijnNeer} fill="none" stroke="#7dd3a8" strokeWidth="1.2" />
+                <path d={`${lijnNeer} L${pad.l + iw} ${y(0)} L${pad.l} ${y(0)} Z`} fill="var(--color-terug)" fillOpacity="0.25" />
+                <path d={lijnNeer} fill="none" stroke="var(--color-terug)" strokeWidth="1.2" />
               </>
             )}
           </>
@@ -139,7 +139,7 @@ export function MeetGrafiek({ punten, periode, resolutie }: Props) {
                 width={Math.max(1, bw * 0.64)}
                 height={Math.max(0, y(0) - y(op[i]))}
                 rx={Math.min(3, bw * 0.1)}
-                fill="#4fc3e0"
+                fill="var(--color-data)"
                 fillOpacity={hover === null || hover === i ? 0.9 : 0.45}
               />
               {neer[i] > 0 && (
@@ -148,7 +148,7 @@ export function MeetGrafiek({ punten, periode, resolutie }: Props) {
                   y={y(0)}
                   width={Math.max(1, bw * 0.64)}
                   height={Math.max(0, y(-neer[i]) - y(0))}
-                  fill="#7dd3a8"
+                  fill="var(--color-terug)"
                   fillOpacity={hover === null || hover === i ? 0.9 : 0.45}
                 />
               )}
@@ -158,19 +158,19 @@ export function MeetGrafiek({ punten, periode, resolutie }: Props) {
 
         {kwartier && punten.length > 0 && (
           <g>
-            <circle cx={x(piekI) + bw / 2} cy={y(op[piekI])} r="5" fill="#f2b544" />
-            <circle cx={x(piekI) + bw / 2} cy={y(op[piekI])} r="10" fill="none" stroke="#f2b544" strokeOpacity="0.6" />
+            <circle cx={x(piekI) + bw / 2} cy={y(op[piekI])} r="5" fill="var(--color-piek)" />
+            <circle cx={x(piekI) + bw / 2} cy={y(op[piekI])} r="10" fill="none" stroke="var(--color-piek)" strokeOpacity="0.6" />
           </g>
         )}
 
         {labels.map((l) => (
-          <text key={l.i} x={x(l.i) + (lijn ? 0 : bw / 2)} y={H - 12} textAnchor="middle" fontSize="11" fill="#9aa9bf">
+          <text key={l.i} x={x(l.i) + (lijn ? 0 : bw / 2)} y={H - 12} textAnchor="middle" fontSize="11" fill="var(--color-zacht)">
             {l.tekst}
           </text>
         ))}
 
         {hover !== null && (
-          <line x1={x(hover) + bw / 2} x2={x(hover) + bw / 2} y1={pad.t} y2={pad.t + ih} stroke="#e9eef5" strokeOpacity="0.35" />
+          <line x1={x(hover) + bw / 2} x2={x(hover) + bw / 2} y1={pad.t} y2={pad.t + ih} stroke="var(--color-tekst)" strokeOpacity="0.35" />
         )}
       </svg>
 
@@ -189,7 +189,7 @@ export function MeetGrafiek({ punten, periode, resolutie }: Props) {
             </p>
           )}
           {!kwartier && (
-            <p className="text-accent">
+            <p className="text-accent-tekst">
               Piek {getal.format(h.piek_kw)} kW
             </p>
           )}

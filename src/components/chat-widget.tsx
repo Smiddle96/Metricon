@@ -68,7 +68,7 @@ export function ChatWidget() {
           role="dialog"
           aria-label="Chat met de Metricon-assistent"
           onKeyDown={(e) => e.key === "Escape" && sluit()}
-          className="flex h-[min(560px,calc(100vh-7rem))] w-[min(380px,calc(100vw-2rem))] flex-col overflow-hidden rounded-xl border border-lijn bg-vlak shadow-[0_12px_40px_-12px_rgba(0,0,0,0.6)]"
+          className="flex h-[min(560px,calc(100vh-7rem))] w-[min(380px,calc(100vw-2rem))] flex-col overflow-hidden rounded-xl border border-lijn bg-vlak shadow-[0_12px_40px_-12px_rgba(26,35,54,0.35)]"
         >
           <header className="flex items-start justify-between gap-3 border-b border-lijn px-4 py-3">
             <div>
@@ -94,7 +94,7 @@ export function ChatWidget() {
                 <p
                   className={
                     b.van === "bezoeker"
-                      ? "max-w-[85%] rounded-lg rounded-br-sm bg-accent px-3 py-2 text-sm text-nacht"
+                      ? "max-w-[85%] rounded-lg rounded-br-sm bg-accent px-3 py-2 text-sm text-inkt"
                       : "max-w-[85%] rounded-lg rounded-bl-sm bg-nacht px-3 py-2 text-sm leading-relaxed"
                   }
                 >
@@ -143,7 +143,7 @@ export function ChatWidget() {
             <button
               type="submit"
               disabled={bezig || !invoer.trim()}
-              className="rounded-md bg-accent px-3 py-2 text-sm font-medium text-nacht disabled:opacity-50"
+              className="rounded-md bg-accent px-3 py-2 text-sm font-medium text-inkt disabled:opacity-50"
             >
               Versturen
             </button>
@@ -156,7 +156,7 @@ export function ChatWidget() {
         type="button"
         onClick={() => (open ? sluit() : setOpen(true))}
         aria-expanded={open}
-        className="flex items-center gap-2 rounded-full bg-accent px-4 py-3 text-sm font-medium text-nacht ring-1 ring-tekst/20 shadow-[0_8px_24px_-8px_rgba(242,181,68,0.35)] hover:bg-accent-licht"
+        className="flex items-center gap-2 rounded-full bg-accent px-4 py-3 text-sm font-medium text-inkt ring-1 ring-tekst/20 shadow-[0_8px_24px_-8px_rgba(26,35,54,0.45)] hover:bg-accent-licht"
       >
         <svg viewBox="0 0 20 20" className="h-4 w-4" aria-hidden="true" fill="none">
           <path d="M3 4h14v9H8l-4 3v-3H3z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />

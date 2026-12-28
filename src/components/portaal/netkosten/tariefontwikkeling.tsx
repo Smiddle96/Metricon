@@ -13,7 +13,7 @@ const COMPONENTEN: Component[] = ["kwMax", "kwContract", "kwhNormaal", "kwhLaag"
 const VOLGORDE: NetbeheerderCode[] = ["liander", "enexis", "stedin", "westland", "coteq", "rendo", "enduris"];
 
 const knop = (actief: boolean) =>
-  `rounded-md px-3 py-1.5 text-sm transition-colors ${actief ? "bg-accent text-nacht" : "bg-vlak-licht text-zacht hover:text-tekst"}`;
+  `rounded-md px-3 py-1.5 text-sm transition-colors ${actief ? "bg-accent text-inkt" : "bg-vlak-licht text-zacht hover:text-tekst"}`;
 
 function opmaakVoor(c: Component) {
   const decimalen = c === "kwhNormaal" || c === "kwhLaag" ? 4 : 2;
@@ -196,7 +196,7 @@ export function Tariefontwikkeling() {
                 {Object.entries(BRONNEN[nb]!).map(([j, url], i) => (
                   <span key={j}>
                     {i > 0 && ", "}
-                    <a href={url} className="text-accent hover:underline" rel="noopener noreferrer" target="_blank">{j}</a>
+                    <a href={url} className="text-accent-tekst hover:underline" rel="noopener noreferrer" target="_blank">{j}</a>
                   </span>
                 ))}
               </li>

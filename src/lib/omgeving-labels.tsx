@@ -8,12 +8,12 @@ export const VERMOGENSKLASSE: Record<string, string> = {
 };
 export const AANSLUITING_STATUS: Record<string, { label: string; kleur: string }> = {
   aangevraagd: { label: "Aangevraagd", kleur: "text-zacht border-lijn" },
-  in_overdracht: { label: "In overdracht", kleur: "text-accent border-accent/40" },
+  in_overdracht: { label: "In overdracht", kleur: "text-accent-tekst border-accent/40" },
   actief: { label: "Actief", kleur: "text-terug border-terug/40" },
   opgezegd: { label: "Opgezegd", kleur: "text-zacht border-lijn" },
 };
 export const CONTRACT_STATUS: Record<string, { label: string; kleur: string }> = {
-  getekend: { label: "Getekend", kleur: "text-accent border-accent/40" },
+  getekend: { label: "Getekend", kleur: "text-accent-tekst border-accent/40" },
   actief: { label: "Actief", kleur: "text-terug border-terug/40" },
   beeindigd: { label: "Beëindigd", kleur: "text-zacht border-lijn" },
 };

@@ -101,7 +101,7 @@ export function CongestieAnalyse({ aansluitingen }: { aansluitingen: Aansluiting
                 setRichting(r);
                 setGrensInvoer(null);
               }}
-              className={`rounded-md px-3 py-1.5 text-sm ${richting === r ? "bg-accent text-nacht" : "bg-vlak-licht text-zacht hover:text-tekst"}`}
+              className={`rounded-md px-3 py-1.5 text-sm ${richting === r ? "bg-accent text-inkt" : "bg-vlak-licht text-zacht hover:text-tekst"}`}
             >
               {r === "afname" ? "Afname" : "Teruglevering"}
             </button>
@@ -116,7 +116,7 @@ export function CongestieAnalyse({ aansluitingen }: { aansluitingen: Aansluiting
               onChange={(e) => setGrensInvoer(e.target.value)}
               inputMode="decimal"
               placeholder="bijv. 125"
-              className="w-28 rounded-md border border-lijn bg-nacht px-3 py-1.5 text-tekst focus:border-accent focus:outline-none"
+              className="w-28 rounded-md border border-lijn bg-nacht px-3 py-1.5 text-tekst focus:border-accent-tekst focus:outline-none"
             />
           </label>
           <p className="text-xs text-zacht">
@@ -126,12 +126,12 @@ export function CongestieAnalyse({ aansluitingen }: { aansluitingen: Aansluiting
                 : `Vul een grens in, of het gecontracteerd vermogen voor ${richting}. `
               : "Eigen grens. "}
             {grensInvoer == null && (
-              <Link href="/portaal/netkosten/aansluitingen" className="text-accent hover:underline">
+              <Link href="/portaal/netkosten/aansluitingen" className="text-accent-tekst hover:underline">
                 Gegevens per aansluiting wijzigen
               </Link>
             )}
             {grensInvoer != null && (
-              <button type="button" onClick={() => setGrensInvoer(null)} className="text-accent hover:underline">
+              <button type="button" onClick={() => setGrensInvoer(null)} className="text-accent-tekst hover:underline">
                 Terug naar gecontracteerd vermogen
               </button>
             )}
@@ -177,13 +177,13 @@ function Resultaat({
   const basis = grens ?? piek;
   const gelijktijdigheid = aantal > 1 && a.somIndividuelePieken ? piek / a.somIndividuelePieken : null;
 
-  const kaart = "rounded-lg border-t-2 border-t-accent/70 bg-nacht/40 p-4";
+  const kaart = "rounded-lg border-t-2 border-t-accent/70 bg-vlak p-4";
   return (
     <div className="space-y-8">
       <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div className={kaart}>
           <dt className="text-sm text-zacht">Hoogste piek {richting} {jaar}</dt>
-          <dd className="mt-1 text-2xl font-semibold tabular-nums text-accent">{getal1.format(piek)} kW</dd>
+          <dd className="mt-1 text-2xl font-semibold tabular-nums text-accent-tekst">{getal1.format(piek)} kW</dd>
           <dd className="text-xs text-zacht">{a.piekMoment ? moment.format(new Date(a.piekMoment)) : ""}</dd>
         </div>
         <div className={kaart}>
@@ -225,9 +225,9 @@ function Resultaat({
         <p className="mb-3 text-sm text-zacht">Alle kwartieren van {jaar}, gesorteerd van hoog naar laag. Waar de lijn onder de grens ligt, is er ruimte.</p>
         <LijnGrafiek
           reeksen={[
-            { naam: "Vermogen", kleur: "#f2b544", waarden: dk },
-            ...(grens != null ? [{ naam: "Grens", kleur: "#f27a6e", waarden: dk.map(() => grens), stippel: true }] : []),
-            ...(capaciteit != null && richting === "afname" ? [{ naam: "Aansluitcapaciteit", kleur: "#4fc3e0", waarden: dk.map(() => capaciteit), stippel: true }] : []),
+            { naam: "Vermogen", kleur: "var(--color-piek)", waarden: dk },
+            ...(grens != null ? [{ naam: "Grens", kleur: "var(--color-fout)", waarden: dk.map(() => grens), stippel: true }] : []),
+            ...(capaciteit != null && richting === "afname" ? [{ naam: "Aansluitcapaciteit", kleur: "var(--color-data)", waarden: dk.map(() => capaciteit), stippel: true }] : []),
           ]}
           eenheid="kW"
           labels={[0, 40, 80, 120, 160, 200].map((i) => ({ i, tekst: `${i / 2}%` }))}
@@ -236,9 +236,9 @@ function Resultaat({
         />
         <Legenda
           items={[
-            { naam: "Vermogen", kleur: "#f2b544" },
-            ...(grens != null ? [{ naam: "Grens", kleur: "#f27a6e", stippel: true }] : []),
-            ...(capaciteit != null && richting === "afname" ? [{ naam: "Aansluitcapaciteit", kleur: "#4fc3e0", stippel: true }] : []),
+            { naam: "Vermogen", kleur: "var(--color-piek)" },
+            ...(grens != null ? [{ naam: "Grens", kleur: "var(--color-fout)", stippel: true }] : []),
+            ...(capaciteit != null && richting === "afname" ? [{ naam: "Aansluitcapaciteit", kleur: "var(--color-data)", stippel: true }] : []),
           ]}
         />
         <div className="-mx-5 mt-4 overflow-x-auto sm:mx-0">
@@ -274,13 +274,13 @@ function Resultaat({
         <StaafGrafiek
           categorieen={a.maanden.map((m) => MAANDEN[m.maand - 1])}
           reeksen={[
-            { naam: "Hoogste piek", kleur: "#f2b544", waarden: a.maanden.map((m) => m.piek), extra: a.maanden.map((m) => moment.format(new Date(m.piek_moment))) },
-            { naam: "Gemiddeld", kleur: "#4fc3e0", waarden: a.maanden.map((m) => m.gemiddeld) },
+            { naam: "Hoogste piek", kleur: "var(--color-piek)", waarden: a.maanden.map((m) => m.piek), extra: a.maanden.map((m) => moment.format(new Date(m.piek_moment))) },
+            { naam: "Gemiddeld", kleur: "var(--color-data)", waarden: a.maanden.map((m) => m.gemiddeld) },
           ]}
           eenheid="kW"
           hoogte={240}
         />
-        <Legenda items={[{ naam: "Hoogste piek", kleur: "#f2b544" }, { naam: "Gemiddeld vermogen", kleur: "#4fc3e0" }]} />
+        <Legenda items={[{ naam: "Hoogste piek", kleur: "var(--color-piek)" }, { naam: "Gemiddeld vermogen", kleur: "var(--color-data)" }]} />
         <div className="-mx-5 mt-4 overflow-x-auto sm:mx-0">
           <table className="w-full min-w-[720px] text-right text-sm tabular-nums">
             <caption className="sr-only">Pieken en overschrijdingen per maand</caption>
@@ -334,7 +334,7 @@ function Resultaat({
                 type="button"
                 aria-pressed={heat === h}
                 onClick={() => setHeat(h)}
-                className={`rounded-md px-3 py-1.5 text-sm ${heat === h ? "bg-accent text-nacht" : "bg-vlak-licht text-zacht hover:text-tekst"}`}
+                className={`rounded-md px-3 py-1.5 text-sm ${heat === h ? "bg-accent text-inkt" : "bg-vlak-licht text-zacht hover:text-tekst"}`}
               >
                 {h === "piek" ? "Hoogste" : "Gemiddeld"}
               </button>
@@ -363,7 +363,7 @@ function Resultaat({
                     return (
                       <td
                         key={u}
-                        className="h-6 rounded-[3px] font-medium text-nacht"
+                        className="h-6 rounded-[3px] font-medium text-inkt"
                         style={{ background: benuttingKleur(v / basis) }}
                         title={`${naam}, ${String(u).padStart(2, "0")}:00–${String(u + 1).padStart(2, "0")}:00: ${getal1.format(v)} kW (${getal0.format((v / basis) * 100)}%)`}
                       >

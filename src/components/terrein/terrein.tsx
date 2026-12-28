@@ -114,7 +114,7 @@ export function Terrein() {
       <div aria-live="polite" className={smal ? "" : "sr-only"}>
         {actief && (
           <div className="mt-4 rounded-xl border border-accent/40 bg-vlak p-4">
-            <p className="text-xs text-accent">{actief.plek}</p>
+            <p className="text-xs text-accent-tekst">{actief.plek}</p>
             <p className="mt-0.5 font-semibold">{actief.soort}</p>
             <p className="mt-2 text-sm leading-relaxed text-zacht">{actief.tekst}</p>
           </div>

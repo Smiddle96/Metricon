@@ -87,7 +87,7 @@ export function NetkostenOverzicht({ aansluitingen }: { aansluitingen: Netkosten
                       <td className="px-3 py-2">{heeft ? euro0.format(som("kwh")) : "–"}</td>
                       <td className="px-3 py-2 font-medium">{heeft ? euro0.format(som("totaal")) : "–"}</td>
                       <td className="px-3 py-2">
-                        <button type="button" onClick={() => setGekozen([a.id])} className="text-accent hover:underline">Bekijk</button>
+                        <button type="button" onClick={() => setGekozen([a.id])} className="text-accent-tekst hover:underline">Bekijk</button>
                       </td>
                     </tr>
                   );
@@ -129,12 +129,12 @@ function Kerncijfers({ maanden }: { maanden: MaandKosten[] }) {
         <dt className="text-sm text-zacht">
           {maandKort.format(new Date(maanden[0].maand))} t/m {maandKort.format(new Date(maanden[maanden.length - 1].maand))}
         </dt>
-        <dd className="mt-1 text-2xl font-semibold tabular-nums text-accent">{euro0.format(totaal)}</dd>
+        <dd className="mt-1 text-2xl font-semibold tabular-nums text-accent-tekst">{euro0.format(totaal)}</dd>
         <dd className="text-xs text-zacht">{maanden.length} maanden</dd>
       </div>
       <div className="rounded-lg border-t-2 border-t-accent/70 bg-nacht/40 p-4">
         <dt className="text-sm text-zacht">Gemiddeld per maand</dt>
-        <dd className="mt-1 text-2xl font-semibold tabular-nums text-accent">{euro0.format(totaal / maanden.length)}</dd>
+        <dd className="mt-1 text-2xl font-semibold tabular-nums text-accent-tekst">{euro0.format(totaal / maanden.length)}</dd>
       </div>
       <div className="rounded-lg border-t-2 border-t-accent/70 bg-nacht/40 p-4">
         <dt className="text-sm text-zacht">Per kalenderjaar</dt>

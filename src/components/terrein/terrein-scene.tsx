@@ -7,24 +7,24 @@ import * as THREE from "three";
 import { meters, type MeterId, type MeterInfo } from "./meters";
 
 const KLEUR = {
-  plaat: "#24385c",
-  plaatRand: "#1a2a47",
-  pad: "#2d4470",
-  gebouw: "#2b3f63",
-  gebouwDak: "#36507b",
-  raam: "#7fd3ea",
-  hal: "#2e4369",
-  band: "#3c5480",
-  machine: "#4a6290",
-  product: "#9aa9bf",
-  paneel: "#2f73b0",
+  plaat: "#dde2eb",
+  plaatRand: "#1a2336",
+  pad: "#c3cad7",
+  gebouw: "#f4f6fa",
+  gebouwDak: "#1a2336",
+  raam: "#5fb4cf",
+  hal: "#eef1f6",
+  band: "#8e9ab0",
+  machine: "#34435f",
+  product: "#e9b65b",
+  paneel: "#24518a",
   paneelRand: "#9aa9bf",
-  turbine: "#dfe6f0",
-  boom: "#1f5246",
-  kabel: "#2a3b59",
-  data: "#4fc3e0",
-  meter: "#f2b544",
-  kast: "#2a3346",
+  turbine: "#ffffff",
+  boom: "#4f9474",
+  kabel: "#7b879c",
+  data: "#0f8fb8",
+  meter: "#eda92f",
+  kast: "#1a2336",
 };
 
 type SceneProps = {
@@ -94,17 +94,17 @@ function Gebouw({ pos, maat }: { pos: [number, number]; maat: [number, number, n
           <mesh position={[r.x, r.y, d / 2 + 0.005]}>
             <planeGeometry args={[0.26, 0.3]} />
             <meshStandardMaterial
-              color={r.aan ? KLEUR.raam : "#20324f"}
+              color={r.aan ? KLEUR.raam : "#aab5c7"}
               emissive={r.aan ? KLEUR.raam : "#000"}
-              emissiveIntensity={r.aan ? 0.55 : 0}
+              emissiveIntensity={r.aan ? 0.15 : 0}
             />
           </mesh>
           <mesh position={[b / 2 + 0.005, r.y, r.x * (d / b)]} rotation-y={Math.PI / 2}>
             <planeGeometry args={[0.26, 0.3]} />
             <meshStandardMaterial
-              color={r.aan ? KLEUR.raam : "#20324f"}
+              color={r.aan ? KLEUR.raam : "#aab5c7"}
               emissive={r.aan ? KLEUR.raam : "#000"}
-              emissiveIntensity={r.aan ? 0.4 : 0}
+              emissiveIntensity={r.aan ? 0.1 : 0}
             />
           </mesh>
         </group>
@@ -125,7 +125,7 @@ function Netstation({ beweging }: { beweging: boolean }) {
     <group position={[0, 0, -3.5]}>
       <mesh position={[0, 0.6, 0]} castShadow>
         <boxGeometry args={[1.6, 1.2, 1.2]} />
-        <meshStandardMaterial color="#26385a" />
+        <meshStandardMaterial color="#34435f" />
       </mesh>
       {[-0.45, 0, 0.45].map((x) => (
         <mesh key={x} position={[x, 1.45, 0]} castShadow>
@@ -161,7 +161,7 @@ function Productielijn({ z, beweging, fase }: { z: number; beweging: boolean; fa
       {[-1.6, 2.0].map((x) => (
         <mesh key={x} position={[x, 0.11, 0]}>
           <boxGeometry args={[0.1, 0.22, 0.45]} />
-          <meshStandardMaterial color="#1b2840" />
+          <meshStandardMaterial color="#55607a" />
         </mesh>
       ))}
       {[-0.5, 1.5].map((x, i) => (
@@ -195,7 +195,7 @@ function Fabriek({ beweging }: { beweging: boolean }) {
       {/* vloer */}
       <mesh position={[cx, 0.03, 3.9]} receiveShadow>
         <boxGeometry args={[6.6, 0.06, 4.1]} />
-        <meshStandardMaterial color="#22314f" />
+        <meshStandardMaterial color="#c9d0dc" />
       </mesh>
       {/* achterwand en rechterwand */}
       <mesh position={[cx, 1.2, 1.85]} castShadow receiveShadow>
@@ -211,19 +211,19 @@ function Fabriek({ beweging }: { beweging: boolean }) {
         [1.85, 5.95].map((z) => (
           <mesh key={`${x}${z}`} position={[x, 1.2, z]} castShadow>
             <boxGeometry args={[0.14, 2.4, 0.14]} />
-            <meshStandardMaterial color="#33476b" />
+            <meshStandardMaterial color="#55607a" />
           </mesh>
         )),
       )}
       {[1.85, 3.2, 4.6, 5.95].map((z) => (
         <mesh key={z} position={[cx, 2.42, z]}>
           <boxGeometry args={[6.75, 0.1, 0.1]} />
-          <meshStandardMaterial color="#33476b" />
+          <meshStandardMaterial color="#55607a" />
         </mesh>
       ))}
       <mesh position={[-3.55, 2.42, 3.9]}>
         <boxGeometry args={[0.1, 0.1, 4.2]} />
-        <meshStandardMaterial color="#33476b" />
+        <meshStandardMaterial color="#55607a" />
       </mesh>
       <Productielijn z={2.6} beweging={beweging} fase={0} />
       <Productielijn z={3.8} beweging={beweging} fase={0.6} />
@@ -417,8 +417,8 @@ function Meter({ info, actief, kies, beweging, wolkje }: {
 
       {actief && wolkje && (
         <Html position={[0, 1.55, 0]} zIndexRange={[20, 0]} style={{ pointerEvents: "none" }}>
-          <div className="pointer-events-auto relative w-64 -translate-x-1/2 -translate-y-full rounded-xl border border-accent/40 bg-vlak/95 p-4 text-left shadow-[0_18px_40px_-12px_rgba(0,0,0,0.7)] backdrop-blur">
-            <p className="text-xs text-accent">{info.plek}</p>
+          <div className="pointer-events-auto relative w-64 -translate-x-1/2 -translate-y-full rounded-xl border border-accent/40 bg-vlak/95 p-4 text-left shadow-[0_18px_40px_-12px_rgba(26,35,54,0.35)] backdrop-blur">
+            <p className="text-xs text-accent-tekst">{info.plek}</p>
             <p className="mt-0.5 text-base font-semibold text-tekst">{info.soort}</p>
             <p className="mt-2 text-sm leading-relaxed text-zacht">{info.tekst}</p>
             <button
@@ -449,11 +449,11 @@ export default function TerreinScene({ geselecteerd, kies, beweging, draaien, wo
       style={{ touchAction: draaien ? "none" : "pan-y" }}
     >
       <Camera />
-      <color attach="background" args={["#172338"]} />
-      <hemisphereLight args={["#d6e4ff", "#22314d", 1.2]} />
+      <color attach="background" args={["#eceff4"]} />
+      <hemisphereLight args={["#ffffff", "#d5dbe6", 2.3]} />
       <directionalLight
         position={[8, 14, 6]}
-        intensity={2.4}
+        intensity={2.3}
         castShadow
         shadow-mapSize={[1024, 1024]}
         shadow-camera-left={-14}
@@ -461,7 +461,7 @@ export default function TerreinScene({ geselecteerd, kies, beweging, draaien, wo
         shadow-camera-top={12}
         shadow-camera-bottom={-12}
       />
-      <directionalLight position={[-10, 6, -8]} intensity={0.35} color="#4fc3e0" />
+      <directionalLight position={[-10, 6, -8]} intensity={0.35} color="#dfeaff" />
 
       <group position={[0, 0, -0.6]}>
         <Plaat />

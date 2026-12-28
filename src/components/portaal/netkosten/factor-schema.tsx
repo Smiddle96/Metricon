@@ -32,7 +32,7 @@ function Schema({ titel, vrij }: { titel: string; vrij: boolean }) {
                   return (
                     <td
                       key={u}
-                      className="h-6 rounded-[3px] font-medium text-nacht"
+                      className="h-6 rounded-[3px] font-medium text-inkt"
                       style={{ background: KLEUR[f] }}
                       title={`${m}, ${String(u).padStart(2, "0")}:00–${String(u + 1).padStart(2, "0")}:00: factor ${fmt(f)}`}
                     >

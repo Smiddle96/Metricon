@@ -58,12 +58,12 @@ export function TdtmBlok({ a, u }: { a: NetkostenAansluiting; u: TdtmUitkomst | 
       <dl className="grid gap-3 sm:grid-cols-3">
         <div className="rounded-lg border-t-2 border-t-accent/70 bg-nacht/40 p-4">
           <dt className="text-sm text-zacht">Nu (tarieven {u.basisjaar})</dt>
-          <dd className="mt-1 text-2xl font-semibold tabular-nums text-accent">{euro0.format(u.nu)}</dd>
+          <dd className="mt-1 text-2xl font-semibold tabular-nums text-accent-tekst">{euro0.format(u.nu)}</dd>
           <dd className="text-xs text-zacht">per jaar, zelfde verbruik</dd>
         </div>
         <div className="rounded-lg border-t-2 border-t-accent/70 bg-nacht/40 p-4">
           <dt className="text-sm text-zacht">2028 met tijdsafhankelijke tarieven{u.laagspanning ? " (grove indicatie)" : ""}</dt>
-          <dd className="mt-1 text-2xl font-semibold tabular-nums text-accent">{euro0.format(midden.totaal)}</dd>
+          <dd className="mt-1 text-2xl font-semibold tabular-nums text-accent-tekst">{euro0.format(midden.totaal)}</dd>
           <dd className={`text-xs ${midden.totaal > u.nu ? "text-fout" : "text-terug"}`}>{pct(midden.totaal, u.nu)} t.o.v. nu (middenscenario)</dd>
         </div>
         <div className="rounded-lg border-t-2 border-t-accent/70 bg-nacht/40 p-4">
@@ -86,13 +86,13 @@ export function TdtmBlok({ a, u }: { a: NetkostenAansluiting; u: TdtmUitkomst | 
           <StaafGrafiek
             categorieen={a.maanden.map((m) => maandKort.format(new Date(m.maand)))}
             reeksen={[
-              { naam: "Gemeten", kleur: "#5a6b86", waarden: a.maanden.map((m) => m.piekKw), extra: a.maanden.map((m) => (m.piekMoment ? moment.format(new Date(m.piekMoment)) : null)) },
-              { naam: "Gewogen", kleur: "#4fc3e0", waarden: a.maanden.map((m) => m.gewogenPiekKw), extra: a.maanden.map((m) => (m.gewogenPiekMoment ? moment.format(new Date(m.gewogenPiekMoment)) : null)) },
+              { naam: "Gemeten", kleur: "var(--color-as)", waarden: a.maanden.map((m) => m.piekKw), extra: a.maanden.map((m) => (m.piekMoment ? moment.format(new Date(m.piekMoment)) : null)) },
+              { naam: "Gewogen", kleur: "var(--color-data)", waarden: a.maanden.map((m) => m.gewogenPiekKw), extra: a.maanden.map((m) => (m.gewogenPiekMoment ? moment.format(new Date(m.gewogenPiekMoment)) : null)) },
             ]}
             eenheid="kW"
             hoogte={230}
           />
-          <Legenda items={[{ naam: "Gemeten (nu)", kleur: "#5a6b86" }, { naam: "Gewogen (vanaf 2028)", kleur: "#4fc3e0" }]} />
+          <Legenda items={[{ naam: "Gemeten (nu)", kleur: "var(--color-as)" }, { naam: "Gewogen (vanaf 2028)", kleur: "var(--color-data)" }]} />
         </div>
       )}
 

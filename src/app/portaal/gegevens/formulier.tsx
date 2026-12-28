@@ -16,7 +16,7 @@ export type Gegevens = {
   email: string;
 };
 
-const veld = "mt-1.5 w-full rounded-md border border-lijn bg-nacht px-3 py-2.5 text-tekst focus:border-accent focus:outline-none";
+const veld = "mt-1.5 w-full rounded-md border border-lijn bg-nacht px-3 py-2.5 text-tekst focus:border-accent-tekst focus:outline-none";
 
 function Veld({ naam, label, waarde, type = "text", auto, half }: { naam: keyof Gegevens; label: string; waarde: string; type?: string; auto?: string; half?: boolean }) {
   return (
@@ -54,7 +54,7 @@ export function GegevensFormulier({ g }: { g: Gegevens }) {
       </fieldset>
 
       <div className="flex flex-wrap items-center gap-4">
-        <button type="submit" disabled={bezig} className="rounded-md bg-accent px-5 py-2.5 font-medium text-nacht hover:bg-accent-licht disabled:opacity-60">
+        <button type="submit" disabled={bezig} className="rounded-md bg-accent px-5 py-2.5 font-medium text-inkt hover:bg-accent-licht disabled:opacity-60">
           {bezig ? "Bezig met opslaan…" : "Gegevens opslaan"}
         </button>
         {status && (

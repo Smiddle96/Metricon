@@ -173,7 +173,7 @@ export function AanvraagForm() {
 
       <div className="sm:col-span-2 flex flex-wrap items-center gap-4">
         <button type="submit" disabled={bezig}
-          className="rounded-md bg-accent px-5 py-3 font-medium text-nacht hover:bg-accent-licht disabled:opacity-60">
+          className="rounded-md bg-accent px-5 py-3 font-medium text-inkt hover:bg-accent-licht disabled:opacity-60">
           {bezig ? "Bezig met versturen…" : "Offerte aanvragen"}
         </button>
         {status && !status.ok && (

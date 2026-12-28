@@ -106,12 +106,12 @@ export function StaafGrafiek({
       >
         {ticks.map((v) => (
           <g key={v}>
-            <line x1={pad.l} x2={pad.l + iw} y1={y(v)} y2={y(v)} stroke={v === 0 ? "#5a6b86" : "#2e4062"} />
-            <text x={pad.l - 8} y={y(v) + 4} textAnchor="end" fontSize="11" fill="#a9b6ca">{getal0.format(v)}</text>
+            <line x1={pad.l} x2={pad.l + iw} y1={y(v)} y2={y(v)} stroke={v === 0 ? "var(--color-as)" : "var(--color-lijn)"} />
+            <text x={pad.l - 8} y={y(v) + 4} textAnchor="end" fontSize="11" fill="var(--color-zacht)">{getal0.format(v)}</text>
           </g>
         ))}
-        <text x={pad.l - 8} y={12} textAnchor="end" fontSize="11" fill="#a9b6ca">{eenheid}</text>
-        {hover !== null && <rect x={pad.l + hover * groep} y={pad.t} width={groep} height={ih} fill="#ffffff" opacity="0.04" />}
+        <text x={pad.l - 8} y={12} textAnchor="end" fontSize="11" fill="var(--color-zacht)">{eenheid}</text>
+        {hover !== null && <rect x={pad.l + hover * groep} y={pad.t} width={groep} height={ih} fill="var(--color-tekst)" opacity="0.04" />}
         {categorieen.map((c, i) => {
           const start = pad.l + i * groep + (groep - bw * reeksen.length) / 2;
           return (
@@ -119,7 +119,7 @@ export function StaafGrafiek({
               {reeksen.map((r, j) => {
                 const v = r.waarden[i];
                 if (v == null) return null;
-                const kleur = markeerMax && j === 0 && i === maxCat ? "#f2b544" : r.kleur;
+                const kleur = markeerMax && j === 0 && i === maxCat ? "var(--color-piek)" : r.kleur;
                 return (
                   <rect
                     key={r.naam}
@@ -133,7 +133,7 @@ export function StaafGrafiek({
                   />
                 );
               })}
-              <text x={pad.l + i * groep + groep / 2} y={hoogte - 10} textAnchor="middle" fontSize="11" fill="#a9b6ca">{c}</text>
+              <text x={pad.l + i * groep + groep / 2} y={hoogte - 10} textAnchor="middle" fontSize="11" fill="var(--color-zacht)">{c}</text>
             </g>
           );
         })}
@@ -223,13 +223,13 @@ export function LijnGrafiek({
       >
         {ticks.map((v) => (
           <g key={v}>
-            <line x1={pad.l} x2={pad.l + iw} y1={y(v)} y2={y(v)} stroke={v === 0 ? "#5a6b86" : "#2e4062"} />
-            <text x={pad.l - 8} y={y(v) + 4} textAnchor="end" fontSize="11" fill="#a9b6ca">{opmaak ? opmaak(v) : getal0.format(v)}</text>
+            <line x1={pad.l} x2={pad.l + iw} y1={y(v)} y2={y(v)} stroke={v === 0 ? "var(--color-as)" : "var(--color-lijn)"} />
+            <text x={pad.l - 8} y={y(v) + 4} textAnchor="end" fontSize="11" fill="var(--color-zacht)">{opmaak ? opmaak(v) : getal0.format(v)}</text>
           </g>
         ))}
-        <text x={pad.l - 8} y={12} textAnchor="end" fontSize="11" fill="#a9b6ca">{eenheid}</text>
+        <text x={pad.l - 8} y={12} textAnchor="end" fontSize="11" fill="var(--color-zacht)">{eenheid}</text>
         {scheidingen.map((i) => (
-          <line key={i} x1={x(i)} x2={x(i)} y1={pad.t} y2={pad.t + ih} stroke="#2e4062" strokeDasharray="3 4" />
+          <line key={i} x1={x(i)} x2={x(i)} y1={pad.t} y2={pad.t + ih} stroke="var(--color-lijn)" strokeDasharray="3 4" />
         ))}
         {reeksen.map((r) => (
           <path
@@ -243,11 +243,11 @@ export function LijnGrafiek({
           />
         ))}
         {labels.map((l) => (
-          <text key={l.i} x={x(l.i)} y={hoogte - 10} textAnchor="middle" fontSize="11" fill="#a9b6ca">{l.tekst}</text>
+          <text key={l.i} x={x(l.i)} y={hoogte - 10} textAnchor="middle" fontSize="11" fill="var(--color-zacht)">{l.tekst}</text>
         ))}
         {hover !== null && (
           <>
-            <line x1={x(hover)} x2={x(hover)} y1={pad.t} y2={pad.t + ih} stroke="#e9eef5" strokeOpacity="0.35" />
+            <line x1={x(hover)} x2={x(hover)} y1={pad.t} y2={pad.t + ih} stroke="var(--color-tekst)" strokeOpacity="0.35" />
             {reeksen.map((r) => {
               const v = r.waarden[hover];
               return v == null ? null : <circle key={r.naam} cx={x(hover)} cy={y(v)} r="3.5" fill={r.kleur} />;

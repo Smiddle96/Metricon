@@ -48,11 +48,11 @@ export function Doorkijk2028({ aansluitingen }: { aansluitingen: NetkostenAanslu
           <dl className="mt-4 grid gap-3 sm:grid-cols-3">
             <div className="rounded-lg border-t-2 border-t-accent/70 bg-nacht/40 p-4">
               <dt className="text-sm text-zacht">Nu (tarieven {som.basisjaar})</dt>
-              <dd className="mt-1 text-2xl font-semibold tabular-nums text-accent">{euro0.format(som.nu)}</dd>
+              <dd className="mt-1 text-2xl font-semibold tabular-nums text-accent-tekst">{euro0.format(som.nu)}</dd>
             </div>
             <div className="rounded-lg border-t-2 border-t-accent/70 bg-nacht/40 p-4">
               <dt className="text-sm text-zacht">2028, middenscenario</dt>
-              <dd className="mt-1 text-2xl font-semibold tabular-nums text-accent">{euro0.format(som.scenario[1].totaal)}</dd>
+              <dd className="mt-1 text-2xl font-semibold tabular-nums text-accent-tekst">{euro0.format(som.scenario[1].totaal)}</dd>
               <dd className="text-xs text-zacht">{pct(som.scenario[1].totaal, som.nu)} t.o.v. nu</dd>
             </div>
             <div className="rounded-lg border-t-2 border-t-accent/70 bg-nacht/40 p-4">
@@ -81,7 +81,7 @@ export function Doorkijk2028({ aansluitingen }: { aansluitingen: NetkostenAanslu
             {!a.netbeheerder || !a.netvlak ? (
               <p className="mt-4 text-sm text-zacht">
                 Vul eerst de netgegevens in bij{" "}
-                <Link href="/portaal/netkosten/aansluitingen" className="text-accent hover:underline">Netkosten per aansluiting</Link>.
+                <Link href="/portaal/netkosten/aansluitingen" className="text-accent-tekst hover:underline">Netkosten per aansluiting</Link>.
               </p>
             ) : (
               <div className="mt-5 space-y-6">

@@ -12,7 +12,7 @@ const links = [
 
 export function SiteHeader() {
   return (
-    <header className="print:hidden border-b border-lijn bg-nacht/90 backdrop-blur supports-[backdrop-filter]:bg-nacht/70 sticky top-0 z-30">
+    <header className="print:hidden border-b border-lijn bg-nacht/95 backdrop-blur sticky top-0 z-30">
       <div className="site-header-binnen mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-4">
         <Link href="/" aria-label="Metricon, naar de startpagina">
           <Logo />
@@ -32,7 +32,7 @@ export function SiteHeader() {
           <AccountLink />
           <Link
             href="/#offerte"
-            className="rounded-md bg-accent px-4 py-2 font-medium text-nacht hover:bg-accent-licht"
+            className="rounded-md bg-accent px-4 py-2 font-medium text-inkt hover:bg-accent-licht"
           >
             <span className="sm:hidden">Offerte</span>
             <span className="hidden sm:inline">Offerte aanvragen</span>

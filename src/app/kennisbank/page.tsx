@@ -41,7 +41,7 @@ export default function Kennisbank() {
                       href={`/kennisbank/${a.slug}`}
                       className="group block h-full rounded-xl border border-lijn bg-vlak p-5 transition-colors hover:border-accent/60 focus-visible:border-accent"
                     >
-                      <h3 className="text-lg font-semibold group-hover:text-accent">{a.titel}</h3>
+                      <h3 className="text-lg font-semibold group-hover:text-accent-tekst">{a.titel}</h3>
                       <p className="mt-2 leading-relaxed text-zacht">{a.samenvatting}</p>
                     </Link>
                   </li>

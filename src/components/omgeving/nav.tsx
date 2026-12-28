@@ -67,7 +67,7 @@ function NavLijst({ beheerder, pad }: { beheerder: boolean; pad: string }) {
                     actief ? "bg-accent/15 text-tekst ring-1 ring-accent/30" : "text-zacht hover:bg-vlak hover:text-tekst"
                   }`}
                 >
-                  <span className={actief ? "text-accent" : ""}>{it.icoon}</span>
+                  <span className={actief ? "text-accent-tekst" : ""}>{it.icoon}</span>
                   {it.label}
                   {it.sub && (
                     <svg viewBox="0 0 20 20" className={`ml-auto hidden h-3.5 w-3.5 transition-transform lg:block ${open ? "rotate-90" : ""}`} fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">

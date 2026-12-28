@@ -18,7 +18,7 @@ export function MaandGrafieken({ maanden, compact = false }: { maanden: MaandKos
       <div>
         <h3 className="text-sm font-medium text-tekst">kW-max (hoogste piek per maand)</h3>
         {heeftKwMax ? (
-          <VerschilStaven labels={labels} waarden={maanden.map((m) => m.kwMax)} kleur="#4fc3e0" titel="Kosten kW-max per maand in euro" hoogte={230} />
+          <VerschilStaven labels={labels} waarden={maanden.map((m) => m.kwMax)} kleur="var(--color-data)" titel="Kosten kW-max per maand in euro" hoogte={230} />
         ) : (
           <p className="mt-2 text-sm text-zacht">
             In deze tariefcategorie (laagspanning) rekent de netbeheerder geen kW-max. Je betaalt het gecontracteerd vermogen en per kWh.
@@ -27,7 +27,7 @@ export function MaandGrafieken({ maanden, compact = false }: { maanden: MaandKos
       </div>
       <div>
         <h3 className="text-sm font-medium text-tekst">Gecontracteerd vermogen (kW-contract)</h3>
-        <VerschilStaven labels={labels} waarden={maanden.map((m) => m.kwContract)} kleur="#7dd3a8" titel="Kosten gecontracteerd vermogen per maand in euro" hoogte={230} />
+        <VerschilStaven labels={labels} waarden={maanden.map((m) => m.kwContract)} kleur="var(--color-terug)" titel="Kosten gecontracteerd vermogen per maand in euro" hoogte={230} />
       </div>
     </div>
   );

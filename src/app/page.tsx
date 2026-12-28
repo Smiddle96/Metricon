@@ -126,7 +126,7 @@ export default function Home() {
               waarin je je meetdata ziet en in één klik downloadt.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="#offerte" className="rounded-md bg-accent px-5 py-3 font-medium text-nacht hover:bg-accent-licht">
+              <Link href="#offerte" className="rounded-md bg-accent px-5 py-3 font-medium text-inkt hover:bg-accent-licht">
                 Offerte aanvragen
               </Link>
               <Link href="/inloggen" className="rounded-md border border-tekst/30 px-5 py-3 font-medium hover:border-tekst">
@@ -170,7 +170,7 @@ export default function Home() {
               <p className="leading-relaxed">{m.wat}</p>
               <p className="leading-relaxed text-zacht">
                 {m.waarvoor}{" "}
-                <Link href={`/kennisbank/${m.slug}`} className="whitespace-nowrap text-accent hover:underline">
+                <Link href={`/kennisbank/${m.slug}`} className="whitespace-nowrap text-accent-tekst hover:underline">
                   Lees meer<span className="sr-only"> over {m.naam}</span>
                 </Link>
               </p>
@@ -197,7 +197,7 @@ export default function Home() {
       </section>
 
       {/* Verschil */}
-      <section className="mt-24 border-y border-lijn bg-diep py-20 text-tekst">
+      <section className="mt-24 op-donker bg-diep py-20 text-tekst">
         <div className="mx-auto max-w-6xl px-5">
           <h2 className="max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">
             Wat er anders is bij Metricon
@@ -207,7 +207,7 @@ export default function Home() {
               <thead>
                 <tr className="border-b border-tekst/25 text-sm text-tekst/70">
                   <th scope="col" className="w-1/2 py-3 pr-6 font-medium">Wat je vaak gewend bent</th>
-                  <th scope="col" className="w-1/2 py-3 font-medium text-accent">Bij Metricon</th>
+                  <th scope="col" className="w-1/2 py-3 font-medium text-accent-tekst">Bij Metricon</th>
                 </tr>
               </thead>
               <tbody>
@@ -245,7 +245,7 @@ export default function Home() {
             <details key={item.id} className="group py-5">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium">
                 {item.vraag}
-                <span aria-hidden="true" className="text-2xl leading-none text-accent transition-transform group-open:rotate-45">+</span>
+                <span aria-hidden="true" className="text-2xl leading-none text-accent-tekst transition-transform group-open:rotate-45">+</span>
               </summary>
               <p className="mt-3 leading-relaxed text-zacht">{item.antwoord}</p>
             </details>

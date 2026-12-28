@@ -87,7 +87,7 @@ export default function OverOns() {
           <p className="max-w-xl text-xl font-medium">
             Benieuwd wat Metricon voor jouw meters kost?
           </p>
-          <Link href="/#offerte" className="rounded-md bg-accent px-5 py-3 font-medium text-nacht hover:bg-accent-licht">
+          <Link href="/#offerte" className="rounded-md bg-accent px-5 py-3 font-medium text-inkt hover:bg-accent-licht">
             Offerte aanvragen
           </Link>
         </div>

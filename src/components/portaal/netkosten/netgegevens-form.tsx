@@ -13,7 +13,7 @@ import {
 } from "@/lib/netkosten/typen";
 
 const veld =
-  "w-full rounded-md border border-lijn bg-nacht px-3 py-2 text-sm text-tekst placeholder:text-zacht/60 focus:border-accent focus:outline-none";
+  "w-full rounded-md border border-lijn bg-nacht px-3 py-2 text-sm text-tekst placeholder:text-zacht/60 focus:border-accent-tekst focus:outline-none";
 
 type Gevonden = { code: NetbeheerderCode | null; naam: string };
 
@@ -140,7 +140,7 @@ export function NetgegevensForm({
         <p role={fout ? "alert" : "status"} className={`text-sm sm:col-span-2 ${fout ? "text-fout" : "text-zacht"}`}>{fout ?? melding}</p>
       )}
       <div className="flex gap-2 sm:col-span-2">
-        <button type="submit" disabled={bezig} className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-nacht hover:bg-accent-licht disabled:opacity-60">
+        <button type="submit" disabled={bezig} className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-inkt hover:bg-accent-licht disabled:opacity-60">
           {bezig ? "Opslaan…" : "Opslaan"}
         </button>
         <button type="button" onClick={onKlaar} className="rounded-md px-4 py-2 text-sm text-zacht hover:text-tekst">Annuleren</button>

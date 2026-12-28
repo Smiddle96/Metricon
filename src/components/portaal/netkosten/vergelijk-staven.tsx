@@ -64,12 +64,12 @@ export function VergelijkStaven({
       >
         {ticks.map((v) => (
           <g key={v}>
-            <line x1={pad.l} x2={pad.l + iw} y1={y(v)} y2={y(v)} stroke={v === 0 ? "#5a6b86" : "#2e4062"} />
-            <text x={pad.l - 8} y={y(v) + 4} textAnchor="end" fontSize="11" fill="#a9b6ca">{asOpmaak(v)}</text>
+            <line x1={pad.l} x2={pad.l + iw} y1={y(v)} y2={y(v)} stroke={v === 0 ? "var(--color-as)" : "var(--color-lijn)"} />
+            <text x={pad.l - 8} y={y(v) + 4} textAnchor="end" fontSize="11" fill="var(--color-zacht)">{asOpmaak(v)}</text>
           </g>
         ))}
-        <text x={4} y={12} textAnchor="start" fontSize="11" fill="#a9b6ca">{eenheid}</text>
-        {hover !== null && <rect x={pad.l + hover * groep} y={pad.t} width={groep} height={ih} fill="#ffffff" opacity="0.04" />}
+        <text x={4} y={12} textAnchor="start" fontSize="11" fill="var(--color-zacht)">{eenheid}</text>
+        {hover !== null && <rect x={pad.l + hover * groep} y={pad.t} width={groep} height={ih} fill="var(--color-tekst)" opacity="0.04" />}
         {labels.map((l, i) => {
           const start = pad.l + i * groep + (groep - bw * reeksen.length) / 2;
           return (
@@ -80,7 +80,7 @@ export function VergelijkStaven({
                   <rect key={r.naam} x={start + j * bw} y={y(v)} width={Math.max(1, bw - 1)} height={Math.max(0, pad.t + ih - y(v))} rx="1.5" fill={r.kleur} />
                 );
               })}
-              <text x={pad.l + i * groep + groep / 2} y={hoogte - 8} textAnchor="middle" fontSize="11" fill="#a9b6ca">{l}</text>
+              <text x={pad.l + i * groep + groep / 2} y={hoogte - 8} textAnchor="middle" fontSize="11" fill="var(--color-zacht)">{l}</text>
             </g>
           );
         })}

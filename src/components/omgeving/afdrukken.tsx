@@ -5,7 +5,7 @@ export function AfdrukKnop() {
     <button
       type="button"
       onClick={() => window.print()}
-      className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-nacht hover:bg-accent-licht print:hidden"
+      className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-inkt hover:bg-accent-licht print:hidden"
     >
       Afdrukken of opslaan als PDF
     </button>

@@ -50,29 +50,29 @@ export function PortaalGrafiek({ melding = false }: { melding?: boolean }) {
     <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label={`Verbruik per kwartier over een dag. Piek ${piek} kW om ${tijd(piekK)}, boven de meldingsdrempel van ${DREMPEL} kW.`}>
       <defs>
         <linearGradient id="vlak-grad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#4fc3e0" stopOpacity="0.35" />
-          <stop offset="100%" stopColor="#4fc3e0" stopOpacity="0" />
+          <stop offset="0%" stopColor="var(--color-data)" stopOpacity="0.35" />
+          <stop offset="100%" stopColor="var(--color-data)" stopOpacity="0" />
         </linearGradient>
       </defs>
       {[0, 100, 200, 300, 400].map((kw) => (
         <g key={kw}>
-          <line x1={pad.l} x2={pad.l + iw} y1={y(kw)} y2={y(kw)} stroke="#1f2d45" />
-          <text x={pad.l - 8} y={y(kw) + 4} textAnchor="end" fontSize="11" fill="#7f8ea6">{kw}</text>
+          <line x1={pad.l} x2={pad.l + iw} y1={y(kw)} y2={y(kw)} stroke="var(--color-lijn)" />
+          <text x={pad.l - 8} y={y(kw) + 4} textAnchor="end" fontSize="11" fill="var(--color-zacht)">{kw}</text>
         </g>
       ))}
       {[0, 6, 12, 18, 24].map((u) => (
-        <text key={u} x={pad.l + (u / 24) * iw} y={H - 8} textAnchor="middle" fontSize="11" fill="#7f8ea6">
+        <text key={u} x={pad.l + (u / 24) * iw} y={H - 8} textAnchor="middle" fontSize="11" fill="var(--color-zacht)">
           {`${String(u).padStart(2, "0")}:00`}
         </text>
       ))}
       <path d={vlak} fill="url(#vlak-grad)" />
-      <path d={d} fill="none" stroke="#4fc3e0" strokeWidth="1.8" strokeLinejoin="round" />
-      <line x1={pad.l} x2={pad.l + iw} y1={y(GECONTRACTEERD)} y2={y(GECONTRACTEERD)} stroke="#e9eef5" strokeOpacity="0.6" />
-      <text x={pad.l + iw} y={y(GECONTRACTEERD) - 6} textAnchor="end" fontSize="11" fill="#c9d3e1">{`Gecontracteerd ${GECONTRACTEERD} kW`}</text>
-      <line x1={pad.l} x2={pad.l + iw} y1={y(DREMPEL)} y2={y(DREMPEL)} stroke="#f2b544" strokeDasharray="5 4" strokeOpacity={melding ? 1 : 0.45} />
+      <path d={d} fill="none" stroke="var(--color-data)" strokeWidth="1.8" strokeLinejoin="round" />
+      <line x1={pad.l} x2={pad.l + iw} y1={y(GECONTRACTEERD)} y2={y(GECONTRACTEERD)} stroke="var(--color-tekst)" strokeOpacity="0.6" />
+      <text x={pad.l + iw} y={y(GECONTRACTEERD) - 6} textAnchor="end" fontSize="11" fill="var(--color-zacht)">{`Gecontracteerd ${GECONTRACTEERD} kW`}</text>
+      <line x1={pad.l} x2={pad.l + iw} y1={y(DREMPEL)} y2={y(DREMPEL)} stroke="var(--color-piek)" strokeDasharray="5 4" strokeOpacity={melding ? 1 : 0.45} />
       <g style={{ opacity: melding ? 1 : 0, transition: "opacity 400ms" }}>
-        <circle cx={px} cy={y(piek)} r="11" fill="none" stroke="#f2b544" strokeWidth="1.5" />
-        <circle cx={px} cy={y(piek)} r="5" fill="#f2b544" />
+        <circle cx={px} cy={y(piek)} r="11" fill="none" stroke="var(--color-piek)" strokeWidth="1.5" />
+        <circle cx={px} cy={y(piek)} r="5" fill="var(--color-piek)" />
       </g>
     </svg>
   );

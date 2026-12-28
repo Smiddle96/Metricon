@@ -1,21 +1,49 @@
 @import "tailwindcss";
 
-@theme {
-  /* Metricon donker: nachtblauw als basis, amber = meters en meldingen, cyaan = data */
-  --color-nacht: #172338; /* pagina-achtergrond (leisteenblauw) */
-  --color-diep: #111b2d; /* diepere vlakken, footer */
-  --color-vlak: #1f2d47; /* kaarten en invoervelden */
-  --color-vlak-licht: #283a58;
-  --color-tekst: #e9eef5;
-  --color-zacht: #a9b6ca; /* secundaire tekst */
-  --color-lijn: #2e4062;
-  --color-accent: #f2b544; /* amber: meters, knoppen, meldingen */
-  --color-accent-licht: #f7c96b;
-  --color-accent-zacht: #3a2e12;
-  --color-data: #4fc3e0; /* cyaan: meetdata en curves */
-  --color-terug: #7dd3a8; /* groen: teruglevering */
-  --color-fout: #f27a6e;
+/* Metricon-huisstijl: licht als basis, marine en amber uit het logo.
+   Donkere vlakken (footer, accentsectie) krijgen de klasse `op-donker`. */
+@theme static {
+  --color-inkt: #1a2336; /* logo-marine; tekst op amber, altijd donker */
+  --color-nacht: #f5f6f9; /* pagina-achtergrond en invoervelden */
+  --color-diep: #eceef3; /* zijbalk en rustige vlakken */
+  --color-vlak: #ffffff; /* kaarten */
+  --color-vlak-licht: #eceff4;
+  --color-tekst: #1a2336;
+  --color-zacht: #55607a; /* secundaire tekst */
+  --color-lijn: #d9dde6;
+  --color-as: #97a1b3; /* nullijn en neutrale reeks in grafieken */
+  --color-accent: #e9b65b; /* logo-amber: knoppen en vlakken, niet voor tekst op licht */
+  --color-accent-licht: #f1c77a;
+  --color-accent-zacht: #fbf0da;
+  --color-accent-tekst: #8a5a0f; /* amber als tekst en links */
+  --color-piek: #d08a1d; /* amber in grafieken */
+  --color-data: #0f7da0; /* meetdata en curves */
+  --color-terug: #23845a; /* teruglevering */
+  --color-fout: #b93a2e;
   --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --logo-vlak: #1a2336;
+  --logo-teken: #ffffff;
+  --logo-streep: #e9b65b;
+}
+
+@media not print {
+  .op-donker {
+    --color-nacht: #1a2336;
+    --color-diep: #1a2336;
+    --color-vlak: #232e45;
+    --color-vlak-licht: #2d3a55;
+    --color-tekst: #f3f5f9;
+    --color-zacht: #b3bdcf;
+    --color-lijn: #35425e;
+    --color-accent-tekst: #e9b65b;
+    --logo-vlak: #e9b65b;
+    --logo-teken: #1a2336;
+    --logo-streep: #ffffff;
+    color-scheme: dark;
+  }
 }
 
 html {
@@ -23,7 +51,7 @@ html {
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
@@ -37,7 +65,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-accent-tekst);
   outline-offset: 2px;
 }
 
@@ -99,22 +127,12 @@ body:has([data-omgeving]) .site-header-binnen {
   max-width: none;
 }
 
-/* Afdrukken (o.a. contract opslaan als PDF): licht en leesbaar */
+/* Afdrukken (o.a. contract opslaan als PDF): witte vlakken */
 @media print {
   :root {
     --color-nacht: #ffffff;
     --color-diep: #ffffff;
-    --color-vlak: #ffffff;
     --color-vlak-licht: #f3f4f6;
-    --color-tekst: #111827;
-    --color-zacht: #4b5563;
-    --color-lijn: #d1d5db;
-    --color-accent: #8a5a00;
-    --color-accent-zacht: #fdf3dc;
-    --color-terug: #166534;
-  }
-  html {
-    color-scheme: light;
   }
 }
 

@@ -38,7 +38,7 @@ export function PortaalWeergave({
           id="meter"
           value={id}
           onChange={(e) => setId(e.target.value)}
-          className="mt-1 block w-full max-w-xl truncate rounded-md border border-lijn bg-vlak px-3 py-2.5 text-tekst focus:border-accent focus:outline-none"
+          className="mt-1 block w-full max-w-xl truncate rounded-md border border-lijn bg-vlak px-3 py-2.5 text-tekst focus:border-accent-tekst focus:outline-none"
         >
           {aansluitingen.map((a) => (
             <option key={a.id} value={a.id}>

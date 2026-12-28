@@ -105,7 +105,7 @@ export function Dashboard({
                 aria-pressed={periode === p}
                 onClick={() => setPeriode(p)}
                 className={`rounded-md px-3 py-1.5 text-sm capitalize transition-colors ${
-                  periode === p ? "bg-accent text-nacht" : "text-zacht hover:text-tekst"
+                  periode === p ? "bg-accent text-inkt" : "text-zacht hover:text-tekst"
                 }`}
               >
                 {p}
@@ -146,7 +146,7 @@ export function Dashboard({
             label: "Piek",
             waarde: kpi ? `${getal1.format(kpi.piek.piek_kw)} kW` : "–",
             extra: kpi ? formaat.datumTijd.format(new Date(kpi.piek.piek_moment)) : "",
-            kleur: "text-accent",
+            kleur: "text-accent-tekst",
           },
           { label: "Gemiddeld vermogen", waarde: kpi ? `${getal1.format(kpi.gemiddeld)} kW` : "–", kleur: "text-tekst" },
         ].map((k) => (
@@ -215,13 +215,13 @@ export function Dashboard({
           <p className="text-sm text-zacht">
             Kwartierwaarden als CSV, direct te openen in Excel. Meer aansluitingen, een eigen periode of
             een ander interval kies je op de pagina{" "}
-            <Link href="/portaal/downloads" className="text-accent hover:underline">Downloads</Link>.
+            <Link href="/portaal/downloads" className="text-accent-tekst hover:underline">Downloads</Link>.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <a
             href={`${bron}/download?aansluiting=${id}&periode=${periode}&datum=${datum}`}
-            className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-nacht hover:bg-accent-licht"
+            className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-inkt hover:bg-accent-licht"
           >
             Download {periode === "jaar" ? "dit jaar" : `deze ${periode}`}
           </a>

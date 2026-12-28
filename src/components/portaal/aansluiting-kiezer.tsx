@@ -53,7 +53,7 @@ export function JaarKiezer({ jaren, metData, jaar, onChange }: { jaren: number[]
       <select
         value={jaar}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="rounded-md border border-lijn bg-nacht px-3 py-1.5 text-tekst focus:border-accent focus:outline-none"
+        className="rounded-md border border-lijn bg-nacht px-3 py-1.5 text-tekst focus:border-accent-tekst focus:outline-none"
       >
         {jaren.map((j) => (
           <option key={j} value={j} disabled={!metData.includes(j)}>

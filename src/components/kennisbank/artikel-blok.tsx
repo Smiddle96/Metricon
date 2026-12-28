@@ -36,7 +36,7 @@ function TarievenTabel({ netvlak, component }: { netvlak: "MS" | "MSLS" | "LS"; 
               <tr key={nb}>
                 <th scope="row" className="px-4 py-2 text-left font-normal">{NAMEN[nb]}</th>
                 {w.map((v, i) => (
-                  <td key={i} className={`px-2 py-2 ${i === w.length - 1 ? "font-semibold text-accent" : ""}`}>{v == null ? "–" : f.format(v)}</td>
+                  <td key={i} className={`px-2 py-2 ${i === w.length - 1 ? "font-semibold text-accent-tekst" : ""}`}>{v == null ? "–" : f.format(v)}</td>
                 ))}
                 <td className="px-3 py-2">{verschil == null ? "–" : `${verschil >= 0 ? "+" : ""}${Math.round(verschil)}%`}</td>
               </tr>

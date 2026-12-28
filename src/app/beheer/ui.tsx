@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 export const knop =
-  "rounded-md bg-accent px-4 py-2 text-sm font-medium text-nacht hover:bg-accent-licht disabled:cursor-not-allowed disabled:opacity-50";
+  "rounded-md bg-accent px-4 py-2 text-sm font-medium text-inkt hover:bg-accent-licht disabled:cursor-not-allowed disabled:opacity-50";
 export const knopLicht =
   "rounded-md border border-tekst/30 px-4 py-2 text-sm font-medium hover:border-tekst disabled:cursor-not-allowed disabled:opacity-50";
 export const veld =
@@ -33,7 +33,7 @@ export function Label({ children, toon }: { children: React.ReactNode; toon?: "l
     toon === "let-op"
       ? "bg-accent-zacht text-tekst"
       : toon === "goed"
-        ? "bg-accent text-nacht"
+        ? "bg-accent text-inkt"
         : "bg-vlak text-zacht border border-lijn";
   return <span className={`inline-block rounded px-2 py-0.5 text-xs font-medium ${kleur}`}>{children}</span>;
 }

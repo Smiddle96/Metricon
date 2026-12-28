@@ -102,7 +102,7 @@ export default async function ArtikelPagina({ params }: { params: Promise<{ slug
             <p className="mt-2 leading-relaxed text-zacht">
               Vraag een offerte aan of stel je vraag aan de assistent rechtsonder. We kijken met je mee welke meting je nodig hebt.
             </p>
-            <Link href="/#offerte" className="mt-4 inline-block rounded-md bg-accent px-4 py-2 font-medium text-nacht hover:bg-accent-licht">
+            <Link href="/#offerte" className="mt-4 inline-block rounded-md bg-accent px-4 py-2 font-medium text-inkt hover:bg-accent-licht">
               Offerte aanvragen
             </Link>
           </div>
@@ -115,7 +115,7 @@ export default async function ArtikelPagina({ params }: { params: Promise<{ slug
               {verder.map((v) => (
                 <li key={v.slug}>
                   <Link href={`/kennisbank/${v.slug}`} className="group block py-4">
-                    <span className="font-medium group-hover:text-accent">{v.titel}</span>
+                    <span className="font-medium group-hover:text-accent-tekst">{v.titel}</span>
                     <span className="mt-1 block text-sm leading-relaxed text-zacht">{v.samenvatting}</span>
                   </Link>
                 </li>

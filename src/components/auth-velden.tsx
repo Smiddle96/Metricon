@@ -2,7 +2,7 @@
 export const invoerClass =
   "mt-1.5 w-full rounded-md border border-lijn bg-vlak px-3 py-2.5 text-tekst focus:border-tekst focus:outline-none";
 export const knopClass =
-  "w-full rounded-md bg-accent px-5 py-3 font-medium text-nacht hover:bg-accent-licht disabled:opacity-60";
+  "w-full rounded-md bg-accent px-5 py-3 font-medium text-inkt hover:bg-accent-licht disabled:opacity-60";
 
 export function AuthKader({ titel, children }: { titel: string; children: React.ReactNode }) {
   return (

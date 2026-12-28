@@ -49,7 +49,7 @@ async function Register() {
               <td className="px-3 py-3 text-zacht">{datumNL(a.startdatum)}</td>
               <td className="px-3 py-3"><Status s={AANSLUITING_STATUS[a.status]} /></td>
               <td className="px-3 py-3 text-right">
-                <Link href={`/portaal?aansluiting=${a.id}`} className="text-accent hover:underline">Meetdata</Link>
+                <Link href={`/portaal?aansluiting=${a.id}`} className="text-accent-tekst hover:underline">Meetdata</Link>
               </td>
             </tr>
           ))}
@@ -84,7 +84,7 @@ async function Contracten() {
               <Status s={CONTRACT_STATUS[c.status]} />
             </div>
             <div className="mt-4 flex flex-wrap gap-2">
-              <Link href={`/portaal/contracten/${c.id}`} className="rounded-md bg-accent px-3.5 py-2 text-sm font-medium text-nacht hover:bg-accent-licht">
+              <Link href={`/portaal/contracten/${c.id}`} className="rounded-md bg-accent px-3.5 py-2 text-sm font-medium text-inkt hover:bg-accent-licht">
                 Contract inzien
               </Link>
               {c.document_pad && (

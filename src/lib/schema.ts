@@ -12,6 +12,7 @@ export function organisatieSchema() {
         "@id": ORGANISATIE_ID,
         name: SITE_NAAM,
         url: SITE_URL,
+        logo: { "@type": "ImageObject", url: `${SITE_URL}/merk/metricon-beeldmerk.png`, width: 512, height: 512 },
         description: SITE_OMSCHRIJVING,
         areaServed: { "@type": "Country", name: "Nederland" },
         knowsAbout: [

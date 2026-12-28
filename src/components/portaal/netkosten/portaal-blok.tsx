@@ -8,7 +8,7 @@ import { MaandGrafieken } from "./kosten-grafieken";
 type Antwoord = { aantal: number; meegeteld: number; ontbrekend: string[]; maanden: MaandKosten[] };
 
 const knop = (actief: boolean) =>
-  `rounded-md px-3 py-1.5 text-sm transition-colors ${actief ? "bg-accent text-nacht" : "bg-vlak-licht text-zacht hover:text-tekst"}`;
+  `rounded-md px-3 py-1.5 text-sm transition-colors ${actief ? "bg-accent text-inkt" : "bg-vlak-licht text-zacht hover:text-tekst"}`;
 
 /** Netkosten in het dataportaal: voor de gekozen aansluiting of de hele portefeuille. */
 export function NetkostenBlok({ aansluitingId, aantal }: { aansluitingId: string; aantal: number }) {
@@ -57,7 +57,7 @@ export function NetkostenBlok({ aansluitingId, aantal }: { aansluitingId: string
       ) : !huidig.a?.maanden.length ? (
         <p className="text-zacht">
           Vul de netbeheerder en tariefcategorie in om je netkosten te zien.{" "}
-          <Link href="/portaal/netkosten/aansluitingen" className="text-accent hover:underline">Naar netkosten</Link>
+          <Link href="/portaal/netkosten/aansluitingen" className="text-accent-tekst hover:underline">Naar netkosten</Link>
         </p>
       ) : (
         <>
@@ -70,7 +70,7 @@ export function NetkostenBlok({ aansluitingId, aantal }: { aansluitingId: string
               </>
             )}
             Opbouw per maand en de tijdsafhankelijke tarieven vanaf 2028 vind je bij{" "}
-            <Link href="/portaal/netkosten/aansluitingen" className="text-accent hover:underline">Netkosten</Link>.
+            <Link href="/portaal/netkosten/aansluitingen" className="text-accent-tekst hover:underline">Netkosten</Link>.
           </p>
         </>
       )}

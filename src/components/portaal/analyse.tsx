@@ -6,7 +6,7 @@ import { formaat, plusDagen } from "@/lib/meetdata/periode";
 import type { PortaalAansluiting } from "./dashboard";
 import { Legenda, LijnGrafiek, StaafGrafiek, type Reeks } from "./grafieken";
 
-const JAARKLEUREN = ["#4fc3e0", "#a9b6ca", "#7dd3a8", "#b49cf0", "#f08a8a"];
+const JAARKLEUREN = ["var(--color-data)", "var(--color-zacht)", "var(--color-terug)", "#8e5cc0", "#c8566b"];
 const MAANDEN = ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"];
 const MAANDEN_LANG = ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"];
 const DAGEN = ["ma", "di", "wo", "do", "vr", "za", "zo"];
@@ -75,7 +75,7 @@ function Status({ laden, fout, leeg }: { laden: boolean; fout: string | null; le
   return null;
 }
 
-const keuze = "rounded-md border border-lijn bg-nacht px-2.5 py-1.5 text-sm text-tekst focus:border-accent focus:outline-none";
+const keuze = "rounded-md border border-lijn bg-nacht px-2.5 py-1.5 text-sm text-tekst focus:border-accent-tekst focus:outline-none";
 
 export function Analyse({ aansluiting, bron = "/api/meetdata" }: { aansluiting: PortaalAansluiting; bron?: string }) {
   const id = aansluiting.id;
@@ -108,10 +108,10 @@ export function Analyse({ aansluiting, bron = "/api/meetdata" }: { aansluiting: 
   );
   const maandMetData = (m: number) => `${jaar}-${mm(m)}-01` <= laatste && `${jaar}-${mm(m)}-31` >= eerste;
   const profielReeksen = [
-    { sleutel: "jaar", naam: `Gemiddelde week ${jaar}`, kleur: "#a9b6ca", stippel: true, data: basis.data },
-    { sleutel: "maand", naam: `Gemiddelde week ${MAANDEN_LANG[maand]}`, kleur: "#4fc3e0", data: maandProfiel.data },
+    { sleutel: "jaar", naam: `Gemiddelde week ${jaar}`, kleur: "var(--color-zacht)", stippel: true, data: basis.data },
+    { sleutel: "maand", naam: `Gemiddelde week ${MAANDEN_LANG[maand]}`, kleur: "var(--color-data)", data: maandProfiel.data },
     ...(gekozenWeek
-      ? [{ sleutel: "week", naam: `Week ${gekozenWeek.nr}`, kleur: "#f2b544", data: weekProfiel.data }]
+      ? [{ sleutel: "week", naam: `Week ${gekozenWeek.nr}`, kleur: "var(--color-piek)", data: weekProfiel.data }]
       : []),
   ];
   const profielLaden = basis.laden || maandProfiel.laden || weekProfiel.laden;
@@ -191,7 +191,7 @@ export function Analyse({ aansluiting, bron = "/api/meetdata" }: { aansluiting: 
                     setWeek(null);
                   }}
                   className={`min-w-11 rounded-md px-2 py-1 text-xs font-medium capitalize transition-colors ${
-                    actief ? "bg-data text-nacht" : "border border-lijn text-zacht hover:border-tekst/40 hover:text-tekst"
+                    actief ? "bg-data text-white" : "border border-lijn text-zacht hover:border-tekst/40 hover:text-tekst"
                   } disabled:cursor-not-allowed disabled:opacity-35`}
                 >
                   {m}
@@ -217,11 +217,11 @@ export function Analyse({ aansluiting, bron = "/api/meetdata" }: { aansluiting: 
                   }}
                   title={`${formaat.dagMaand.format(new Date(`${w.start}T12:00:00Z`))} – ${formaat.dagMaand.format(new Date(`${eind}T12:00:00Z`))}`}
                   className={`rounded-md px-2 py-1 text-xs font-medium transition-colors ${
-                    actief ? "bg-accent text-nacht" : "border border-lijn text-zacht hover:border-tekst/40 hover:text-tekst"
+                    actief ? "bg-accent text-inkt" : "border border-lijn text-zacht hover:border-tekst/40 hover:text-tekst"
                   } disabled:cursor-not-allowed disabled:opacity-35`}
                 >
                   Wk {w.nr}
-                  <span className={`ml-1 font-normal ${actief ? "text-nacht/70" : "text-zacht/70"}`}>
+                  <span className={`ml-1 font-normal ${actief ? "text-inkt/80" : "text-zacht/70"}`}>
                     {Number(w.start.slice(8, 10))}/{Number(w.start.slice(5, 7))}
                   </span>
                 </button>
@@ -272,7 +272,7 @@ export function Analyse({ aansluiting, bron = "/api/meetdata" }: { aansluiting: 
               categorieen={MAANDEN}
               eenheid="kW"
               markeerMax
-              reeksen={[{ naam: "kW-max", kleur: "#4fc3e0", waarden: kwMax.w, extra: kwMax.ex }]}
+              reeksen={[{ naam: "kW-max", kleur: "var(--color-data)", waarden: kwMax.w, extra: kwMax.ex }]}
             />
           ) : (
             <Status laden={!!gekozenJaar?.laden} fout={gekozenJaar?.fout ?? null} />
@@ -287,12 +287,12 @@ export function Analyse({ aansluiting, bron = "/api/meetdata" }: { aansluiting: 
                 categorieen={jaren.data.jaren.map((j) => String(j.jaar))}
                 eenheid="MWh"
                 reeksen={[
-                  { naam: "Afname", kleur: "#4fc3e0", waarden: jaren.data.jaren.map((j) => j.afname_kwh / 1000) },
-                  { naam: "Teruglevering", kleur: "#7dd3a8", waarden: jaren.data.jaren.map((j) => j.teruglevering_kwh / 1000) },
+                  { naam: "Afname", kleur: "var(--color-data)", waarden: jaren.data.jaren.map((j) => j.afname_kwh / 1000) },
+                  { naam: "Teruglevering", kleur: "var(--color-terug)", waarden: jaren.data.jaren.map((j) => j.teruglevering_kwh / 1000) },
                 ]}
               />
               <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
-                <Legenda items={[{ naam: "Afname", kleur: "#4fc3e0" }, { naam: "Teruglevering", kleur: "#7dd3a8" }]} />
+                <Legenda items={[{ naam: "Afname", kleur: "var(--color-data)" }, { naam: "Teruglevering", kleur: "var(--color-terug)" }]} />
                 {jaren.data.jaren.length < 2 && (
                   <p className="text-xs text-zacht">Meer jaren verschijnen hier zodra er meer meetdata is.</p>
                 )}

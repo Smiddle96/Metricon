@@ -5,7 +5,7 @@ import { useState, useTransition } from "react";
 import { bewaarAansluiting } from "./actions";
 
 const veld =
-  "w-full rounded-md border border-lijn bg-nacht px-2.5 py-1.5 text-sm text-tekst placeholder:text-zacht/60 focus:border-accent focus:outline-none";
+  "w-full rounded-md border border-lijn bg-nacht px-2.5 py-1.5 text-sm text-tekst placeholder:text-zacht/60 focus:border-accent-tekst focus:outline-none";
 
 // Eigen naam en kenmerk van een aansluiting, direct in het register aan te passen.
 export function NaamCel({ id, naam, kenmerk }: { id: string; naam: string | null; kenmerk: string | null }) {
@@ -27,7 +27,7 @@ export function NaamCel({ id, naam, kenmerk }: { id: string; naam: string | null
           type="button"
           onClick={() => setBewerken(true)}
           aria-label={`Naam en kenmerk wijzigen${naam ? ` van ${naam}` : ""}`}
-          className="shrink-0 rounded-md px-2 py-1 text-xs text-accent hover:bg-vlak-licht"
+          className="shrink-0 rounded-md px-2 py-1 text-xs text-accent-tekst hover:bg-vlak-licht"
         >
           Wijzigen
         </button>
@@ -59,7 +59,7 @@ export function NaamCel({ id, naam, kenmerk }: { id: string; naam: string | null
       </label>
       {fout && <p role="alert" className="text-xs text-fout">{fout}</p>}
       <div className="flex gap-2">
-        <button type="submit" disabled={bezig} className="rounded-md bg-accent px-3 py-1.5 text-xs font-medium text-nacht hover:bg-accent-licht disabled:opacity-60">
+        <button type="submit" disabled={bezig} className="rounded-md bg-accent px-3 py-1.5 text-xs font-medium text-inkt hover:bg-accent-licht disabled:opacity-60">
           {bezig ? "Opslaan…" : "Opslaan"}
         </button>
         <button

@@ -30,21 +30,21 @@ function Persoon() {
     <svg viewBox="0 0 220 230" className="h-auto w-full" aria-hidden="true">
       <defs>
         <linearGradient id="rand" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#4fc3e0" stopOpacity="0.55" />
-          <stop offset="45%" stopColor="#4fc3e0" stopOpacity="0" />
+          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.55" />
+          <stop offset="45%" stopColor="#ffffff" stopOpacity="0" />
         </linearGradient>
       </defs>
       {/* stoelleuning */}
-      <rect x="38" y="112" width="144" height="118" rx="26" fill="#121b2b" />
-      <rect x="38" y="112" width="144" height="118" rx="26" fill="none" stroke="#1f2d45" strokeWidth="2" />
+      <rect x="38" y="112" width="144" height="118" rx="26" fill="#2b3750" />
+      <rect x="38" y="112" width="144" height="118" rx="26" fill="none" stroke="#3b4966" strokeWidth="2" />
       {/* schouders en romp */}
-      <path d="M30 230 C30 168 60 138 110 136 C160 138 190 168 190 230 Z" fill="#1b2638" />
+      <path d="M30 230 C30 168 60 138 110 136 C160 138 190 168 190 230 Z" fill="#3f4e6d" />
       <path d="M30 230 C30 168 60 138 110 136 C160 138 190 168 190 230 Z" fill="url(#rand)" opacity="0.5" />
       {/* nek */}
-      <rect x="96" y="106" width="28" height="36" rx="10" fill="#2a3346" />
+      <rect x="96" y="106" width="28" height="36" rx="10" fill="#c99f7c" />
       {/* hoofd met haar */}
-      <ellipse cx="110" cy="80" rx="38" ry="44" fill="#232d3f" />
-      <path d="M72 78 C72 46 92 34 110 34 C132 34 150 48 149 80 C140 64 124 58 110 58 C94 58 80 64 72 78 Z" fill="#141b28" />
+      <ellipse cx="110" cy="80" rx="38" ry="44" fill="#2a3346" />
+      <path d="M72 78 C72 46 92 34 110 34 C132 34 150 48 149 80 C140 64 124 58 110 58 C94 58 80 64 72 78 Z" fill="#1a2336" />
       <ellipse cx="110" cy="80" rx="38" ry="44" fill="url(#rand)" opacity="0.45" />
     </svg>
   );
@@ -90,10 +90,10 @@ export function PortaalScroll() {
                     stap === i ? "border-accent" : "border-lijn"
                   } ${stap === i ? "" : "hidden lg:block"}`}
                 >
-                  <h3 className={`text-lg font-semibold transition-colors ${stap === i ? "text-tekst" : "text-zacht/70"}`}>
+                  <h3 className={`text-lg font-semibold transition-colors ${stap === i ? "text-tekst" : "text-zacht/85"}`}>
                     {s.titel}
                   </h3>
-                  <p className={`mt-1 leading-relaxed transition-colors ${stap === i ? "text-zacht" : "text-zacht/50"}`}>
+                  <p className={`mt-1 leading-relaxed transition-colors ${stap === i ? "text-zacht" : "text-zacht/80"}`}>
                     {s.tekst}
                   </p>
                 </li>
@@ -105,8 +105,8 @@ export function PortaalScroll() {
           <div className="relative">
             <div aria-hidden="true" className="absolute -inset-10 -z-10 rounded-full bg-data/10 blur-3xl" />
             {/* monitor */}
-            <div className="rounded-2xl border border-lijn bg-[#05090f] p-2 shadow-[0_30px_80px_-30px_rgba(79,195,224,0.35)]">
-              <div className="relative aspect-[16/9] overflow-hidden rounded-lg bg-[#0d1728] text-[11px] text-tekst sm:text-xs">
+            <div className="rounded-2xl border border-lijn bg-inkt p-2 shadow-[0_30px_80px_-30px_rgba(26,35,54,0.45)]">
+              <div className="relative aspect-[16/9] overflow-hidden rounded-lg bg-vlak text-[11px] text-tekst sm:text-xs">
                 {/* bovenbalk */}
                 <div className="flex items-center justify-between border-b border-lijn px-3 py-2">
                   <span className="font-semibold">Metricon dataportal</span>
@@ -172,7 +172,7 @@ export function PortaalScroll() {
                     stap === 1 ? "translate-y-0 opacity-100" : "-translate-y-3 opacity-0"
                   }`}
                 >
-                  <p className="flex items-center gap-1.5 font-semibold text-accent">
+                  <p className="flex items-center gap-1.5 font-semibold text-accent-tekst">
                     <span className="h-1.5 w-1.5 rounded-full bg-accent" />
                     Piek nadert je grens
                   </p>
@@ -219,9 +219,9 @@ export function PortaalScroll() {
               </div>
             </div>
             {/* voet en bureau */}
-            <div aria-hidden="true" className="mx-auto h-6 w-16 bg-gradient-to-b from-[#1b2638] to-[#111a29]" />
-            <div aria-hidden="true" className="mx-auto h-2 w-40 rounded-t-md bg-[#1b2638]" />
-            <div aria-hidden="true" className="h-3 rounded-md bg-gradient-to-b from-[#1d2a40] to-[#121c2d]" />
+            <div aria-hidden="true" className="mx-auto h-6 w-16 bg-gradient-to-b from-[#8d97aa] to-[#b4bccb]" />
+            <div aria-hidden="true" className="mx-auto h-2 w-40 rounded-t-md bg-[#a3adbe]" />
+            <div aria-hidden="true" className="h-3 rounded-md bg-gradient-to-b from-[#cfd5e0] to-[#b9c1cf]" />
             {/* persoon, op de rug gezien */}
             <div aria-hidden="true" className="absolute -bottom-6 left-[3%] w-[22%] max-w-[270px] sm:-bottom-8 sm:left-[7%] sm:w-[34%]">
               <Persoon />

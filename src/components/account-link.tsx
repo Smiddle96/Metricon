@@ -16,7 +16,7 @@ export function AccountLink() {
   }, []);
 
   return ingelogd ? (
-    <Link href="/portaal" className="flex items-center gap-2 rounded-md px-3 py-2 text-tekst hover:text-accent">
+    <Link href="/portaal" className="flex items-center gap-2 rounded-md px-3 py-2 text-tekst hover:text-accent-tekst">
       <span aria-hidden="true" className="h-2 w-2 rounded-full bg-terug" />
       Mijn omgeving
     </Link>

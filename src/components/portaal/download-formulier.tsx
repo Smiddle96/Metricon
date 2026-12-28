@@ -9,7 +9,7 @@ const PER_DAG: Record<Resolutie, number> = { kwartier: 96, uur: 24, dag: 1, maan
 const MAX_REGELS = 600_000;
 const getal = new Intl.NumberFormat("nl-NL", { maximumFractionDigits: 0 });
 const lang = (d: string) => formaat.datum.format(new Date(`${d}T12:00:00Z`));
-const veld = "rounded-md border border-lijn bg-nacht px-3 py-2 text-sm text-tekst focus:border-accent focus:outline-none [color-scheme:dark]";
+const veld = "rounded-md border border-lijn bg-nacht px-3 py-2 text-sm text-tekst focus:border-accent-tekst focus:outline-none";
 
 function Stap({ nr, titel, children }: { nr: number; titel: string; children: React.ReactNode }) {
   return (
@@ -69,7 +69,7 @@ export function DownloadFormulier({ aansluitingen }: { aansluitingen: PortaalAan
           <button
             type="button"
             onClick={() => setGekozen(alles ? [] : aansluitingen.map((a) => a.id))}
-            className="text-accent hover:underline"
+            className="text-accent-tekst hover:underline"
           >
             {alles ? "Niets selecteren" : "Alles selecteren"}
           </button>
@@ -84,7 +84,7 @@ export function DownloadFormulier({ aansluitingen }: { aansluitingen: PortaalAan
                     type="checkbox"
                     checked={aan}
                     onChange={() => setGekozen((g) => (aan ? g.filter((x) => x !== a.id) : [...g, a.id]))}
-                    className="mt-1 h-4 w-4 accent-[#f2b544]"
+                    className="mt-1 h-4 w-4 accent-accent"
                   />
                   <span className="min-w-0">
                     <span className="block text-sm text-tekst">{aansluitingNaam(a)}</span>
@@ -114,7 +114,7 @@ export function DownloadFormulier({ aansluitingen }: { aansluitingen: PortaalAan
                   setVan(p.van);
                   setTm(p.tm);
                 }}
-                className={`rounded-full border px-3 py-1 text-sm ${actief ? "border-accent bg-accent-zacht text-accent" : "border-lijn text-zacht hover:text-tekst"}`}
+                className={`rounded-full border px-3 py-1 text-sm ${actief ? "border-accent bg-accent-zacht text-accent-tekst" : "border-lijn text-zacht hover:text-tekst"}`}
               >
                 {p.label}
               </button>
@@ -143,7 +143,7 @@ export function DownloadFormulier({ aansluitingen }: { aansluitingen: PortaalAan
               role="radio"
               aria-checked={interval === r}
               onClick={() => kiesInterval(r)}
-              className={`rounded-md border px-4 py-2 text-sm ${interval === r ? "border-accent bg-accent-zacht text-accent" : "border-lijn text-zacht hover:text-tekst"}`}
+              className={`rounded-md border px-4 py-2 text-sm ${interval === r ? "border-accent bg-accent-zacht text-accent-tekst" : "border-lijn text-zacht hover:text-tekst"}`}
             >
               {RESOLUTIE_LABEL[r]}
             </button>
@@ -172,11 +172,11 @@ export function DownloadFormulier({ aansluitingen }: { aansluitingen: PortaalAan
           )}
         </div>
         {fout ? (
-          <span aria-disabled="true" className="cursor-not-allowed rounded-md bg-accent/40 px-5 py-2.5 font-medium text-nacht">
+          <span aria-disabled="true" className="cursor-not-allowed rounded-md bg-accent/40 px-5 py-2.5 font-medium text-inkt">
             Downloaden
           </span>
         ) : (
-          <a href={href} className="rounded-md bg-accent px-5 py-2.5 font-medium text-nacht hover:bg-accent-licht">
+          <a href={href} className="rounded-md bg-accent px-5 py-2.5 font-medium text-inkt hover:bg-accent-licht">
             Downloaden
           </a>
         )}
