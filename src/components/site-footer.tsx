@@ -9,14 +9,14 @@ export function SiteFooter() {
           <Logo />
           <p className="mt-4 text-sm leading-relaxed text-tekst/75">
             Meetbedrijf voor hoofdmeters elektriciteit, tussenmeters, brutoproductiemeters en MLOEA&apos;s,
-            met een dataportal waarin je je meetdata in één klik downloadt.
+            met een dataportaal waarin je je meetdata in één klik downloadt.
           </p>
         </div>
         <div>
           <h2 className="text-sm font-semibold">Metricon</h2>
           <ul className="mt-3 space-y-2 text-sm text-tekst/75">
             <li><Link href="/#meters" className="hover:text-tekst">Meters</Link></li>
-            <li><Link href="/#dataportal" className="hover:text-tekst">Dataportal</Link></li>
+            <li><Link href="/#dataportaal" className="hover:text-tekst">Dataportaal</Link></li>
             <li><Link href="/kennisbank" className="hover:text-tekst">Kennisbank</Link></li>
             <li><Link href="/over-ons" className="hover:text-tekst">Over ons</Link></li>
             <li><Link href="/#offerte" className="hover:text-tekst">Offerte aanvragen</Link></li>

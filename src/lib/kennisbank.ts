@@ -16,7 +16,7 @@ export const kennisbank: Kennisitem[] = [
     id: "wat-doet-metricon",
     vraag: "Wat doet Metricon?",
     antwoord:
-      "Metricon is een meetbedrijf voor grootverbruik. We verzorgen hoofdmeters elektriciteit, tussenmeters, brutoproductiemeters en MLOEA's: plaatsen, beheren en uitlezen. Je meetdata zie je in ons dataportal, waar je haar ook in één klik downloadt. Je hebt één aanspreekpunt voor alles.",
+      "Metricon is een meetbedrijf voor grootverbruik. We verzorgen hoofdmeters elektriciteit, tussenmeters, brutoproductiemeters en MLOEA's: plaatsen, beheren en uitlezen. Je meetdata zie je in ons dataportaal, waar je haar ook in één klik downloadt. Je hebt één aanspreekpunt voor alles.",
     trefwoorden: ["wat doet", "wie zijn", "metricon", "meetbedrijf", "dienst", "aanbieden"],
     faq: true,
   },
@@ -24,7 +24,7 @@ export const kennisbank: Kennisitem[] = [
     id: "meters",
     vraag: "Welke meters verzorgen jullie?",
     antwoord:
-      "Hoofdmeters elektriciteit voor je grootverbruikaansluiting, tussenmeters voor submetingen achter de hoofdmeter, brutoproductiemeters (BPM) voor de productie van bijvoorbeeld je zonne-installatie, en MLOEA's: een eigen meting per allocatiepunt als je meerdere leveranciers op één aansluiting hebt. Je kunt ze combineren; in het dataportal zie je alle meters naast elkaar. In de kennisbank lees je meer per type meter.",
+      "Hoofdmeters elektriciteit voor je grootverbruikaansluiting, tussenmeters voor submetingen achter de hoofdmeter, brutoproductiemeters (BPM) voor de productie van bijvoorbeeld je zonne-installatie, en MLOEA's: een eigen meting per allocatiepunt als je meerdere leveranciers op één aansluiting hebt. Je kunt ze combineren; in het dataportaal zie je alle meters naast elkaar. In de kennisbank lees je meer per type meter.",
     trefwoorden: ["welke meters", "meters", "soorten meters", "type meter", "wat meten"],
     faq: true,
   },
@@ -63,7 +63,7 @@ export const kennisbank: Kennisitem[] = [
     id: "kosten",
     vraag: "Wat kost het?",
     antwoord:
-      "Je betaalt een vaste, scherpe prijs per meter, afhankelijk van het type meter en of je realtime data wilt. Het dataportal zit bij de prijs inbegrepen. Vraag een offerte aan, dan krijg je een prijs voor jouw situatie.",
+      "Je betaalt een vaste, scherpe prijs per meter, afhankelijk van het type meter en of je realtime data wilt. Het dataportaal zit bij de prijs inbegrepen. Vraag een offerte aan, dan krijg je een prijs voor jouw situatie.",
     trefwoorden: ["wat kost", "kost", "prijs", "tarief", "betalen", "euro", "duur", "goedkoop", "offerte", "scherp"],
     faq: true,
   },
@@ -84,18 +84,18 @@ export const kennisbank: Kennisitem[] = [
     faq: true,
   },
   {
-    id: "dataportal",
-    vraag: "Wat kan ik in het dataportal?",
+    id: "dataportaal",
+    vraag: "Wat kan ik in het dataportaal?",
     antwoord:
       "Je ziet je meetdata per kwartier, uur, dag, maand en jaar, voor elke aansluiting. Je ziet je kW-max per maand, een gemiddeld weekprofiel en je verbruik per jaar naast elkaar. Je downloadt je meetdata als CSV, over elke periode, in het interval dat je kiest en voor meerdere aansluitingen tegelijk.",
-    trefwoorden: ["portal", "dataportal", "portaal", "dashboard", "grafiek", "analyse", "inzicht", "inloggen"],
+    trefwoorden: ["portal", "dataportal", "dataportaal", "portaal", "dashboard", "grafiek", "analyse", "inzicht", "inloggen"],
     faq: true,
   },
   {
     id: "downloaden",
     vraag: "Hoe download ik mijn meetdata?",
     antwoord:
-      "In het dataportal kies je de aansluitingen, de periode en het interval (15 minuten, uur, dag of maand) en klik je op downloaden. Je krijgt één CSV-bestand, dat je direct in Excel opent.",
+      "In het dataportaal kies je de aansluitingen, de periode en het interval (15 minuten, uur, dag of maand) en klik je op downloaden. Je krijgt één CSV-bestand, dat je direct in Excel opent.",
     trefwoorden: ["download", "downloaden", "export", "exporteren", "csv", "excel", "kwartierwaarden", "data ophalen"],
   },
   {
@@ -109,7 +109,7 @@ export const kennisbank: Kennisitem[] = [
     id: "transportvermogen",
     vraag: "Wat heb ik aan inzicht in mijn transportvermogen?",
     antwoord:
-      "Ga je boven je gecontracteerd transportvermogen, dan kan dat extra kosten geven en bij netcongestie problemen opleveren. In het dataportal zie je hoe dicht je pieken bij je grens komen en kun je een melding instellen, bijvoorbeeld bij 90%. Zo zie je ook of je contract past bij je werkelijke gebruik.",
+      "Ga je boven je gecontracteerd transportvermogen, dan kan dat extra kosten geven en bij netcongestie problemen opleveren. In het dataportaal zie je hoe dicht je pieken bij je grens komen en kun je een melding instellen, bijvoorbeeld bij 90%. Zo zie je ook of je contract past bij je werkelijke gebruik.",
     trefwoorden: ["transportvermogen", "piek", "pieken", "overschrijding", "netcongestie", "gecontracteerd", "kw"],
   },
   {
@@ -123,7 +123,7 @@ export const kennisbank: Kennisitem[] = [
     id: "privacy",
     vraag: "Wat gebeurt er met mijn data?",
     antwoord:
-      "Je meetdata is van jou. We gebruiken haar om je de meetdienst en het dataportal te leveren en delen haar niet met anderen voor hun eigen doeleinden. Meer staat in onze privacyverklaring.",
+      "Je meetdata is van jou. We gebruiken haar om je de meetdienst en het dataportaal te leveren en delen haar niet met anderen voor hun eigen doeleinden. Meer staat in onze privacyverklaring.",
     trefwoorden: ["privacy", "avg", "gdpr", "gegevens", "veilig", "beveiliging", "data van mij"],
   },
   {

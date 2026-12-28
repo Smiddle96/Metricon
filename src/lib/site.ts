@@ -24,7 +24,7 @@ export const SITE_URL = huidigeUrl();
 export const SITE_NAAM = "Metricon";
 
 export const SITE_OMSCHRIJVING =
-  "Metricon is een meetbedrijf voor grootverbruik: hoofdmeters elektriciteit, tussenmeters, brutoproductiemeters en MLOEA's. Snelle klantenservice, scherpe prijzen en een dataportal waarin je je meetdata in één klik downloadt.";
+  "Metricon is een meetbedrijf voor grootverbruik: hoofdmeters elektriciteit, tussenmeters, brutoproductiemeters en MLOEA's. Snelle klantenservice, scherpe prijzen en een dataportaal waarin je je meetdata in één klik downloadt.";
 
 /** Pagina's die nooit in zoekmachines horen. */
 export const PRIVE_PADEN = [

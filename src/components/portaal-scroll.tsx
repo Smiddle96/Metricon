@@ -73,13 +73,13 @@ export function PortaalScroll() {
   }, []);
 
   return (
-    <section ref={sectie} id="dataportal" aria-labelledby="dataportal-titel" className="relative h-[300vh] scroll-mt-16">
+    <section ref={sectie} id="dataportaal" aria-labelledby="dataportaal-titel" className="relative h-[300vh] scroll-mt-16">
       <div className="sticky top-16 flex h-[calc(100vh-4rem)] items-center overflow-hidden">
         <div className="mx-auto grid w-full max-w-6xl items-center gap-8 px-5 lg:grid-cols-[0.85fr_1.65fr] lg:gap-14">
           {/* uitleg per stap */}
           <div>
-            <h2 id="dataportal-titel" className="text-3xl font-semibold tracking-tight sm:text-4xl">
-              Het dataportal
+            <h2 id="dataportaal-titel" className="text-3xl font-semibold tracking-tight sm:text-4xl">
+              Het dataportaal
             </h2>
             <ol className="mt-6 space-y-2 lg:mt-8 lg:space-y-6">
               {stappen.map((s, i) => (
@@ -109,7 +109,7 @@ export function PortaalScroll() {
               <div className="relative aspect-[16/9] overflow-hidden rounded-lg bg-vlak text-[11px] text-tekst sm:text-xs">
                 {/* bovenbalk */}
                 <div className="op-donker flex items-center justify-between bg-diep px-3 py-2">
-                  <span className="font-semibold">Metricon dataportal</span>
+                  <span className="font-semibold">Metricon dataportaal</span>
                   <span className="rounded-full border border-lijn px-2 py-0.5 text-[10px] text-zacht">Voorbeelddata</span>
                 </div>
                 <div className="flex h-[calc(100%-2.25rem)]">

@@ -75,7 +75,7 @@ export default function OverOns() {
             gecertificeerd en onderhouden volgens die eisen, en de gevalideerde
             meetdata gaat naar netbeheerder en leverancier. Voor jou blijft het
             simpel: één contract, één factuur, één aanspreekpunt en één
-            dataportal voor je hoofdmeters elektriciteit, tussenmeters, brutoproductiemeters en MLOEA&apos;s.
+            dataportaal voor je hoofdmeters elektriciteit, tussenmeters, brutoproductiemeters en MLOEA&apos;s.
           </p>
         </div>
       </section>

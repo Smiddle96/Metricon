@@ -76,7 +76,7 @@ export function Terrein() {
     <div>
       <div
         ref={vak}
-        className="relative h-[330px] sm:h-[560px] lg:h-[620px]"
+        className="relative -mx-5 h-[330px] sm:mx-0 sm:h-[560px] lg:h-[700px]"
       >
         <Vangnet>
           <TerreinScene

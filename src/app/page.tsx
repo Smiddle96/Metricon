@@ -20,10 +20,10 @@ const pijlers = [
   {
     titel: "Scherpe prijzen",
     tekst:
-      "Een vaste prijs per meter, zonder verrassingen achteraf. Het dataportal zit erbij inbegrepen.",
+      "Een vaste prijs per meter, zonder verrassingen achteraf. Het dataportaal zit erbij inbegrepen.",
   },
   {
-    titel: "Een dataportal dat werkt",
+    titel: "Een dataportaal dat werkt",
     tekst:
       "Al je meters op één plek, per kwartier, met analyses die je iets vertellen. En je data download je in één klik.",
   },
@@ -105,7 +105,7 @@ const stappen = [
   },
   {
     titel: "Inloggen",
-    tekst: "Zodra je data binnenkomt, log je in op het dataportal. Collega's geef je zelf toegang.",
+    tekst: "Zodra je data binnenkomt, log je in op het dataportaal. Collega's geef je zelf toegang.",
   },
 ];
 
@@ -125,7 +125,7 @@ export default function Home() {
           <div className="max-w-md">
             <p className="text-lg leading-relaxed text-zacht">
               Metricon verzorgt hoofdmeters elektriciteit, tussenmeters, brutoproductiemeters en MLOEA&apos;s
-              voor grootverbruik. Tegen een scherpe prijs, met een dataportal
+              voor grootverbruik. Tegen een scherpe prijs, met een dataportaal
               waarin je je meetdata ziet en in één klik downloadt.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
@@ -163,7 +163,7 @@ export default function Home() {
         <h2 className="max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">Welke meters we verzorgen</h2>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-zacht">
           Eén meetbedrijf voor al je meters. Plaatsen, beheren, uitlezen en de
-          data in je dataportal.
+          data in je dataportaal.
         </p>
         <div className="mt-10 overflow-hidden rounded-xl border border-lijn bg-vlak">
           {meters.map((m, i) => (
@@ -184,13 +184,13 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Dataportal */}
+      {/* Dataportaal */}
       <div className="pt-16">
         <PortaalScroll />
       </div>
       <PortaalDemo />
       <section className="mx-auto w-full max-w-6xl px-5 pt-20">
-        <h2 className="text-xl font-semibold tracking-tight">Verder in het dataportal</h2>
+        <h2 className="text-xl font-semibold tracking-tight">Verder in het dataportaal</h2>
         <dl className="mt-6 grid gap-x-12 gap-y-8 border-t border-lijn pt-8 sm:grid-cols-3">
           {functies.map((f) => (
             <div key={f.titel}>

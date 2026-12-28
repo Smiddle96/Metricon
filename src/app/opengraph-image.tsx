@@ -10,7 +10,7 @@ export default function Image() {
     (
       <OgKaart
         kop="Meetbedrijf voor grootverbruik"
-        onder="Hoofdmeters, tussenmeters, brutoproductiemeters en MLOEA's. Met een dataportal dat je echt gebruikt."
+        onder="Hoofdmeters, tussenmeters, brutoproductiemeters en MLOEA's. Met een dataportaal dat je echt gebruikt."
       />
     ),
     size,

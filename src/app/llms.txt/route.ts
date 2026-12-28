@@ -11,7 +11,7 @@ export function GET() {
     "",
     "## Belangrijkste pagina's",
     "",
-    `- [Startpagina](${SITE_URL}/): welke meters we verzorgen, het dataportal en offerte aanvragen`,
+    `- [Startpagina](${SITE_URL}/): welke meters we verzorgen, het dataportaal en offerte aanvragen`,
     `- [Kennisbank](${SITE_URL}/kennisbank): uitleg over meters, meetdata en overstappen`,
     `- [Over ons](${SITE_URL}/over-ons): wie we zijn en hoe we werken`,
     "",

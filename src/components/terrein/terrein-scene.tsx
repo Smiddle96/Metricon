@@ -72,24 +72,27 @@ type SceneProps = {
 /* ---------- camera: past de zoom aan de breedte aan ---------- */
 function Camera() {
   const { size } = useThree();
-  const zoom = Math.min(size.width / 27, size.height / 20.5);
+  const zoom = Math.min(size.width / 32, size.height / 22.5);
   return <OrthographicCamera makeDefault position={[13, 12, 15]} zoom={zoom} near={-50} far={200} />;
 }
 
-/* ---------- ondergrond ---------- */
+/* ---------- ondergrond: loopt van x = -10,5 tot 17,6 ---------- */
+const BREEDTE = 28.1;
+const MIDDEN = 3.55;
+
 function Plaat() {
   return (
     <group>
-      <RoundedBox args={[21, 0.5, 14]} radius={0.25} position={[0, -0.25, 0.5]} receiveShadow>
+      <RoundedBox args={[BREEDTE, 0.5, 14]} radius={0.25} position={[MIDDEN, -0.25, 0.5]} receiveShadow>
         <meshStandardMaterial color={KLEUR.plaat} roughness={0.95} />
       </RoundedBox>
-      <mesh position={[0, -0.62, 0.5]}>
-        <boxGeometry args={[20.6, 0.3, 13.6]} />
+      <mesh position={[MIDDEN, -0.62, 0.5]}>
+        <boxGeometry args={[BREEDTE - 0.4, 0.3, 13.6]} />
         <meshStandardMaterial color={KLEUR.plaatRand} />
       </mesh>
       {/* weg */}
-      <mesh rotation-x={-Math.PI / 2} position={[0, 0.005, -1.9]} receiveShadow>
-        <planeGeometry args={[20, 0.9]} />
+      <mesh rotation-x={-Math.PI / 2} position={[MIDDEN, 0.005, -1.9]} receiveShadow>
+        <planeGeometry args={[BREEDTE - 1, 0.9]} />
         <meshStandardMaterial color={KLEUR.pad} />
       </mesh>
     </group>
@@ -359,6 +362,164 @@ function Boom({ pos, s = 1 }: { pos: [number, number]; s?: number }) {
   );
 }
 
+/* ---------- batterij: twee containers met een laadstand die op- en afloopt ---------- */
+function Batterij({ beweging }: { beweging: boolean }) {
+  const stand = useRef<THREE.Group>(null);
+  useFrame(({ clock }) => {
+    if (!stand.current) return;
+    // 0..1..0: laden en ontladen
+    const vol = beweging ? 0.55 - 0.5 * Math.cos(clock.elapsedTime * 0.5) : 0.7;
+    stand.current.children.forEach((blok, i) => {
+      const deel = (i % 5) / 5;
+      ((blok as THREE.Mesh).material as THREE.MeshBasicMaterial).color.set(vol > deel ? "#23a06b" : "#c3cad7");
+    });
+  });
+  const xs = [6.9, 9.1];
+  return (
+    <group position={[0, 0, -0.35]}>
+      <mesh position={[8, 0.03, 0]} receiveShadow>
+        <boxGeometry args={[4.5, 0.06, 1.5]} />
+        <meshStandardMaterial color="#c9d0dc" />
+      </mesh>
+      {xs.map((x) => (
+        <group key={x} position={[x, 0, 0]}>
+          <mesh position={[0, 0.14, 0]}>
+            <boxGeometry args={[1.9, 0.16, 0.95]} />
+            <meshStandardMaterial color={KLEUR.kast} />
+          </mesh>
+          <mesh position={[0, 0.76, 0]} castShadow receiveShadow>
+            <boxGeometry args={[2, 1.1, 1]} />
+            <meshStandardMaterial color={KLEUR.gebouw} roughness={0.7} />
+          </mesh>
+          <mesh position={[0, 1.33, 0]}>
+            <boxGeometry args={[2.04, 0.06, 1.04]} />
+            <meshStandardMaterial color={KLEUR.product} />
+          </mesh>
+          {/* ventilatie op het dak */}
+          {[-0.55, 0.55].map((v) => (
+            <mesh key={v} position={[v, 1.42, 0]} castShadow>
+              <cylinderGeometry args={[0.24, 0.24, 0.12, 20]} />
+              <meshStandardMaterial color={KLEUR.machine} />
+            </mesh>
+          ))}
+          {/* bliksemschicht op de kopse kant */}
+          <mesh geometry={BLIKSEM} position={[1.002, 0.78, 0]} rotation-y={Math.PI / 2} scale={[0.36, 0.36, 0.05]}>
+            <meshBasicMaterial color={KLEUR.meter} toneMapped={false} />
+          </mesh>
+        </group>
+      ))}
+      <group ref={stand}>
+        {xs.flatMap((x) =>
+          [0, 1, 2, 3, 4].map((i) => (
+            <mesh key={`${x}${i}`} position={[x - 0.66 + i * 0.33, 0.78, 0.506]}>
+              <planeGeometry args={[0.25, 0.62]} />
+              <meshBasicMaterial color="#23a06b" toneMapped={false} />
+            </mesh>
+          )),
+        )}
+      </group>
+    </group>
+  );
+}
+
+/* ---------- laadplein ---------- */
+function Auto({ pos, kleur, omgekeerd = false }: { pos: [number, number]; kleur: string; omgekeerd?: boolean }) {
+  return (
+    <group position={[pos[0], 0.05, pos[1]]} rotation-y={omgekeerd ? Math.PI : 0}>
+      <RoundedBox args={[0.82, 0.32, 1.8]} radius={0.12} position={[0, 0.32, 0]} castShadow>
+        <meshStandardMaterial color={kleur} roughness={0.45} />
+      </RoundedBox>
+      <RoundedBox args={[0.68, 0.3, 0.95]} radius={0.1} position={[0, 0.58, 0.1]} castShadow>
+        <meshStandardMaterial color="#2b3a55" roughness={0.3} />
+      </RoundedBox>
+      <mesh position={[0, 0.735, 0.1]}>
+        <boxGeometry args={[0.52, 0.02, 0.62]} />
+        <meshStandardMaterial color={kleur} roughness={0.45} />
+      </mesh>
+      {[-0.39, 0.39].flatMap((x) =>
+        [-0.55, 0.55].map((z) => (
+          <mesh key={`${x}${z}`} position={[x, 0.17, z]} rotation-z={Math.PI / 2}>
+            <cylinderGeometry args={[0.17, 0.17, 0.12, 16]} />
+            <meshStandardMaterial color="#1a2336" />
+          </mesh>
+        )),
+      )}
+    </group>
+  );
+}
+
+const VAKKEN = [12.3, 13.5, 14.7, 15.9];
+const PAALRIJ = 2.7; // laadpalen in het midden, auto's aan beide kanten
+const AUTOS: { vak: number; kant: 1 | -1; kleur: string }[] = [
+  { vak: 0, kant: -1, kleur: "#f4f6fa" },
+  { vak: 2, kant: -1, kleur: "#e9b65b" },
+  { vak: 3, kant: -1, kleur: "#4f8fb0" },
+  { vak: 0, kant: 1, kleur: "#e9b65b" },
+  { vak: 1, kant: 1, kleur: "#f4f6fa" },
+  { vak: 3, kant: 1, kleur: "#34507d" },
+];
+
+function Laadplein() {
+  return (
+    <group>
+      <mesh position={[14.1, 0.025, PAALRIJ]} receiveShadow>
+        <boxGeometry args={[5.3, 0.05, 6]} />
+        <meshStandardMaterial color="#aeb8c9" roughness={0.95} />
+      </mesh>
+      {/* inrit vanaf de weg */}
+      <mesh position={[14.1, 0.012, -0.9]} receiveShadow>
+        <boxGeometry args={[1.7, 0.024, 1.3]} />
+        <meshStandardMaterial color={KLEUR.pad} />
+      </mesh>
+      {/* belijning */}
+      {[11.7, 12.9, 14.1, 15.3, 16.5].flatMap((x) =>
+        [-1, 1].map((k) => (
+          <mesh key={`${x}${k}`} rotation-x={-Math.PI / 2} position={[x, 0.056, PAALRIJ + k * 1.6]}>
+            <planeGeometry args={[0.05, 2]} />
+            <meshBasicMaterial color="#ffffff" />
+          </mesh>
+        )),
+      )}
+      {VAKKEN.map((x) => (
+        <group key={x} position={[x, 0.05, PAALRIJ]}>
+          <mesh position={[0, 0.55, 0]} castShadow>
+            <boxGeometry args={[0.3, 1.1, 0.24]} />
+            <meshStandardMaterial color={KLEUR.kast} />
+          </mesh>
+          <mesh position={[0, 0.82, 0.125]}>
+            <planeGeometry args={[0.2, 0.26]} />
+            <meshBasicMaterial color={KLEUR.raam} toneMapped={false} />
+          </mesh>
+          <mesh position={[0, 1.13, 0]}>
+            <boxGeometry args={[0.34, 0.07, 0.28]} />
+            <meshStandardMaterial color={KLEUR.product} />
+          </mesh>
+        </group>
+      ))}
+      {AUTOS.map((a) => {
+        const x = VAKKEN[a.vak];
+        const k = a.kant;
+        return (
+          <group key={`${a.vak}${k}`}>
+            <Auto pos={[x, PAALRIJ + k * 1.65]} kleur={a.kleur} omgekeerd={k === -1} />
+            {/* laadkabel */}
+            <Line
+              points={[
+                [x + 0.15, 0.75, PAALRIJ + k * 0.1],
+                [x + 0.27, 0.42, PAALRIJ + k * 0.35],
+                [x + 0.27, 0.3, PAALRIJ + k * 0.6],
+                [x + 0.2, 0.42, PAALRIJ + k * 0.82],
+              ]}
+              color={KLEUR.data}
+              lineWidth={2.4}
+            />
+          </group>
+        );
+      })}
+    </group>
+  );
+}
+
 /* ---------- kabels met datapulsen ---------- */
 function Kabel({ punten, beweging, snelheid = 0.25, verschuiving = 0 }: {
   punten: [number, number][];
@@ -506,10 +667,14 @@ const KANTOORKABEL: [number, number][] = [[-5.05, -3.0], [-2.9, -3.0]];
 const PRODUCTIEKABEL: [number, number][] = [[4.4, 0.9], [4.4, -3.0], [1.0, -3.0]];
 const WINDKABEL: [number, number][] = [[5.2, -3.0], [1.0, -3.0]];
 const TURBINEKABELS: [number, number][][] = [
-  [[6.2, -3.6], [6.2, -3.0], [5.2, -3.0]],
-  [[8.9, -2.4], [8.9, -3.0], [5.2, -3.0]],
+  [[6.9, -4.3], [6.9, -3.0], [5.2, -3.0]],
+  [[10.6, -3.8], [10.6, -3.0], [5.2, -3.0]],
 ];
 const TUSSENKABELS = [2.6, 3.8, 5.0].map((z): [number, number][] => [[-2.6, z], [-4.1, z], [-4.1, -3.0], [-2.9, -3.0]]);
+
+/* Batterij en laadplein zitten achter de hoofdmeter en lopen daarom langs de weg terug naar die meter */
+const BATTERIJKABEL: [number, number][] = [[5.3, -0.35], [5.3, -1.25], [-2.9, -1.25], [-2.9, -3.0]];
+const LAADKABEL: [number, number][] = [[10.6, 2.3], [10.6, -1.25], [-2.9, -1.25], [-2.9, -3.0]];
 
 /* ---------- scène ---------- */
 export default function TerreinScene({ geselecteerd, kies, beweging, draaien, wolkjes }: SceneProps) {
@@ -528,15 +693,15 @@ export default function TerreinScene({ geselecteerd, kies, beweging, draaien, wo
         position={[8, 14, 6]}
         intensity={2.3}
         castShadow
-        shadow-mapSize={[1024, 1024]}
-        shadow-camera-left={-14}
-        shadow-camera-right={14}
-        shadow-camera-top={12}
-        shadow-camera-bottom={-12}
+        shadow-mapSize={[2048, 2048]}
+        shadow-camera-left={-18}
+        shadow-camera-right={18}
+        shadow-camera-top={14}
+        shadow-camera-bottom={-14}
       />
       <directionalLight position={[-10, 6, -8]} intensity={0.35} color="#dfeaff" />
 
-      <group position={[0, 0, -0.6]}>
+      <group position={[-MIDDEN, 0, -0.6]}>
         <Plaat />
         <Gebouw pos={[-8, -3.2]} maat={[1.9, 4.4, 1.8]} />
         <Gebouw pos={[-5.9, -3.6]} maat={[1.6, 2.9, 1.5]} />
@@ -544,17 +709,24 @@ export default function TerreinScene({ geselecteerd, kies, beweging, draaien, wo
         <Netstation beweging={beweging} />
         <Fabriek beweging={beweging} />
         <Zonnepark />
-        <Windturbine pos={[6.2, -3.6]} beweging={beweging} start={0.3} />
-        <Windturbine pos={[8.9, -2.4]} beweging={beweging} start={1.4} />
+        <Batterij beweging={beweging} />
+        <Laadplein />
+        <Windturbine pos={[6.9, -4.3]} beweging={beweging} start={0.3} />
+        <Windturbine pos={[10.6, -3.8]} beweging={beweging} start={1.4} />
         <Boom pos={[-9.2, 1.4]} />
         <Boom pos={[-8.4, 2.4]} s={0.8} />
         <Boom pos={[-9.3, 4.6]} s={1.1} />
         <Boom pos={[2.3, -5.4]} s={0.9} />
         <Boom pos={[-3.2, -5.0]} />
-        <Boom pos={[9.6, 6.2]} s={0.8} />
+        <Boom pos={[9.9, 6.6]} s={0.8} />
+        <Boom pos={[14.2, -4.6]} />
+        <Boom pos={[15.4, -3.8]} s={0.8} />
+        <Boom pos={[16.8, 6.6]} s={0.9} />
 
         {/* kabels: meters → netstation */}
         <Kabel punten={HOOFDKABEL} beweging={beweging} />
+        <Kabel punten={BATTERIJKABEL} beweging={beweging} snelheid={0.16} verschuiving={0.1} />
+        <Kabel punten={LAADKABEL} beweging={beweging} snelheid={0.12} verschuiving={0.3} />
         <Kabel punten={KANTOORKABEL} beweging={beweging} verschuiving={0.15} />
         <Kabel punten={PRODUCTIEKABEL} beweging={beweging} verschuiving={0.4} />
         <Kabel punten={WINDKABEL} beweging={beweging} verschuiving={0.2} />

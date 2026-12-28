@@ -11,7 +11,7 @@ const onderdelen = [
   { id: "start", label: "Start", x: 22 },
   { id: "speerpunten", label: "Waar we voor staan", x: 22 },
   { id: "meters", label: "Welke meters", x: 42 },
-  { id: "dataportal", label: "Het dataportal", x: 20 },
+  { id: "dataportaal", label: "Het dataportaal", x: 20 },
   { id: "demo", label: "Probeer het zelf", x: 20 },
   { id: "verschil", label: "Wat er anders is", x: 42 },
   { id: "overstappen", label: "Zo stap je over", x: 42 },

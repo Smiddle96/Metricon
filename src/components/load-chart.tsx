@@ -26,7 +26,7 @@ export function tijd(k: number) {
   return `${String(Math.floor(k / 4)).padStart(2, "0")}:${String((k % 4) * 15).padStart(2, "0")}`;
 }
 
-/** Grafiek zoals in het dataportal: cyaan = meetdata, amber = melding. */
+/** Grafiek zoals in het dataportaal: cyaan = meetdata, amber = melding. */
 export function PortaalGrafiek({ melding = false }: { melding?: boolean }) {
   const data = profiel();
   const W = 720;

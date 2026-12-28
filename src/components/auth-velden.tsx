@@ -8,7 +8,7 @@ export function AuthKader({ titel, children }: { titel: string; children: React.
   return (
     <div className="mx-auto grid max-w-5xl gap-12 px-5 pt-14 sm:pt-20 md:grid-cols-2 md:items-start">
       <div className="hidden md:block">
-        <p className="text-sm font-medium text-zacht">Dataportal</p>
+        <p className="text-sm font-medium text-zacht">Dataportaal</p>
         <p className="mt-3 text-3xl font-semibold leading-tight tracking-tight">
           Al je meters, je analyses en je downloads op één plek.
         </p>

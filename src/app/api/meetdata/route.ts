@@ -4,7 +4,7 @@ import { isUuid } from "@/lib/beheer/toegang";
 import { grenzen, INTERVALLEN, isDatum, isPeriode, RESOLUTIE } from "@/lib/meetdata/periode";
 import { haalReeks } from "@/lib/meetdata/ophalen";
 
-// Meetreeks voor het dataportal. Alleen voor ingelogde gebruikers; de
+// Meetreeks voor het dataportaal. Alleen voor ingelogde gebruikers; de
 // database bepaalt (RLS) welke aansluitingen iemand mag zien.
 export async function GET(request: Request) {
   const p = new URL(request.url).searchParams;
