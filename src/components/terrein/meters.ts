@@ -17,10 +17,10 @@ export const meters: MeterInfo[] = [
   {
     id: "hoofdmeter",
     soort: "Hoofdmeter",
-    plek: "Kantoren",
+    plek: "Kantoren en fabriek",
     tekst:
       "Meet alles wat de aansluiting van het net afneemt en eraan teruglevert. De basis voor de facturen van netbeheerder en leverancier, en verplicht bij een aansluiting groter dan 3x80A.",
-    positie: [-4.1, 0, -0.6],
+    positie: [-2.9, 0, -3.0],
   },
   {
     id: "bpm",

@@ -2,7 +2,7 @@
 
 import { useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Html, Line, OrbitControls, OrthographicCamera, RoundedBox } from "@react-three/drei";
+import { Billboard, Html, Line, OrbitControls, OrthographicCamera, RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
 import { meters, type MeterId, type MeterInfo } from "./meters";
 
@@ -26,6 +26,39 @@ const KLEUR = {
   meter: "#eda92f",
   kast: "#1a2336",
 };
+
+/* ---------- bliksemschicht (datapulsen en markering boven de meters) ---------- */
+const BLIKSEM = (() => {
+  const v = new THREE.Shape(
+    [[0.12, 1], [-0.52, -0.12], [-0.08, -0.12], [-0.2, -1], [0.52, 0.2], [0.06, 0.2], [0.42, 1]].map(([x, y]) => new THREE.Vector2(x, y)),
+  );
+  return new THREE.ExtrudeGeometry(v, { depth: 0.18, bevelEnabled: false });
+})();
+
+/* Beeldmerk uit src/components/logo.tsx (amber variant) als textuur */
+function maakBeeldmerk() {
+  const c = document.createElement("canvas");
+  c.width = c.height = 512;
+  const g = c.getContext("2d")!;
+  const s = 512 / 138;
+  g.setTransform(s, 0, 0, s, 9 * s, 0);
+  g.lineJoin = "round";
+  g.fillStyle = g.strokeStyle = "#e9b65b";
+  g.lineWidth = 6;
+  const vlak = new Path2D("M60 3 L117 36 L117 102 L60 135 L3 102 L3 36 Z");
+  g.fill(vlak);
+  g.stroke(vlak);
+  g.fillStyle = "#ffffff";
+  g.fillRect(22.4, 37, 75.2, 7.8);
+  g.lineJoin = "miter";
+  g.strokeStyle = "#1a2336";
+  g.lineWidth = 11.2;
+  g.stroke(new Path2D("M28 103 V56.4 H46.8 V79.6 H73.2 V56.4 H92 V103"));
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 8;
+  return t;
+}
 
 type SceneProps = {
   geselecteerd: MeterId | null;
@@ -116,6 +149,7 @@ function Gebouw({ pos, maat }: { pos: [number, number]; maat: [number, number, n
 /* ---------- netstation ---------- */
 function Netstation({ beweging }: { beweging: boolean }) {
   const straal = useRef<THREE.Mesh>(null);
+  const beeldmerk = useMemo(() => maakBeeldmerk(), []);
   useFrame(({ clock }) => {
     if (!straal.current || !beweging) return;
     const m = straal.current.material as THREE.MeshBasicMaterial;
@@ -123,18 +157,27 @@ function Netstation({ beweging }: { beweging: boolean }) {
   });
   return (
     <group position={[0, 0, -3.5]}>
-      <mesh position={[0, 0.6, 0]} castShadow>
-        <boxGeometry args={[1.6, 1.2, 1.2]} />
-        <meshStandardMaterial color="#34435f" />
+      <mesh position={[0, 0.85, 0]} castShadow>
+        <boxGeometry args={[2, 1.7, 1.7]} />
+        <meshStandardMaterial color="#1a2336" />
+      </mesh>
+      {/* logo op de twee zijden die je ziet */}
+      <mesh position={[0, 0.85, 0.856]}>
+        <planeGeometry args={[1.35, 1.35]} />
+        <meshBasicMaterial map={beeldmerk} transparent toneMapped={false} />
+      </mesh>
+      <mesh position={[1.006, 0.85, 0]} rotation-y={Math.PI / 2}>
+        <planeGeometry args={[1.35, 1.35]} />
+        <meshBasicMaterial map={beeldmerk} transparent toneMapped={false} />
       </mesh>
       {[-0.45, 0, 0.45].map((x) => (
-        <mesh key={x} position={[x, 1.45, 0]} castShadow>
+        <mesh key={x} position={[x, 1.92, 0]} castShadow>
           <cylinderGeometry args={[0.07, 0.07, 0.5, 10]} />
           <meshStandardMaterial color="#7d8ca5" />
         </mesh>
       ))}
       {/* datastraal naar het portal */}
-      <mesh ref={straal} position={[0, 2.6, 0]}>
+      <mesh ref={straal} position={[0, 2.95, 0]}>
         <cylinderGeometry args={[0.32, 0.32, 1.6, 24, 1, true]} />
         <meshBasicMaterial color={KLEUR.data} transparent opacity={0.18} side={THREE.DoubleSide} depthWrite={false} />
       </mesh>
@@ -239,12 +282,25 @@ function Zonnepark() {
     <group position={[7.3, 0, 0]}>
       {rijen.map((z) => (
         <group key={z} position={[0, 0, z]}>
-          <mesh position={[0, 0.42, 0]} rotation-x={-0.55} castShadow receiveShadow>
+          <mesh position={[0, 0.42, 0]} rotation-x={0.55} castShadow receiveShadow>
             <boxGeometry args={[4.2, 0.05, 0.75]} />
             <meshStandardMaterial color={KLEUR.paneel} metalness={0.3} roughness={0.3} emissive="#123a5c" emissiveIntensity={0.6} />
           </mesh>
+          {/* celverdeling */}
+          <group position={[0, 0.42, 0]} rotation-x={0.55}>
+            {[-1.4, -0.7, 0, 0.7, 1.4].map((x) => (
+              <mesh key={x} position={[x, 0.028, 0]}>
+                <boxGeometry args={[0.03, 0.01, 0.75]} />
+                <meshStandardMaterial color="#c9d6e8" />
+              </mesh>
+            ))}
+            <mesh position={[0, 0.028, 0]}>
+              <boxGeometry args={[4.2, 0.01, 0.02]} />
+              <meshStandardMaterial color="#c9d6e8" />
+            </mesh>
+          </group>
           {[-1.8, 0, 1.8].map((x) => (
-            <mesh key={x} position={[x, 0.2, 0.1]}>
+            <mesh key={x} position={[x, 0.2, -0.1]}>
               <boxGeometry args={[0.06, 0.4, 0.06]} />
               <meshStandardMaterial color="#5d6c86" />
             </mesh>
@@ -331,7 +387,7 @@ function Kabel({ punten, beweging, snelheid = 0.25, verschuiving = 0 }: {
       const b = p3[k];
       const f = (t - lengtes[k - 1]) / (lengtes[k] - lengtes[k - 1] || 1);
       c.position.lerpVectors(a, b, f);
-      c.position.y = 0.09;
+      c.position.y = 0.32;
     });
   });
 
@@ -340,10 +396,11 @@ function Kabel({ punten, beweging, snelheid = 0.25, verschuiving = 0 }: {
       <Line points={p3} color={KLEUR.kabel} lineWidth={2.2} />
       <group ref={pulsen}>
         {[0, 1, 2].map((i) => (
-          <mesh key={i}>
-            <sphereGeometry args={[0.07, 10, 10]} />
-            <meshBasicMaterial color={KLEUR.data} />
-          </mesh>
+          <Billboard key={i}>
+            <mesh geometry={BLIKSEM} scale={0.24}>
+              <meshBasicMaterial color={KLEUR.data} toneMapped={false} />
+            </mesh>
+          </Billboard>
         ))}
       </group>
     </group>
@@ -378,7 +435,7 @@ function Meter({ info, actief, kies, beweging, wolkje }: {
   };
 
   return (
-    <group position={[x, 0, z]}>
+    <group position={[x, 0, z]} scale={info.id === "hoofdmeter" ? 1.45 : 1}>
       {/* meterkast */}
       <mesh
         position={[0, 0.32, 0]}
@@ -401,14 +458,20 @@ function Meter({ info, actief, kies, beweging, wolkje }: {
       </mesh>
       {/* zwevende pin */}
       <group ref={pin} position={[0, 1.15, 0]}>
-        <mesh
-          onClick={klik}
-          onPointerOver={() => (document.body.style.cursor = "pointer")}
-          onPointerOut={() => (document.body.style.cursor = "")}
-        >
-          <sphereGeometry args={[actief ? 0.19 : 0.15, 20, 20]} />
-          <meshStandardMaterial color={KLEUR.meter} emissive={KLEUR.meter} emissiveIntensity={actief ? 1.2 : 0.7} />
-        </mesh>
+        <Billboard>
+          <mesh geometry={BLIKSEM} scale={actief ? 0.38 : 0.31}>
+            <meshBasicMaterial color={KLEUR.meter} toneMapped={false} />
+          </mesh>
+          {/* ruimer, onzichtbaar klikvlak */}
+          <mesh
+            onClick={klik}
+            onPointerOver={() => (document.body.style.cursor = "pointer")}
+            onPointerOut={() => (document.body.style.cursor = "")}
+          >
+            <planeGeometry args={[0.7, 0.9]} />
+            <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+          </mesh>
+        </Billboard>
         <mesh position={[0, -0.36, 0]}>
           <cylinderGeometry args={[0.015, 0.015, 0.55, 6]} />
           <meshBasicMaterial color={KLEUR.meter} transparent opacity={0.6} />
@@ -416,7 +479,7 @@ function Meter({ info, actief, kies, beweging, wolkje }: {
       </group>
 
       {actief && wolkje && (
-        <Html position={[0, 1.55, 0]} zIndexRange={[20, 0]} style={{ pointerEvents: "none" }}>
+        <Html position={[0, 1.65, 0]} zIndexRange={[20, 0]} style={{ pointerEvents: "none" }}>
           <div className="pointer-events-auto relative w-64 -translate-x-1/2 -translate-y-full rounded-xl border border-accent/40 bg-vlak/95 p-4 text-left shadow-[0_18px_40px_-12px_rgba(26,35,54,0.35)] backdrop-blur">
             <p className="text-xs text-accent-tekst">{info.plek}</p>
             <p className="mt-0.5 text-base font-semibold text-tekst">{info.soort}</p>
@@ -436,6 +499,12 @@ function Meter({ info, actief, kies, beweging, wolkje }: {
     </group>
   );
 }
+
+/* Vaste kabelroutes: kantoren en tussenmeters → hoofdmeter → netstation, en BPM → netstation */
+const HOOFDKABEL: [number, number][] = [[-2.9, -3.0], [-1.0, -3.0]];
+const KANTOORKABEL: [number, number][] = [[-5.05, -3.0], [-2.9, -3.0]];
+const PRODUCTIEKABEL: [number, number][] = [[4.4, 0.9], [4.4, -3.0], [1.0, -3.0]];
+const TUSSENKABELS = [2.6, 3.8, 5.0].map((z): [number, number][] => [[-2.6, z], [-4.1, z], [-4.1, -3.0], [-2.9, -3.0]]);
 
 /* ---------- scène ---------- */
 export default function TerreinScene({ geselecteerd, kies, beweging, draaien, wolkjes }: SceneProps) {
@@ -481,12 +550,13 @@ export default function TerreinScene({ geselecteerd, kies, beweging, draaien, wo
         <Boom pos={[9.6, 6.2]} s={0.8} />
 
         {/* kabels: meters → netstation */}
-        <Kabel punten={[[-4.1, -0.6], [-4.1, -2.7], [-0.8, -2.7], [-0.8, -3.0]]} beweging={beweging} />
-        <Kabel punten={[[4.4, 0.9], [4.4, -2.7], [0.8, -2.7], [0.8, -3.0]]} beweging={beweging} verschuiving={0.4} />
+        <Kabel punten={HOOFDKABEL} beweging={beweging} />
+        <Kabel punten={KANTOORKABEL} beweging={beweging} verschuiving={0.15} />
+        <Kabel punten={PRODUCTIEKABEL} beweging={beweging} verschuiving={0.4} />
         {[2.6, 3.8, 5.0].map((z, i) => (
           <Kabel
             key={z}
-            punten={[[-2.6, z], [-3.9, z], [-3.9, -0.6], [-4.1, -0.6]]}
+            punten={TUSSENKABELS[i]}
             beweging={beweging}
             snelheid={0.3}
             verschuiving={i * 0.21}
