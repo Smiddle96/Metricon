@@ -114,6 +114,7 @@ export default function Home() {
       <JsonLd data={dienstenSchema(meters)} />
       <JsonLd data={faqSchema(faqItems)} />
       {/* Hero */}
+      <div className="hero-achtergrond">
       <section className="mx-auto max-w-6xl px-5 pt-14 sm:pt-20">
         <div className="grid gap-8 md:grid-cols-[1.25fr_1fr] md:items-end">
           <h1 className="text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.02em] sm:text-[3.6rem]">
@@ -135,10 +136,11 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <div className="mt-12">
+        <div className="mt-4 sm:mt-0">
           <Terrein />
         </div>
       </section>
+      </div>
 
       {/* Pijlers */}
       <section className="mx-auto max-w-6xl px-5 pt-24">
@@ -198,7 +200,7 @@ export default function Home() {
       </section>
 
       {/* Verschil */}
-      <section className="mt-24 op-donker bg-diep py-20 text-tekst">
+      <section className="mt-24 op-donker zeshoek-patroon bg-diep py-20 text-tekst">
         <div className="mx-auto max-w-6xl px-5">
           <h2 className="max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">
             Wat er anders is bij Metricon

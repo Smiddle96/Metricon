@@ -140,6 +140,37 @@ body:has([data-omgeving]) .site-header-binnen {
   }
 }
 
+/* Startpagina: raster in het perspectief van het 3D-terrein, met een zachte gloed in de logokleuren */
+.hero-achtergrond {
+  position: relative;
+  isolation: isolate;
+}
+.hero-achtergrond::before,
+.hero-achtergrond::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.hero-achtergrond::before {
+  background:
+    radial-gradient(48rem 30rem at 82% 30%, rgb(233 182 91 / 0.26), transparent 70%),
+    radial-gradient(56rem 36rem at 14% 78%, rgb(15 125 160 / 0.17), transparent 70%);
+  mask-image: linear-gradient(#000 62%, transparent 98%);
+}
+.hero-achtergrond::after {
+  background:
+    repeating-linear-gradient(24.1deg, rgb(26 35 54 / 0.13) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(-30.8deg, rgb(26 35 54 / 0.13) 0 1px, transparent 1px 44px);
+  mask-image: radial-gradient(62% 46% at 50% 66%, #000 25%, transparent 100%);
+}
+
+/* Zeshoek uit het logo als rustig patroon op donkere vlakken */
+.zeshoek-patroon {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='180'%3E%3Cpath d='M52 0v30L0 60v60l52 30v30M52 30l52 30v60l-52 30' fill='none' stroke='%23fff' stroke-opacity='.05' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+
 /* Hoogte van de bovenbalk op desktop, voor de vaste zijbalk in de persoonlijke omgeving */
 :root {
   --kop-hoogte: 72px;

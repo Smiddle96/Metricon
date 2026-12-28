@@ -19,7 +19,7 @@ const KLEUR = {
   product: "#e9b65b",
   paneel: "#24518a",
   paneelRand: "#9aa9bf",
-  turbine: "#ffffff",
+  turbine: "#9fadc4",
   boom: "#4f9474",
   kabel: "#7b879c",
   data: "#0f8fb8",
@@ -500,10 +500,15 @@ function Meter({ info, actief, kies, beweging, wolkje }: {
   );
 }
 
-/* Vaste kabelroutes: kantoren en tussenmeters → hoofdmeter → netstation, en BPM → netstation */
+/* Vaste kabelroutes: kantoren en tussenmeters → hoofdmeter → netstation, en BPM's → netstation */
 const HOOFDKABEL: [number, number][] = [[-2.9, -3.0], [-1.0, -3.0]];
 const KANTOORKABEL: [number, number][] = [[-5.05, -3.0], [-2.9, -3.0]];
 const PRODUCTIEKABEL: [number, number][] = [[4.4, 0.9], [4.4, -3.0], [1.0, -3.0]];
+const WINDKABEL: [number, number][] = [[5.2, -3.0], [1.0, -3.0]];
+const TURBINEKABELS: [number, number][][] = [
+  [[6.2, -3.6], [6.2, -3.0], [5.2, -3.0]],
+  [[8.9, -2.4], [8.9, -3.0], [5.2, -3.0]],
+];
 const TUSSENKABELS = [2.6, 3.8, 5.0].map((z): [number, number][] => [[-2.6, z], [-4.1, z], [-4.1, -3.0], [-2.9, -3.0]]);
 
 /* ---------- scène ---------- */
@@ -514,11 +519,10 @@ export default function TerreinScene({ geselecteerd, kies, beweging, draaien, wo
       dpr={[1, 2]}
       frameloop={beweging ? "always" : "demand"}
       onPointerMissed={() => kies(null)}
-      gl={{ antialias: true }}
+      gl={{ antialias: true, alpha: true }}
       style={{ touchAction: draaien ? "none" : "pan-y" }}
     >
       <Camera />
-      <color attach="background" args={["#eceff4"]} />
       <hemisphereLight args={["#ffffff", "#d5dbe6", 2.3]} />
       <directionalLight
         position={[8, 14, 6]}
@@ -545,7 +549,7 @@ export default function TerreinScene({ geselecteerd, kies, beweging, draaien, wo
         <Boom pos={[-9.2, 1.4]} />
         <Boom pos={[-8.4, 2.4]} s={0.8} />
         <Boom pos={[-9.3, 4.6]} s={1.1} />
-        <Boom pos={[3.9, -4.6]} s={0.9} />
+        <Boom pos={[2.3, -5.4]} s={0.9} />
         <Boom pos={[-3.2, -5.0]} />
         <Boom pos={[9.6, 6.2]} s={0.8} />
 
@@ -553,6 +557,10 @@ export default function TerreinScene({ geselecteerd, kies, beweging, draaien, wo
         <Kabel punten={HOOFDKABEL} beweging={beweging} />
         <Kabel punten={KANTOORKABEL} beweging={beweging} verschuiving={0.15} />
         <Kabel punten={PRODUCTIEKABEL} beweging={beweging} verschuiving={0.4} />
+        <Kabel punten={WINDKABEL} beweging={beweging} verschuiving={0.2} />
+        {TURBINEKABELS.map((punten, i) => (
+          <Kabel key={i} punten={punten} beweging={beweging} verschuiving={i * 0.17} />
+        ))}
         {[2.6, 3.8, 5.0].map((z, i) => (
           <Kabel
             key={z}

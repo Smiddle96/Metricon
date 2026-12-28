@@ -119,7 +119,8 @@ export function PortaalScroll() {
                     <ul className="mt-2 space-y-1">
                       {[
                         ["Hoofdmeter", "Kantoren", true],
-                        ["BPM", "Zon- en windpark", false],
+                        ["BPM", "Zonnepark", false],
+                        ["BPM", "Windpark", false],
                         ["Tussenmeter", "Lijn 1", false],
                         ["Tussenmeter", "Lijn 2", false],
                         ["Tussenmeter", "Lijn 3", false],
@@ -192,7 +193,7 @@ export function PortaalScroll() {
                   <p className="font-semibold">Meetdata downloaden</p>
                   <div className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-zacht">
                     <span>Meters</span>
-                    <span className="text-tekst">5 geselecteerd</span>
+                    <span className="text-tekst">6 geselecteerd</span>
                     <span>Periode</span>
                     <span className="text-tekst">1 jan – 30 nov</span>
                     <span>Formaat</span>

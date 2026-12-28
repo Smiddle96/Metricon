@@ -1,5 +1,5 @@
 // De meters op het 3D-bedrijventerrein. Tekst hier aanpassen, niet in de scène.
-export type MeterId = "hoofdmeter" | "bpm" | "tussen-1" | "tussen-2" | "tussen-3";
+export type MeterId = "hoofdmeter" | "bpm-zon" | "bpm-wind" | "tussen-1" | "tussen-2" | "tussen-3";
 
 export type MeterInfo = {
   id: MeterId;
@@ -23,12 +23,20 @@ export const meters: MeterInfo[] = [
     positie: [-2.9, 0, -3.0],
   },
   {
-    id: "bpm",
+    id: "bpm-zon",
     soort: "Brutoproductiemeter",
-    plek: "Zon- en windpark",
+    plek: "Zonnepark",
     tekst:
-      "Meet hoeveel stroom het zon- en windpark opwekt, voordat er iets wordt verbruikt. Onder meer nodig voor SDE++ en voor garanties van oorsprong.",
+      "Meet hoeveel stroom de zonnepanelen opwekken, voordat er iets wordt verbruikt. Onder meer nodig voor SDE++ en voor garanties van oorsprong.",
     positie: [4.4, 0, 0.9],
+  },
+  {
+    id: "bpm-wind",
+    soort: "Brutoproductiemeter",
+    plek: "Windpark",
+    tekst:
+      "Meet hoeveel stroom de windmolens opwekken, apart van het zonnepark. Zo zie je per installatie wat die oplevert en heb je de productiecijfers voor subsidie en garanties van oorsprong op orde.",
+    positie: [5.2, 0, -3.0],
   },
   { id: "tussen-1", soort: "Tussenmeter", plek: "Productielijn 1", tekst: tussenTekst, positie: [-2.6, 0, 2.6] },
   { id: "tussen-2", soort: "Tussenmeter", plek: "Productielijn 2", tekst: tussenTekst, positie: [-2.6, 0, 3.8] },

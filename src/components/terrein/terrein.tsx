@@ -35,7 +35,7 @@ class Vangnet extends Component<{ children: ReactNode }, { fout: boolean }> {
 
 const knoppen: { label: string; id: MeterId }[] = [
   { label: "Hoofdmeter", id: "hoofdmeter" },
-  { label: "Brutoproductiemeter", id: "bpm" },
+  { label: "Brutoproductiemeters", id: "bpm-zon" },
   { label: "Tussenmeters", id: "tussen-2" },
 ];
 
@@ -69,13 +69,14 @@ export function Terrein() {
   }, []);
 
   const actief = meters.find((m) => m.id === geselecteerd);
-  const isTussen = (id: MeterId | null) => id?.startsWith("tussen");
+  // Eén knop kan voor meerdere meters van hetzelfde soort staan
+  const groep = (id: MeterId | null) => id?.split("-")[0];
 
   return (
     <div>
       <div
         ref={vak}
-        className="relative h-[330px] overflow-hidden rounded-2xl border border-lijn bg-nacht sm:h-[560px] lg:h-[620px]"
+        className="relative h-[330px] sm:h-[560px] lg:h-[620px]"
       >
         <Vangnet>
           <TerreinScene
@@ -90,7 +91,7 @@ export function Terrein() {
 
       <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Kies een meter">
         {knoppen.map((k) => {
-          const aan = k.id === "tussen-2" ? isTussen(geselecteerd) : geselecteerd === k.id;
+          const aan = groep(geselecteerd) === groep(k.id);
           return (
             <button
               key={k.id}
@@ -98,7 +99,7 @@ export function Terrein() {
               aria-pressed={!!aan}
               onClick={() => kies(aan ? null : k.id)}
               className={`flex items-center gap-2 rounded-full border px-4 py-2 text-sm transition-colors ${
-                aan ? "border-accent bg-accent-zacht text-tekst" : "border-lijn text-zacht hover:border-zacht hover:text-tekst"
+                aan ? "border-accent bg-accent-zacht text-tekst" : "border-lijn bg-vlak text-zacht hover:border-zacht hover:text-tekst"
               }`}
             >
               <span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent" />
