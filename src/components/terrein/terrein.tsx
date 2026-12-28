@@ -76,7 +76,7 @@ export function Terrein() {
     <div>
       <div
         ref={vak}
-        className="relative -mx-5 h-[330px] sm:mx-0 sm:h-[560px] lg:h-[700px]"
+        className="relative -mx-5 h-[330px] sm:mx-0 sm:h-[560px] lg:h-[720px]"
       >
         <Vangnet>
           <TerreinScene
@@ -108,6 +108,19 @@ export function Terrein() {
           );
         })}
       </div>
+      <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-zacht" aria-label="Legenda van de energiestromen">
+        {[
+          { kleur: "#e8641b", label: "Verbruik" },
+          { kleur: "#0f8fb8", label: "Opwek en teruglevering" },
+        ].map((l) => (
+          <li key={l.label} className="flex items-center gap-2">
+            <svg viewBox="-0.6 -1.1 1.2 2.2" className="h-4 w-auto" aria-hidden="true">
+              <path d="M0.12 -1 L-0.52 0.12 L-0.08 0.12 L-0.2 1 L0.52 -0.2 L0.06 -0.2 L0.42 -1 Z" fill={l.kleur} />
+            </svg>
+            {l.label}
+          </li>
+        ))}
+      </ul>
       {/* Op smalle schermen staat de uitleg onder de scène; schermlezers horen hem altijd */}
       <div aria-live="polite" className={smal ? "" : "sr-only"}>
         {actief && (

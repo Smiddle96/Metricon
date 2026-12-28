@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Billboard, Html, Line, OrbitControls, OrthographicCamera, RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
@@ -22,7 +22,9 @@ const KLEUR = {
   turbine: "#9fadc4",
   boom: "#4f9474",
   kabel: "#7b879c",
-  data: "#0f8fb8",
+  data: "#0f8fb8", // opwek, ontladen en teruglevering
+  verbruik: "#e8641b", // afname, verbruik en laden
+  mast: "#8a97ad",
   meter: "#eda92f",
   kast: "#1a2336",
 };
@@ -72,22 +74,41 @@ type SceneProps = {
 /* ---------- camera: past de zoom aan de breedte aan ---------- */
 function Camera() {
   const { size } = useThree();
-  const zoom = Math.min(size.width / 32, size.height / 22.5);
+  const zoom = Math.min(size.width / 34.8, size.height / 22.5);
   return <OrthographicCamera makeDefault position={[13, 12, 15]} zoom={zoom} near={-50} far={200} />;
 }
+
+/* ---------- energiecyclus: helft van de tijd overschot, helft tekort ----------
+   Overschot: batterij laadt en het terrein levert terug aan het net.
+   Tekort: batterij ontlaadt en het terrein neemt af van het net. */
+const CYCLUS = 26; // seconden
+function energie(t: number) {
+  const f = (t % CYCLUS) / CYCLUS;
+  const totWissel = Math.min(f % 0.5, 0.5 - (f % 0.5)) * CYCLUS;
+  return {
+    overschot: f < 0.5,
+    /** 0 rond het omslagpunt, zodat schichten uitdoven voor ze van richting wisselen */
+    sterkte: Math.min(1, totWissel / 0.8),
+    /** laadstand van de batterij, 0 tot 1 */
+    batterij: 0.55 - 0.45 * Math.cos(f * Math.PI * 2),
+  };
+}
+const STILSTAND = 5; // moment dat we tonen als beweging uit staat
 
 /* ---------- ondergrond: loopt van x = -10,5 tot 17,6 ---------- */
 const BREEDTE = 28.1;
 const MIDDEN = 3.55;
+const DIEPTE = 19.5; // z = -12 tot 7,5
+const MIDDEN_Z = -2.25;
 
 function Plaat() {
   return (
     <group>
-      <RoundedBox args={[BREEDTE, 0.5, 14]} radius={0.25} position={[MIDDEN, -0.25, 0.5]} receiveShadow>
+      <RoundedBox args={[BREEDTE, 0.5, DIEPTE]} radius={0.25} position={[MIDDEN, -0.25, MIDDEN_Z]} receiveShadow>
         <meshStandardMaterial color={KLEUR.plaat} roughness={0.95} />
       </RoundedBox>
-      <mesh position={[MIDDEN, -0.62, 0.5]}>
-        <boxGeometry args={[BREEDTE - 0.4, 0.3, 13.6]} />
+      <mesh position={[MIDDEN, -0.62, MIDDEN_Z]}>
+        <boxGeometry args={[BREEDTE - 0.4, 0.3, DIEPTE - 0.4]} />
         <meshStandardMaterial color={KLEUR.plaatRand} />
       </mesh>
       {/* weg */}
@@ -367,8 +388,7 @@ function Batterij({ beweging }: { beweging: boolean }) {
   const stand = useRef<THREE.Group>(null);
   useFrame(({ clock }) => {
     if (!stand.current) return;
-    // 0..1..0: laden en ontladen
-    const vol = beweging ? 0.55 - 0.5 * Math.cos(clock.elapsedTime * 0.5) : 0.7;
+    const vol = energie(beweging ? clock.elapsedTime : STILSTAND).batterij;
     stand.current.children.forEach((blok, i) => {
       const deel = (i % 5) / 5;
       ((blok as THREE.Mesh).material as THREE.MeshBasicMaterial).color.set(vol > deel ? "#23a06b" : "#c3cad7");
@@ -520,11 +540,120 @@ function Laadplein() {
   );
 }
 
-/* ---------- kabels met datapulsen ---------- */
-function Kabel({ punten, beweging, snelheid = 0.25, verschuiving = 0 }: {
+/* ---------- netbeheerder: onderstation en hoogspanningsmasten achter het Metricon-blok ---------- */
+const MASTEN = [-8.4, 0, 8.4, 16.4];
+const MAST_Z = -10.4;
+const ARMEN: [number, number][] = [[2.9, 1.15], [3.7, 0.85]]; // hoogte, halve breedte
+
+function Mast({ x }: { x: number }) {
+  const lijnen = useMemo(() => {
+    const p: [number, number, number][] = [];
+    const breed = (y: number) => 0.5 - (0.4 * y) / 4.3;
+    const hoeken = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
+    hoeken.forEach(([a, b]) => p.push([a * breed(0), 0, b * breed(0)], [a * breed(4.3), 4.3, b * breed(4.3)]));
+    const hoogtes = [0, 1.1, 2.1, 2.9, 3.7];
+    hoogtes.slice(1).forEach((y, i) => {
+      const o = hoogtes[i];
+      hoeken.forEach(([a, b], k) => {
+        const [c, d] = hoeken[(k + 1) % 4];
+        p.push([a * breed(o), o, b * breed(o)], [c * breed(y), y, d * breed(y)]);
+        p.push([a * breed(y), y, b * breed(y)], [c * breed(y), y, d * breed(y)]);
+      });
+    });
+    ARMEN.forEach(([y, l]) =>
+      [-1, 1].forEach((k) => p.push([0, y, 0], [0, y, k * l], [0, y + 0.35, 0], [0, y, k * l], [0, y, k * l], [0, y - 0.2, k * l])),
+    );
+    return p;
+  }, []);
+  return (
+    <group position={[x, 0, MAST_Z]}>
+      <Line points={lijnen} segments color={KLEUR.mast} lineWidth={1.6} />
+    </group>
+  );
+}
+
+function Netbeheerder() {
+  // Label pas tonen als de canvas gekoppeld is; anders wist drei het bij de eerste opbouw
+  const [klaar, setKlaar] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setKlaar(true), 300);
+    return () => clearTimeout(t);
+  }, []);
+  const draden = useMemo(() => {
+    const uit: [number, number, number][][] = [];
+    for (let m = 1; m < MASTEN.length; m++)
+      ARMEN.forEach(([y, l]) =>
+        [-1, 1].forEach((k) => {
+          const a = MASTEN[m - 1];
+          const b = MASTEN[m];
+          uit.push(
+            Array.from({ length: 13 }, (_, i) => {
+              const f = i / 12;
+              return [a + (b - a) * f, y - 0.2 - 2.2 * f * (1 - f), MAST_Z + k * l];
+            }),
+          );
+        }),
+      );
+    // aftakking van de middelste mast naar het onderstation
+    [-0.5, 0, 0.5].forEach((x) => uit.push([[0, 2.7, MAST_Z + 1.15], [x * 0.6, 1.95, -8.9], [x, 1.62, -8]]));
+    return uit;
+  }, []);
+  return (
+    <group>
+      {MASTEN.map((x) => (
+        <Mast key={x} x={x} />
+      ))}
+      {draden.map((d, i) => (
+        <Line key={i} points={d} color={KLEUR.mast} lineWidth={1} />
+      ))}
+      {/* onderstation */}
+      <group position={[0, 0, -7.8]}>
+        <mesh position={[0, 0.03, 0]} receiveShadow>
+          <boxGeometry args={[3.4, 0.06, 2]} />
+          <meshStandardMaterial color="#c9d0dc" />
+        </mesh>
+        <mesh position={[0, 0.6, 0]} castShadow receiveShadow>
+          <boxGeometry args={[1.9, 1.1, 1.1]} />
+          <meshStandardMaterial color="#8492a9" />
+        </mesh>
+        {/* koelribben */}
+        {[-0.7, -0.42, -0.14, 0.14, 0.42, 0.7].map((x) => (
+          <mesh key={x} position={[x, 0.58, 0.6]}>
+            <boxGeometry args={[0.08, 0.8, 0.12]} />
+            <meshStandardMaterial color="#6c7a92" />
+          </mesh>
+        ))}
+        {[-0.5, 0, 0.5].map((x) => (
+          <mesh key={x} position={[x, 1.38, -0.1]} castShadow>
+            <cylinderGeometry args={[0.06, 0.09, 0.48, 10]} />
+            <meshStandardMaterial color="#55607a" />
+          </mesh>
+        ))}
+        {klaar && (
+          <Html position={[0, 2.1, 0]} center zIndexRange={[5, 0]} style={{ pointerEvents: "none" }}>
+            <span className="hidden whitespace-nowrap rounded-full border border-lijn bg-vlak px-2.5 py-1 text-xs font-medium text-tekst sm:block">
+              Netbeheerder
+            </span>
+          </Html>
+        )}
+      </group>
+    </group>
+  );
+}
+
+/* ---------- kabels met bliksemschichten ----------
+   De punten staan altijd in de richting van de stroom. */
+type Soort = "opwek" | "verbruik" | "batterij" | "net";
+const SNELHEID = 1.25; // eenheden per seconde, voor alle kabels gelijk
+/** Gedeelde herhaalafstand: schichten op een gezamenlijk stuk kabel houden zo altijd dezelfde tussenruimte */
+const RITME = 20;
+
+function Kabel({ punten, beweging, soort, aantal = 1, verschuiving = 0 }: {
   punten: [number, number][];
   beweging: boolean;
-  snelheid?: number;
+  /** batterij: punten lopen naar de batterij toe; net: punten lopen van het net naar het terrein */
+  soort: Soort;
+  aantal?: number;
   verschuiving?: number;
 }) {
   const p3 = useMemo(() => punten.map(([x, z]) => new THREE.Vector3(x, 0.04, z)), [punten]);
@@ -534,32 +663,41 @@ function Kabel({ punten, beweging, snelheid = 0.25, verschuiving = 0 }: {
     return l;
   }, [p3]);
   const totaal = lengtes[lengtes.length - 1];
-  const pulsen = useRef<THREE.Group>(null);
+  const schichten = useRef<THREE.Group>(null);
+  const materiaal = useRef<(THREE.MeshBasicMaterial | null)[]>([]);
 
   useFrame(({ clock }) => {
-    if (!pulsen.current) return;
-    pulsen.current.visible = beweging;
-    if (!beweging) return;
-    pulsen.current.children.forEach((c, i) => {
-      const t = ((clock.elapsedTime * snelheid + verschuiving + i / 3) % 1) * totaal;
+    if (!schichten.current) return;
+    const tijd = beweging ? clock.elapsedTime : STILSTAND;
+    const { overschot, sterkte } = energie(tijd);
+    // De batterij verbruikt bij overschot (laden); het net levert juist bij tekort
+    const wisselt = soort === "batterij" || soort === "net";
+    const heen = soort === "batterij" ? overschot : soort === "net" ? !overschot : true;
+    const kleur = soort === "verbruik" || (wisselt && heen) ? KLEUR.verbruik : KLEUR.data;
+    schichten.current.children.forEach((c, i) => {
+      const weg = (((tijd * SNELHEID) / RITME + verschuiving + i / aantal) % 1) * RITME;
+      c.visible = weg < totaal;
+      if (!c.visible) return;
+      const t = heen ? weg : totaal - weg;
       let k = 1;
       while (k < lengtes.length - 1 && lengtes[k] < t) k++;
-      const a = p3[k - 1];
-      const b = p3[k];
-      const f = (t - lengtes[k - 1]) / (lengtes[k] - lengtes[k - 1] || 1);
-      c.position.lerpVectors(a, b, f);
-      c.position.y = 0.32;
+      c.position.lerpVectors(p3[k - 1], p3[k], (t - lengtes[k - 1]) / (lengtes[k] - lengtes[k - 1] || 1));
+      c.position.y = 0.34;
+      // zacht opkomen en verdwijnen aan de uiteinden
+      const rand = Math.min(1, Math.min(weg, totaal - weg) / 0.45);
+      c.scale.setScalar(Math.max(0.001, rand * (wisselt ? sterkte : 1)));
+      materiaal.current[i]?.color.set(kleur);
     });
   });
 
   return (
     <group>
       <Line points={p3} color={KLEUR.kabel} lineWidth={2.2} />
-      <group ref={pulsen}>
-        {[0, 1, 2].map((i) => (
+      <group ref={schichten}>
+        {Array.from({ length: aantal }, (_, i) => (
           <Billboard key={i}>
-            <mesh geometry={BLIKSEM} scale={0.24}>
-              <meshBasicMaterial color={KLEUR.data} toneMapped={false} />
+            <mesh geometry={BLIKSEM} scale={0.3}>
+              <meshBasicMaterial ref={(m) => { materiaal.current[i] = m; }} toneMapped={false} />
             </mesh>
           </Billboard>
         ))}
@@ -642,7 +780,7 @@ function Meter({ info, actief, kies, beweging, wolkje }: {
       {actief && wolkje && (
         <Html position={[0, 1.65, 0]} zIndexRange={[20, 0]} style={{ pointerEvents: "none" }}>
           <div className="pointer-events-auto relative w-64 -translate-x-1/2 -translate-y-full rounded-xl border border-accent/40 bg-vlak/95 p-4 text-left shadow-[0_18px_40px_-12px_rgba(26,35,54,0.35)] backdrop-blur">
-            <p className="text-xs text-accent-tekst">{info.plek}</p>
+            <p className="pr-5 text-xs text-accent-tekst">{info.plek}</p>
             <p className="mt-0.5 text-base font-semibold text-tekst">{info.soort}</p>
             <p className="mt-2 text-sm leading-relaxed text-zacht">{info.tekst}</p>
             <button
@@ -661,20 +799,27 @@ function Meter({ info, actief, kies, beweging, wolkje }: {
   );
 }
 
-/* Vaste kabelroutes: kantoren en tussenmeters → hoofdmeter → netstation, en BPM's → netstation */
-const HOOFDKABEL: [number, number][] = [[-2.9, -3.0], [-1.0, -3.0]];
-const KANTOORKABEL: [number, number][] = [[-5.05, -3.0], [-2.9, -3.0]];
-const PRODUCTIEKABEL: [number, number][] = [[4.4, 0.9], [4.4, -3.0], [1.0, -3.0]];
-const WINDKABEL: [number, number][] = [[5.2, -3.0], [1.0, -3.0]];
-const TURBINEKABELS: [number, number][][] = [
-  [[6.9, -4.3], [6.9, -3.0], [5.2, -3.0]],
-  [[10.6, -3.8], [10.6, -3.0], [5.2, -3.0]],
+/* Vaste kabelroutes, in de richting van de stroom */
+type Route = { punten: [number, number][]; soort: Soort; aantal?: number; verschuiving?: number };
+const ROUTES: Route[] = [
+  // netbeheerder ↔ Metricon-blok
+  { soort: "net", punten: [[0, -7.2], [0, -4.35]], aantal: 4 },
+  // verbruik: blok → hoofdmeter → kantoren, productielijnen en laadplein
+  { soort: "verbruik", punten: [[-1.0, -3.0], [-2.9, -3.0]], aantal: 3, verschuiving: 1.9 / RITME },
+  { soort: "verbruik", punten: [[-2.9, -3.0], [-5.05, -3.0]], aantal: 2, verschuiving: 1 / 6 },
+  ...[2.6, 3.8, 5.0].map((z, i): Route => ({
+    soort: "verbruik",
+    punten: [[-2.9, -3.0], [-4.1, -3.0], [-4.1, z], [-2.6, z]],
+    verschuiving: i / 3,
+  })),
+  { soort: "verbruik", punten: [[-2.9, -3.0], [-2.9, -1.25], [10.6, -1.25], [10.6, 2.3], [11.45, 2.3]], aantal: 2, verschuiving: 0.08 },
+  // batterij, achter de hoofdmeter
+  { soort: "batterij", punten: [[-2.9, -3.0], [-2.9, -1.25], [5.3, -1.25], [5.3, -0.35]], aantal: 2, verschuiving: 0.33 },
+  // opwek: zonnepark en windmolens → blok, met gelijkmatig verdeelde aankomst
+  { soort: "opwek", punten: [[4.4, 0.9], [4.4, -3.0], [1.0, -3.0]], verschuiving: 7.3 / RITME },
+  { soort: "opwek", punten: [[6.9, -4.3], [6.9, -3.0], [1.0, -3.0]], verschuiving: 1 / 3 + 7.2 / RITME },
+  { soort: "opwek", punten: [[10.6, -3.8], [10.6, -3.0], [1.0, -3.0]], verschuiving: 2 / 3 + 10.4 / RITME },
 ];
-const TUSSENKABELS = [2.6, 3.8, 5.0].map((z): [number, number][] => [[-2.6, z], [-4.1, z], [-4.1, -3.0], [-2.9, -3.0]]);
-
-/* Batterij en laadplein zitten achter de hoofdmeter en lopen daarom langs de weg terug naar die meter */
-const BATTERIJKABEL: [number, number][] = [[5.3, -0.35], [5.3, -1.25], [-2.9, -1.25], [-2.9, -3.0]];
-const LAADKABEL: [number, number][] = [[10.6, 2.3], [10.6, -1.25], [-2.9, -1.25], [-2.9, -3.0]];
 
 /* ---------- scène ---------- */
 export default function TerreinScene({ geselecteerd, kies, beweging, draaien, wolkjes }: SceneProps) {
@@ -694,19 +839,20 @@ export default function TerreinScene({ geselecteerd, kies, beweging, draaien, wo
         intensity={2.3}
         castShadow
         shadow-mapSize={[2048, 2048]}
-        shadow-camera-left={-18}
-        shadow-camera-right={18}
-        shadow-camera-top={14}
-        shadow-camera-bottom={-14}
+        shadow-camera-left={-20}
+        shadow-camera-right={20}
+        shadow-camera-top={18}
+        shadow-camera-bottom={-18}
       />
       <directionalLight position={[-10, 6, -8]} intensity={0.35} color="#dfeaff" />
 
-      <group position={[-MIDDEN, 0, -0.6]}>
+      <group position={[-MIDDEN, 0, -MIDDEN_Z - 0.1]}>
         <Plaat />
         <Gebouw pos={[-8, -3.2]} maat={[1.9, 4.4, 1.8]} />
         <Gebouw pos={[-5.9, -3.6]} maat={[1.6, 2.9, 1.5]} />
         <Gebouw pos={[-7.3, -0.6]} maat={[2.4, 1.9, 1.6]} />
         <Netstation beweging={beweging} />
+        <Netbeheerder />
         <Fabriek beweging={beweging} />
         <Zonnepark />
         <Batterij beweging={beweging} />
@@ -720,27 +866,16 @@ export default function TerreinScene({ geselecteerd, kies, beweging, draaien, wo
         <Boom pos={[-3.2, -5.0]} />
         <Boom pos={[9.9, 6.6]} s={0.8} />
         <Boom pos={[14.2, -4.6]} />
+        <Boom pos={[-5.6, -7.6]} s={1.1} />
+        <Boom pos={[-4.6, -8.4]} s={0.8} />
+        <Boom pos={[4.6, -7.4]} />
+        <Boom pos={[12.4, -8]} s={1.1} />
+        <Boom pos={[13.4, -7.2]} s={0.8} />
         <Boom pos={[15.4, -3.8]} s={0.8} />
         <Boom pos={[16.8, 6.6]} s={0.9} />
 
-        {/* kabels: meters → netstation */}
-        <Kabel punten={HOOFDKABEL} beweging={beweging} />
-        <Kabel punten={BATTERIJKABEL} beweging={beweging} snelheid={0.16} verschuiving={0.1} />
-        <Kabel punten={LAADKABEL} beweging={beweging} snelheid={0.12} verschuiving={0.3} />
-        <Kabel punten={KANTOORKABEL} beweging={beweging} verschuiving={0.15} />
-        <Kabel punten={PRODUCTIEKABEL} beweging={beweging} verschuiving={0.4} />
-        <Kabel punten={WINDKABEL} beweging={beweging} verschuiving={0.2} />
-        {TURBINEKABELS.map((punten, i) => (
-          <Kabel key={i} punten={punten} beweging={beweging} verschuiving={i * 0.17} />
-        ))}
-        {[2.6, 3.8, 5.0].map((z, i) => (
-          <Kabel
-            key={z}
-            punten={TUSSENKABELS[i]}
-            beweging={beweging}
-            snelheid={0.3}
-            verschuiving={i * 0.21}
-          />
+        {ROUTES.map((route, i) => (
+          <Kabel key={i} {...route} beweging={beweging} />
         ))}
 
         {meters.map((m) => (
